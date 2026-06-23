@@ -1,0 +1,118 @@
+<!-- pages/mortgage/mortgage.wxml -->
+<view class="mt-page">
+  <!-- 还款方式切换 -->
+  <view class="mt-tab-seg">
+    <view class="mt-tab {{mode==='equal'?'active':''}}" bindtap="onMode" data-mode="equal">等额本息</view>
+    <view class="mt-tab {{mode==='principal'?'active':''}}" bindtap="onMode" data-mode="principal">等额本金</view>
+  </view>
+
+  <!-- 贷款信息 -->
+  <view class="mt-section">
+    <view class="mt-header"><view class="mt-dot"></view><text class="mt-title">贷款信息</text></view>
+    <view class="mt-body">
+
+      <!-- 贷款金额 -->
+      <view class="mt-field">
+        <view class="mt-field-top">
+          <text class="mt-label">贷款金额（万元）</text>
+        </view>
+        <input class="mt-input" type="digit" value="{{amount}}"
+               bindinput="onAmountInput" bindblur="onAmountBlur"
+               placeholder="请输入贷款金额" />
+      </view>
+
+      <!-- 贷款年限 -->
+      <view class="mt-field">
+        <view class="mt-field-top">
+          <text class="mt-label">贷款年限</text>
+          <text class="mt-field-value">{{years}} 年</text>
+        </view>
+        <slider class="mt-slider" min="1" max="30" value="{{years}}"
+                activeColor="#71A5FF" backgroundColor="#EDF0F5"
+                block-color="#71A5FF" block-size="18"
+                bindchanging="onYearsSlider" bindchange="onYearsSlider" />
+        <view class="mt-pick-row">
+          <view class="mt-pick-btn {{years===item?'active':''}}"
+                wx:for="{{yearOptions}}" wx:key="*this"
+                data-year="{{item}}" bindtap="onYearPick">{{item}}年</view>
+        </view>
+      </view>
+
+      <!-- 年利率 -->
+      <view class="mt-field">
+        <view class="mt-field-top">
+          <text class="mt-label">年利率（%）</text>
+        </view>
+        <input class="mt-input" type="digit" value="{{rate}}"
+               bindinput="onRateInput" bindblur="onRateBlur"
+               placeholder="请输入年利率" />
+        <view class="mt-pick-row">
+          <view class="mt-pick-btn {{rate===item.value?'active':''}}"
+                wx:for="{{ratePresets}}" wx:key="value"
+                data-value="{{item.value}}" bindtap="onRatePreset">{{item.label}}</view>
+        </view>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- 计算结果 -->
+  <view class="mt-section mt-result-section" wx:if="{{result}}">
+    <view class="mt-header">
+      <view class="mt-dot" style="background:#71A5FF"></view>
+      <text class="mt-title">计算结果（{{result.modeLabel}}）</text>
+    </view>
+    <view class="mt-body">
+
+      <!-- 月供高亮卡片 -->
+      <view class="mt-hero">
+        <text class="mt-hero-label">{{result.isPrincipal ? '首月月供' : '每月月供'}}</text>
+        <view class="mt-hero-value">
+          <text class="mt-hero-symbol">¥</text>
+          <text class="mt-hero-num">{{result.monthlyFirst}}</text>
+        </view>
+        <text class="mt-hero-sub" wx:if="{{result.isPrincipal}}">每月递减 {{result.monthlyDecrease}} 元，末月 {{result.monthlyLast}} 元</text>
+      </view>
+
+      <!-- 四宫格统计 -->
+      <view class="mt-stats">
+        <view class="mt-stat">
+          <text class="mt-stat-val">{{result.principal}}</text>
+          <text class="mt-stat-label">贷款总额</text>
+        </view>
+        <view class="mt-stat">
+          <text class="mt-stat-val">{{result.totalInterest}}</text>
+          <text class="mt-stat-label">支付利息</text>
+        </view>
+        <view class="mt-stat">
+          <text class="mt-stat-val">{{result.totalPay}}</text>
+          <text class="mt-stat-label">还款总额</text>
+        </view>
+        <view class="mt-stat">
+          <text class="mt-stat-val">{{result.months}}期</text>
+          <text class="mt-stat-label">还款月数</text>
+        </view>
+      </view>
+
+      <!-- 本金/利息比例条 -->
+      <view class="mt-ratio-section">
+        <text class="mt-ratio-title">还款构成</text>
+        <view class="mt-ratio-bar">
+          <view class="mt-ratio-principal" style="width:{{result.principalRatio}}%"></view>
+          <view class="mt-ratio-interest" style="width:{{result.interestRatio}}%"></view>
+        </view>
+        <view class="mt-ratio-legend">
+          <view class="mt-legend-item">
+            <view class="mt-legend-dot" style="background:#71A5FF"></view>
+            <text>本金 {{result.principalRatio}}%</text>
+          </view>
+          <view class="mt-legend-item">
+            <view class="mt-legend-dot" style="background:#FBBF24"></view>
+            <text>利息 {{result.interestRatio}}%</text>
+          </view>
+        </view>
+      </view>
+
+    </view>
+  </view>
+</view>

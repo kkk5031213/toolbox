@@ -1,0 +1,41 @@
+<!-- pages/led/led.wxml -->
+<view class="led-page" wx:if="{{!fullscreen}}">
+  <!-- 功能介绍 -->
+  <view class="led-section">
+    <view class="led-hdr"><view class="led-dot" style="background:#71A5FF"></view><text class="led-title">功能介绍</text></view>
+    <view class="led-body">
+      <view class="led-feature-list">
+        <view class="led-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="led-feature-icon">{{item.icon}}</text>
+          <view class="led-feature-text">
+            <text class="led-feature-title">{{item.title}}</text>
+            <text class="led-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="led-preview" style="background-color:{{bgColor}}">
+    <text class="led-text" style="color:{{textColor}};font-size:{{fontSize}}rpx;animation-duration:{{speed}}s;font-weight:{{fontStyle.weight}};text-shadow:{{fontStyle.shadow}};letter-spacing:{{fontStyle.spacing}};font-style:{{fontStyle.style}}">{{text||'Hello!'}}</text>
+  </view>
+  <view class="led-section">
+    <view class="led-hdr"><view class="led-dot"></view><text class="led-title">弹幕设置</text></view>
+    <view class="led-body">
+      <view class="led-row"><text class="led-label">弹幕文字</text><input class="led-input" value="{{text}}" bindinput="onTextInput" placeholder="输入弹幕内容" /></view>
+      <view class="led-row"><text class="led-label">字体大小</text><view class="led-opts"><view class="led-opt {{fontSizeClass==='s'?'active':''}}" bindtap="onFont" data-f="s">小</view><view class="led-opt {{fontSizeClass==='m'?'active':''}}" bindtap="onFont" data-f="m">中</view><view class="led-opt {{fontSizeClass==='l'?'active':''}}" bindtap="onFont" data-f="l">大</view><view class="led-opt {{fontSizeClass==='xl'?'active':''}}" bindtap="onFont" data-f="xl">特大</view></view></view>
+      <view class="led-row"><text class="led-label">字体风格</text><view class="led-opts"><view class="led-opt {{fontClass===item.key?'active':''}}" wx:for="{{fonts}}" wx:key="key" bindtap="onFontStyle" data-f="{{item.key}}">{{item.label}}</view></view></view>
+      <view class="led-row"><text class="led-label">滚动速度</text><view class="led-opts"><view class="led-opt {{speedClass==='slow'?'active':''}}" bindtap="onSpeed" data-s="slow">慢</view><view class="led-opt {{speedClass==='normal'?'active':''}}" bindtap="onSpeed" data-s="normal">中</view><view class="led-opt {{speedClass==='fast'?'active':''}}" bindtap="onSpeed" data-s="fast">快</view></view></view>
+      <view class="led-row"><text class="led-label">文字颜色</text><view class="led-colors"><view class="led-color {{textColor==='#FF3B30'?'active':''}}" style="background:#FF3B30" bindtap="onTextColor" data-c="#FF3B30"></view><view class="led-color {{textColor==='#FFCC00'?'active':''}}" style="background:#FFCC00" bindtap="onTextColor" data-c="#FFCC00"></view><view class="led-color {{textColor==='#34C77B'?'active':''}}" style="background:#34C77B" bindtap="onTextColor" data-c="#34C77B"></view><view class="led-color {{textColor==='#71A5FF'?'active':''}}" style="background:#71A5FF" bindtap="onTextColor" data-c="#71A5FF"></view><view class="led-color {{textColor==='#ffffff'?'active':''}}" style="background:#ffffff" bindtap="onTextColor" data-c="#ffffff"></view></view></view>
+      <view class="led-row"><text class="led-label">背景颜色</text><view class="led-colors"><view class="led-color {{bgColor==='#000000'?'active':''}}" style="background:#000000" bindtap="onBgColor" data-c="#000000"></view><view class="led-color {{bgColor==='#1A2233'?'active':''}}" style="background:#1A2233" bindtap="onBgColor" data-c="#1A2233"></view><view class="led-color {{bgColor==='#0A1628'?'active':''}}" style="background:#0A1628" bindtap="onBgColor" data-c="#0A1628"></view><view class="led-color {{bgColor==='#2D1B00'?'active':''}}" style="background:#2D1B00" bindtap="onBgColor" data-c="#2D1B00"></view><view class="led-color {{bgColor==='#1B002D'?'active':''}}" style="background:#1B002D" bindtap="onBgColor" data-c="#1B002D"></view></view></view>
+    </view>
+  </view>
+  <view class="led-btn primary" bindtap="onFullscreen">全屏显示</view>
+</view>
+
+<!-- 全屏弹幕模式 -->
+<view class="led-fullscreen" wx:if="{{fullscreen}}" style="background-color:{{bgColor}}" bindtap="onExitFullscreen">
+  <view class="led-fs-wrap" style="width:{{screenH}}px;height:{{screenW}}px">
+    <text class="led-fs-text" style="color:{{textColor}};font-size:{{fontSize*2}}rpx;animation-duration:{{speed}}s;font-weight:{{fontStyle.weight}};text-shadow:{{fontStyle.shadow}};letter-spacing:{{fontStyle.spacing}};font-style:{{fontStyle.style}}">{{text||'Hello!'}}</text>
+  </view>
+  <view class="led-fs-hint">轻点屏幕退出</view>
+</view>

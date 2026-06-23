@@ -1,0 +1,277 @@
+/* pages/qrscan/qrscan.wxss */
+.qr-page {
+  min-height: 100vh;
+  background-color: #F6F8FC;
+  padding: 24rpx;
+  padding-bottom: 120rpx;
+}
+
+/* ── 扫描区域 ── */
+.qr-scan-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.qr-scan-icon {
+  width: 400rpx;
+  height: 400rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #EBF2FF 0%, #F0F7FF 100%);
+  border-radius: 40rpx;
+  margin-bottom: 32rpx;
+}
+
+.qr-scan-frame {
+  width: 280rpx;
+  height: 280rpx;
+  position: relative;
+}
+
+/* 四角装饰 */
+.qr-corner {
+  position: absolute;
+  width: 40rpx;
+  height: 40rpx;
+  border-color: #71A5FF;
+  border-style: solid;
+  border-width: 0;
+}
+
+.qr-corner.tl {
+  top: 0;
+  left: 0;
+  border-top-width: 6rpx;
+  border-left-width: 6rpx;
+  border-top-left-radius: 12rpx;
+}
+
+.qr-corner.tr {
+  top: 0;
+  right: 0;
+  border-top-width: 6rpx;
+  border-right-width: 6rpx;
+  border-top-right-radius: 12rpx;
+}
+
+.qr-corner.bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 6rpx;
+  border-left-width: 6rpx;
+  border-bottom-left-radius: 12rpx;
+}
+
+.qr-corner.br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 6rpx;
+  border-right-width: 6rpx;
+  border-bottom-right-radius: 12rpx;
+}
+
+/* 扫描线动画 */
+.qr-scan-line {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 4rpx;
+  background: linear-gradient(90deg, transparent, #71A5FF, transparent);
+  animation: qrScanMove 2s ease-in-out infinite;
+}
+
+@keyframes qrScanMove {
+  0%, 100% { top: 0; }
+  50% { top: calc(100% - 4rpx); }
+}
+
+.qr-scan-tip {
+  font-size: 28rpx;
+  color: #5A6578;
+}
+
+/* ── 操作按钮 ── */
+.qr-btns {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.qr-btn {
+  flex: 1;
+  height: 120rpx;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  transition: all 0.2s ease;
+}
+
+.qr-btn:active {
+  transform: scale(0.96);
+}
+
+.qr-btn.primary {
+  background: linear-gradient(150deg, #71A5FF, #5B8FE8);
+  box-shadow: 0 8rpx 24rpx rgba(113, 165, 255, 0.3);
+}
+
+.qr-btn.secondary {
+  background: #ffffff;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.qr-btn-icon {
+  font-size: 40rpx;
+}
+
+.qr-btn.primary .qr-btn-icon {
+  color: #ffffff;
+}
+
+.qr-btn.secondary .qr-btn-icon {
+  color: #71A5FF;
+}
+
+.qr-btn-text {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.qr-btn.primary .qr-btn-text {
+  color: #ffffff;
+}
+
+.qr-btn.secondary .qr-btn-text {
+  color: #5A6578;
+}
+
+/* ── 扫描结果 ── */
+.qr-result {
+  background: #ffffff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.qr-result-header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx 12rpx;
+}
+
+.qr-dot {
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  background: #71A5FF;
+  margin-right: 12rpx;
+}
+
+.qr-result-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5A6578;
+}
+
+.qr-result-body {
+  padding: 8rpx 28rpx 20rpx;
+}
+
+.qr-result-text {
+  font-size: 28rpx;
+  color: #1A2233;
+  word-break: break-all;
+  line-height: 1.6;
+}
+
+.qr-result-btns {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 28rpx 28rpx;
+}
+
+.qr-action-btn {
+  flex: 1;
+  height: 72rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  background: #EBF2FF;
+  color: #71A5FF;
+  transition: all 0.2s ease;
+}
+
+.qr-action-btn:active {
+  transform: scale(0.96);
+}
+
+.qr-action-btn.primary {
+  background: linear-gradient(150deg, #71A5FF, #5B8FE8);
+  color: #ffffff;
+}
+
+/* ── 使用说明 ── */
+.qr-tips {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.qr-tips-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A2233;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.qr-tips-item {
+  font-size: 24rpx;
+  color: #5A6578;
+  line-height: 2;
+  display: block;
+}
+
+/* ── 功能介绍 ── */
+.qr-section {
+  background: #ffffff;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.qr-section-hdr {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx 12rpx;
+}
+
+.qr-section-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5A6578;
+}
+
+.qr-section-body {
+  padding: 8rpx 28rpx 28rpx;
+}
+
+.qr-feature-list{display:flex;flex-direction:column;gap:20rpx}
+.qr-feature-item{display:flex;align-items:flex-start}
+.qr-feature-icon{font-size:36rpx;margin-right:16rpx;flex-shrink:0}
+.qr-feature-text{display:flex;flex-direction:column}
+.qr-feature-title{font-size:26rpx;font-weight:600;color:#1A2233;margin-bottom:4rpx}
+.qr-feature-desc{font-size:22rpx;color:#9BA4B5}

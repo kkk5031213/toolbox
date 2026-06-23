@@ -1,0 +1,48 @@
+<!-- pages/flashlight/flashlight.wxml -->
+<view class="flash-page">
+  <!-- 隐藏的相机组件 - 用于控制闪光灯 -->
+  <camera class="flash-camera" flash="{{flashMode}}" device-position="back" binderror="onCameraError">
+  </camera>
+
+  <!-- 主开关区域 -->
+  <view class="flash-main" bindtap="onToggle">
+    <view class="flash-circle {{isOn ? 'on' : ''}}">
+      <text class="flash-icon"> </text>
+    </view>
+    <text class="flash-status">{{isOn ? '已开启' : '已关闭'}}</text>
+    <text class="flash-hint">{{isOn ? '手电筒已打开' : '点击开启手电筒'}}</text>
+  </view>
+
+  <!-- 模式设置 -->
+  <view class="flash-section">
+    <view class="flash-section-header">
+      <view class="flash-dot"></view>
+      <text class="flash-section-title">模式设置</text>
+    </view>
+    <view class="flash-section-body">
+      <view class="flash-toggle-row">
+        <text class="flash-toggle-label">SOS求救模式</text>
+        <view class="flash-toggle {{sosMode ? 'on' : ''}}" bindtap="onToggleSos"></view>
+      </view>
+      <view class="flash-toggle-row">
+        <text class="flash-toggle-label">屏幕常亮</text>
+        <view class="flash-toggle {{keepOn ? 'on' : ''}}" bindtap="onToggleKeep"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="flash-section">
+    <view class="flash-section-header">
+      <view class="flash-dot"></view>
+      <text class="flash-section-title">使用提示</text>
+    </view>
+    <view class="flash-section-body">
+      <view class="flash-tips">
+        <text class="flash-tip">  开启手电筒会调用后置摄像头闪光灯</text>
+        <text class="flash-tip">  SOS模式会闪烁发送求救信号</text>
+        <text class="flash-tip">  屏幕常亮可防止手机自动锁屏</text>
+      </view>
+    </view>
+  </view>
+</view>

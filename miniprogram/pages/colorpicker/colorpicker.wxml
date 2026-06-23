@@ -1,0 +1,128 @@
+<!-- pages/colorpicker/colorpicker.wxml -->
+<view class="cp-page">
+
+  <!-- 功能介绍 -->
+  <view class="cp-section">
+    <view class="cp-hdr"><view class="cp-dot"></view><text class="cp-title">功能介绍</text></view>
+    <view class="cp-body">
+      <view class="cp-feature-list">
+        <view class="cp-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="cp-feature-icon">{{item.icon}}</text>
+          <view class="cp-feature-text">
+            <text class="cp-feature-title">{{item.title}}</text>
+            <text class="cp-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选择/显示图片 -->
+  <view class="cp-section">
+    <view class="cp-hdr">
+      <view class="cp-dot"></view>
+      <text class="cp-title">{{imageUrl ? '点击图片取色' : '选择图片'}}</text>
+      <text class="cp-change" wx:if="{{imageUrl}}" bindtap="onChange">换一张</text>
+    </view>
+    <view class="cp-body">
+      <block wx:if="{{!imageUrl}}">
+        <view class="cp-upload" bindtap="onChoose">
+          <text class="cp-upload-icon">🖼️</text>
+          <text class="cp-upload-text">点击选择图片</text>
+          <text class="cp-upload-hint">支持相册和拍照</text>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="cp-canvas-wrap">
+          <canvas type="2d" id="cp-canvas"
+                  style="width:{{canvasW}}px;height:{{canvasH}}px;"
+                  bindtouchstart="onTouchStart"
+                  bindtouchmove="onTouchMove"
+                  bindtouchend="onTouchEnd">
+          </canvas>
+          <!-- 十字准星 -->
+          <view class="cp-crosshair-h" wx:if="{{touchY >= 0}}" style="top:{{touchY}}px;width:{{canvasW}}px;"></view>
+          <view class="cp-crosshair-v" wx:if="{{touchX >= 0}}" style="left:{{touchX}}px;height:{{canvasH}}px;"></view>
+          <view class="cp-crosshair-dot" wx:if="{{touchX >= 0}}" style="left:{{touchX}}px;top:{{touchY}}px;background:{{hex}};"></view>
+          <!-- 放大镜 -->
+          <view class="cp-magnifier" wx:if="{{showMag}}" style="left:{{magX - 50}}px;top:{{magY - 120}}px;">
+            <view class="cp-mag-inner" style="background:{{hex}};">
+              <view class="cp-mag-crosshair"></view>
+            </view>
+            <text class="cp-mag-hex">{{hex}}</text>
+          </view>
+        </view>
+        <view class="cp-hint">
+          <text class="cp-hint-text">👆 点击图片任意位置提取颜色</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 取色结果 -->
+  <view class="cp-section">
+    <view class="cp-hdr"><view class="cp-dot"></view><text class="cp-title">取色结果</text></view>
+    <view class="cp-body">
+      <view class="cp-result-row">
+        <view class="cp-color-box" style="background-color:{{hex}}"></view>
+        <view class="cp-result-info">
+          <text class="cp-hex">{{hex}}</text>
+          <text class="cp-rgb">rgb({{r}}, {{g}}, {{b}})</text>
+        </view>
+      </view>
+      <!-- 颜色格式卡片 -->
+      <view class="cp-formats">
+        <view class="cp-fmt" bindtap="onCopyHex">
+          <text class="cp-fmt-label">HEX</text>
+          <text class="cp-fmt-value">{{hex}}</text>
+          <text class="cp-fmt-copy">复制</text>
+        </view>
+        <view class="cp-fmt" bindtap="onCopyRgb">
+          <text class="cp-fmt-label">RGB</text>
+          <text class="cp-fmt-value">{{r}}, {{g}}, {{b}}</text>
+          <text class="cp-fmt-copy">复制</text>
+        </view>
+        <view class="cp-fmt">
+          <text class="cp-fmt-label">HSL</text>
+          <text class="cp-fmt-value">{{hsl}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 取色历史 -->
+  <view class="cp-section" wx:if="{{history.length > 0}}">
+    <view class="cp-hdr"><view class="cp-dot"></view><text class="cp-title">取色历史</text></view>
+    <view class="cp-body">
+      <view class="cp-history">
+        <view class="cp-hist-item" wx:for="{{history}}" wx:key="hex" bindtap="onHistory" data-idx="{{index}}">
+          <view class="cp-hist-color" style="background:{{item.hex}}"></view>
+          <text class="cp-hist-hex">{{item.hex}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 手动调色 -->
+  <view class="cp-section">
+    <view class="cp-hdr"><view class="cp-dot"></view><text class="cp-title">手动调色</text></view>
+    <view class="cp-body">
+      <view class="cp-slider-row">
+        <text class="cp-label" style="color:#FF3B30">R</text>
+        <slider min="0" max="255" value="{{r}}" activeColor="#FF3B30" block-size="22" bindchanging="onR" />
+        <text class="cp-num">{{r}}</text>
+      </view>
+      <view class="cp-slider-row">
+        <text class="cp-label" style="color:#34C77B">G</text>
+        <slider min="0" max="255" value="{{g}}" activeColor="#34C77B" block-size="22" bindchanging="onG" />
+        <text class="cp-num">{{g}}</text>
+      </view>
+      <view class="cp-slider-row">
+        <text class="cp-label" style="color:#71A5FF">B</text>
+        <slider min="0" max="255" value="{{b}}" activeColor="#71A5FF" block-size="22" bindchanging="onB" />
+        <text class="cp-num">{{b}}</text>
+      </view>
+    </view>
+  </view>
+
+</view>

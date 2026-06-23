@@ -1,0 +1,138 @@
+/* pages/calculator/calculator.wxss */
+/* 严格按照原型图样式 */
+
+.calc-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #F6F8FC;
+  padding: 0 0 32rpx;
+}
+
+/* ── 显示区域 ── */
+.calc-display {
+  background-color: #1A2233;
+  border-radius: 32rpx;
+  padding: 40rpx;
+  margin: 32rpx 24rpx 24rpx;
+  min-height: 200rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.calc-expr {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.5);
+  min-height: 40rpx;
+  margin-bottom: 16rpx;
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+}
+
+.calc-result {
+  font-size: 80rpx;
+  font-weight: 300;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+  line-height: 1.1;
+}
+
+/* ── 键盘网格 - 关键：使用 grid 布局 ── */
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+  padding: 0 24rpx;
+}
+
+/* ── 按钮基础 ── */
+.calc-btn {
+  height: 112rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s, opacity 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.calc-btn:active {
+  transform: scale(0.93);
+  opacity: 0.8;
+}
+
+.calc-btn text {
+  font-size: 40rpx;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* ── 数字按钮 ── */
+.calc-btn.num {
+  background-color: #ffffff;
+  color: #1A2233;
+  box-shadow: 0 2rpx 8rpx rgba(26, 34, 51, 0.05);
+}
+
+.calc-btn.num text {
+  color: #1A2233;
+}
+
+/* ── 功能按钮 (C, ±, %) ── */
+.calc-btn.func {
+  background-color: #EDF0F5;
+}
+
+.calc-btn.func text {
+  color: #5A6578;
+}
+
+/* ── 清除按钮 C - 红色 ── */
+.calc-btn.func.clear {
+  background-color: #FEE2E2;
+}
+
+.calc-btn.func.clear text {
+  color: #EF4444;
+  font-weight: 600;
+}
+
+/* ── 运算符按钮 ── */
+.calc-btn.op {
+  background: linear-gradient(150deg, #71A5FF 0%, #5B8FE8 100%);
+}
+
+.calc-btn.op text {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ── 运算符激活状态 ── */
+.calc-btn.op-active {
+  background: linear-gradient(150deg, #5B8FE8 0%, #4A7DD6 100%);
+  box-shadow: 0 4rpx 16rpx rgba(113, 165, 255, 0.4);
+}
+
+/* ── 等于号按钮 - 绿色 ── */
+.calc-btn.op.equals {
+  background: linear-gradient(150deg, #34D399 0%, #10B981 100%);
+}
+
+.calc-btn.op.equals text {
+  font-weight: 700;
+}
+
+.calc-btn.op.equals:active {
+  background: linear-gradient(150deg, #10B981 0%, #059669 100%);
+}
+
+/* ── 0 键占两格 ── */
+.calc-btn.zero {
+  grid-column: span 2;
+}

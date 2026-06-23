@@ -1,0 +1,37 @@
+<!-- pages/palette/palette.wxml -->
+<view class="pl-page">
+  <!-- 功能介绍 -->
+  <view class="pl-section">
+    <view class="pl-hdr"><view class="pl-dot" style="background:#71A5FF"></view><text class="pl-title">功能介绍</text></view>
+    <view class="pl-body">
+      <view class="pl-feature-list">
+        <view class="pl-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="pl-feature-icon">{{item.icon}}</text>
+          <view class="pl-feature-text">
+            <text class="pl-feature-title">{{item.title}}</text>
+            <text class="pl-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="pl-preview" style="background-color:{{hex}}"></view>
+  <view class="pl-section">
+    <view class="pl-hdr"><view class="pl-dot"></view><text class="pl-title">颜色选择</text></view>
+    <view class="pl-body">
+      <view class="pl-row"><text class="pl-label" style="color:#FF3B30">R</text><slider min="0" max="255" value="{{r}}" activeColor="#FF3B30" block-size="22" bindchanging="onR" /><text class="pl-num">{{r}}</text></view>
+      <view class="pl-row"><text class="pl-label" style="color:#34C77B">G</text><slider min="0" max="255" value="{{g}}" activeColor="#34C77B" block-size="22" bindchanging="onG" /><text class="pl-num">{{g}}</text></view>
+      <view class="pl-row"><text class="pl-label" style="color:#71A5FF">B</text><slider min="0" max="255" value="{{b}}" activeColor="#71A5FF" block-size="22" bindchanging="onB" /><text class="pl-num">{{b}}</text></view>
+    </view>
+  </view>
+  <view class="pl-section">
+    <view class="pl-hdr"><view class="pl-dot" style="background:#71A5FF"></view><text class="pl-title">颜色值</text></view>
+    <view class="pl-body">
+      <view class="pl-values">
+        <view class="pl-val"><text class="pl-val-label">HEX</text><text class="pl-val-text">{{hex}}</text></view>
+        <view class="pl-val"><text class="pl-val-label">RGB</text><text class="pl-val-text">{{r}},{{g}},{{b}}</text></view>
+        <view class="pl-val"><text class="pl-val-label">HSL</text><text class="pl-val-text">{{hsl}}</text></view>
+      </view>
+    </view>
+  </view>
+</view>

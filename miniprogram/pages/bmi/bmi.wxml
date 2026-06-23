@@ -1,0 +1,146 @@
+<!-- pages/bmi/bmi.wxml -->
+<view class="bmi-page">
+  <!-- BMI 简介 -->
+  <view class="bmi-section">
+    <view class="bmi-header">
+      <view class="bmi-dot"></view>
+      <text class="bmi-title">什么是 BMI？</text>
+    </view>
+    <view class="bmi-body">
+      <text class="bmi-intro">BMI（Body Mass Index，身体质量指数）是国际上常用的衡量人体胖瘦程度的标准。计算公式为：BMI = 体重(kg) ÷ 身高(m)²。该指标适用于18-65岁的成年人，不适用于孕妇、哺乳期妇女及肌肉发达的运动员。</text>
+    </view>
+  </view>
+
+  <!-- 身高体重输入 -->
+  <view class="bmi-section">
+    <view class="bmi-header">
+      <view class="bmi-dot"></view>
+      <text class="bmi-title">输入数据</text>
+      <view class="bmi-reset-btn" bindtap="onReset">重置</view>
+    </view>
+    <view class="bmi-body">
+
+      <!-- 身高 -->
+      <view class="bmi-field">
+        <view class="bmi-field-top">
+          <text class="bmi-input-label">身高（cm）</text>
+        </view>
+        <view class="bmi-input-row">
+          <view class="bmi-step-btn" data-field="height" data-delta="-0.1" bindtap="onStep">−</view>
+          <input class="bmi-input" type="digit"
+                 value="{{height}}"
+                 data-field="height"
+                 bindinput="onFieldInput" bindblur="onFieldBlur"
+                 placeholder="身高" />
+          <view class="bmi-step-btn" data-field="height" data-delta="0.1" bindtap="onStep">+</view>
+        </view>
+        <slider class="bmi-slider"
+                min="1" max="300"
+                value="{{height}}" step="0.1"
+                activeColor="#71A5FF" backgroundColor="#EDF0F5"
+                block-color="#71A5FF" block-size="18"
+                data-field="height"
+                bindchanging="onSliderChanging"
+                bindchange="onSliderChange" />
+      </view>
+
+      <!-- 体重 -->
+      <view class="bmi-field">
+        <view class="bmi-field-top">
+          <text class="bmi-input-label">体重（kg）</text>
+        </view>
+        <view class="bmi-input-row">
+          <view class="bmi-step-btn" data-field="weight" data-delta="-0.1" bindtap="onStep">−</view>
+          <input class="bmi-input" type="digit"
+                 value="{{weight}}"
+                 data-field="weight"
+                 bindinput="onFieldInput" bindblur="onFieldBlur"
+                 placeholder="体重" />
+          <view class="bmi-step-btn" data-field="weight" data-delta="0.1" bindtap="onStep">+</view>
+        </view>
+        <slider class="bmi-slider"
+                min="1" max="500"
+                value="{{weight}}" step="0.1"
+                activeColor="#71A5FF" backgroundColor="#EDF0F5"
+                block-color="#71A5FF" block-size="18"
+                data-field="weight"
+                bindchanging="onSliderChanging"
+                bindchange="onSliderChange" />
+      </view>
+
+    </view>
+  </view>
+
+  <!-- 计算结果 -->
+  <view class="bmi-section bmi-result-section" wx:if="{{result}}">
+    <view class="bmi-header">
+      <view class="bmi-dot" style="background:{{result.color}}"></view>
+      <text class="bmi-title">评估结果</text>
+    </view>
+    <view class="bmi-body">
+      <!-- BMI 值 -->
+      <view class="bmi-result-main">
+        <view class="bmi-score-circle" style="border-color: {{result.color}};">
+          <text class="bmi-score-num">{{result.bmi}}</text>
+          <text class="bmi-score-label">BMI</text>
+        </view>
+        <view class="bmi-result-info">
+          <view class="bmi-level-tag" style="background-color: {{result.color}}20; color: {{result.color}};">
+            <text>{{result.icon}} {{result.level}}</text>
+          </view>
+          <text class="bmi-advice">{{result.advice}}</text>
+        </view>
+      </view>
+
+      <!-- BMI 色条（宽度由 JS 动态计算，与 BMI 阈值严格对应）-->
+      <view class="bmi-bar-container">
+        <view class="bmi-bar">
+          <view wx:for="{{barSegments}}" wx:key="color"
+                class="bmi-bar-segment"
+                style="width: {{item.width}}; background-color: {{item.color}};">
+          </view>
+          <view class="bmi-bar-marker" style="left: {{markerPosition}}%;"></view>
+        </view>
+        <view class="bmi-bar-labels">
+          <text>偏瘦</text>
+          <text>正常</text>
+          <text>偏胖</text>
+          <text>肥胖</text>
+        </view>
+      </view>
+
+      <!-- 详细数据 -->
+      <view class="bmi-detail-grid">
+        <view class="bmi-detail-item">
+          <text class="bmi-detail-label">理想体重</text>
+          <text class="bmi-detail-value">{{result.idealWeight}} kg</text>
+        </view>
+        <view class="bmi-detail-item">
+          <text class="bmi-detail-label">正常范围</text>
+          <text class="bmi-detail-value">{{result.idealMin}}~{{result.idealMax}} kg</text>
+        </view>
+        <view class="bmi-detail-item">
+          <text class="bmi-detail-label">体重状态</text>
+          <text class="bmi-detail-value" style="color: {{result.color}};">{{result.diffText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- BMI 参考标准 -->
+  <view class="bmi-section">
+    <view class="bmi-header">
+      <view class="bmi-dot" style="background:#9BA4B5"></view>
+      <text class="bmi-title">BMI 参考标准（中国标准）</text>
+    </view>
+    <view class="bmi-body">
+      <view class="bmi-ref-list">
+        <view class="bmi-ref-item" wx:for="{{refItems}}" wx:key="label">
+          <view class="bmi-ref-color" style="background-color: {{item.color}};"></view>
+          <text class="bmi-ref-range">{{item.range}}</text>
+          <text class="bmi-ref-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

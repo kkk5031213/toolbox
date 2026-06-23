@@ -1,0 +1,124 @@
+<!-- pages/imageconvert/imageconvert.wxml -->
+<view class="icv-page">
+
+  <!-- 转换用画布（隐藏） -->
+  <canvas type="2d" id="icv-canvas" style="position:fixed;left:-9999px;top:-9999px;width:{{canvasW}}px;height:{{canvasH}}px;"></canvas>
+
+  <!-- 功能介绍 -->
+  <view class="icv-section">
+    <view class="icv-hdr"><view class="icv-dot"></view><text class="icv-title">功能介绍</text></view>
+    <view class="icv-body">
+      <view class="icv-feature-list">
+        <view class="icv-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="icv-feature-icon">{{item.icon}}</text>
+          <view class="icv-feature-text">
+            <text class="icv-feature-title">{{item.title}}</text>
+            <text class="icv-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选择图片 -->
+  <view class="icv-section">
+    <view class="icv-hdr">
+      <view class="icv-dot"></view>
+      <text class="icv-title">选择图片</text>
+      <text class="icv-change" wx:if="{{imageUrl}}" bindtap="onChangeImage">更换</text>
+    </view>
+    <view class="icv-body">
+      <view class="icv-upload" wx:if="{{!imageUrl}}" bindtap="onChoose">
+        <text class="icv-upload-icon">🖼️</text>
+        <text class="icv-upload-text">点击选择图片</text>
+      </view>
+      <!-- 原图预览 -->
+      <view class="icv-preview" wx:if="{{imageUrl}}">
+        <image src="{{imageUrl}}" mode="aspectFit" class="icv-preview-img" />
+        <view class="icv-preview-info">
+          <text class="icv-preview-fmt">{{originalFormat}}</text>
+          <text class="icv-preview-dim">{{originalWidth}} × {{originalHeight}}</text>
+          <text class="icv-preview-size">{{originalSize}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 目标格式 -->
+  <view class="icv-section" wx:if="{{imageUrl}}">
+    <view class="icv-hdr"><view class="icv-dot"></view><text class="icv-title">目标格式</text></view>
+    <view class="icv-body">
+      <view class="icv-fmt-opts">
+        <view class="icv-fmt-opt {{format===item.value?'active':''}}"
+              wx:for="{{formatOptions}}" wx:key="value"
+              data-f="{{item.value}}" bindtap="onFormat">
+          <text class="icv-fmt-label">{{item.label}}</text>
+          <text class="icv-fmt-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 输出质量（JPEG/WebP） -->
+  <view class="icv-section" wx:if="{{imageUrl && format !== 'png'}}">
+    <view class="icv-hdr"><view class="icv-dot"></view><text class="icv-title">输出质量</text></view>
+    <view class="icv-body">
+      <view class="icv-slider-row">
+        <text class="icv-label">质量</text>
+        <slider min="10" max="100" value="{{quality}}" step="5"
+                activeColor="#71A5FF" backgroundColor="#EDF0F5"
+                block-color="#71A5FF" block-size="18"
+                bindchanging="onQualityChange" />
+        <text class="icv-val">{{quality}}%</text>
+      </view>
+      <view class="icv-quality-tip">
+        <text>{{quality >= 90 ? '高质量，文件较大' : quality >= 60 ? '平衡质量与大小' : '低质量，文件最小'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- PNG 无损提示 -->
+  <view class="icv-section" wx:if="{{imageUrl && format === 'png'}}">
+    <view class="icv-hdr"><view class="icv-dot" style="background:#34D399;"></view><text class="icv-title">PNG 无损格式</text></view>
+    <view class="icv-body">
+      <text class="icv-png-tip">PNG 为无损压缩格式，不需要调节质量。文件体积较大但画质完美，支持透明背景。</text>
+    </view>
+  </view>
+
+  <!-- 转换结果 -->
+  <view class="icv-section" wx:if="{{resultUrl}}">
+    <view class="icv-hdr">
+      <view class="icv-dot" style="background:#34D399;"></view>
+      <text class="icv-title">转换结果</text>
+    </view>
+    <view class="icv-body">
+      <!-- 对比信息 -->
+      <view class="icv-compare">
+        <view class="icv-compare-col">
+          <text class="icv-compare-label">原始</text>
+          <text class="icv-compare-fmt">{{originalFormat}}</text>
+          <text class="icv-compare-size">{{originalSize}}</text>
+        </view>
+        <view class="icv-compare-arrow">→</view>
+        <view class="icv-compare-col">
+          <text class="icv-compare-label">转换后</text>
+          <text class="icv-compare-fmt">{{formatLabel}}</text>
+          <text class="icv-compare-size icv-highlight">{{convertedSize}}</text>
+        </view>
+      </view>
+      <!-- 结果预览 -->
+      <view class="icv-result-preview">
+        <image src="{{resultUrl}}" mode="aspectFit" class="icv-result-img" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="icv-btns" wx:if="{{imageUrl}}">
+    <view class="icv-btn primary {{converting ? 'disabled' : ''}}" bindtap="{{converting ? '' : 'onConvert'}}">
+      {{converting ? '转换中...' : '开始转换'}}
+    </view>
+    <view class="icv-btn success {{!resultUrl ? 'disabled' : ''}}" bindtap="{{resultUrl ? 'onSave' : ''}}">保存到相册</view>
+  </view>
+
+</view>

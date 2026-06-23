@@ -1,0 +1,353 @@
+/* pages/pomodoro/pomodoro.wxss */
+.pomo-page {
+  min-height: 100vh;
+  background-color: #F6F8FC;
+  padding: 24rpx;
+  padding-bottom: 40rpx;
+}
+
+/* ── 进度条 ── */
+.pomo-progress-bar {
+  background-color: #EDF0F5;
+  border-radius: 40rpx;
+  height: 40rpx;
+  margin-bottom: 32rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.pomo-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #71A5FF, #5B8FE8);
+  border-radius: 40rpx;
+  transition: width 0.3s ease;
+  min-width: 40rpx;
+}
+
+.pomo-progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1A2233;
+}
+
+/* ── 环形进度 - 使用圆形 div 模拟 ── */
+.pomo-timer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.pomo-ring-container {
+  width: 360rpx;
+  height: 360rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 背景圆环 */
+.pomo-ring-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 16rpx solid #EDF0F5;
+}
+
+/* 进度圆环 - 使用 conic-gradient */
+.pomo-ring-progress {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.pomo-ring-mask {
+  position: absolute;
+  inset: 16rpx;
+  border-radius: 50%;
+  background-color: #F6F8FC;
+}
+
+.pomo-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pomo-mode-tag {
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.pomo-mode-tag.work {
+  background-color: #EBF2FF;
+  color: #71A5FF;
+}
+
+.pomo-mode-tag.break {
+  background-color: #D1FAE5;
+  color: #059669;
+}
+
+.pomo-time {
+  font-size: 72rpx;
+  font-weight: 200;
+  color: #1A2233;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.pomo-status {
+  font-size: 24rpx;
+  color: #9BA4B5;
+  margin-top: 8rpx;
+}
+
+/* ── 鼓励语 ── */
+.pomo-quote {
+  text-align: center;
+  margin-bottom: 24rpx;
+  padding: 0 32rpx;
+}
+
+.pomo-quote-text {
+  font-size: 28rpx;
+  color: #5A6578;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* ── 番茄计数 ── */
+.pomo-tomatoes {
+  display: flex;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+  flex-wrap: wrap;
+}
+
+.pomo-tomato {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  background-color: #EDF0F5;
+  transition: all 0.3s ease;
+}
+
+.pomo-tomato.done {
+  background-color: #FEE2E2;
+  transform: scale(1.1);
+}
+
+.pomo-tomato.current {
+  background-color: #FEF3C7;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* ── 控制按钮 - 新样式 ── */
+.pomo-controls {
+  display: flex;
+  justify-content: center;
+  gap: 60rpx;
+  margin-bottom: 40rpx;
+}
+
+.pomo-btn-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.pomo-btn-circle {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.pomo-btn-circle:active {
+  transform: scale(0.92);
+}
+
+.pomo-btn-circle.play-state {
+  background: linear-gradient(150deg, #71A5FF, #5B8FE8);
+  box-shadow: 0 8rpx 24rpx rgba(113, 165, 255, 0.4);
+}
+
+.pomo-btn-circle.pause-state {
+  background: linear-gradient(150deg, #71A5FF, #5B8DEF);
+  box-shadow: 0 8rpx 24rpx rgba(113, 165, 255, 0.4);
+}
+
+.pomo-btn-circle.reset-state {
+  background: #EDF0F5;
+}
+
+.pomo-btn-label {
+  font-size: 24rpx;
+  color: #5A6578;
+  font-weight: 500;
+}
+
+/* ── 图标样式 ── */
+.pomo-icon-wrap {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 播放图标 - 三角形 */
+.pomo-play-icon {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 18rpx 0 18rpx 32rpx;
+  border-color: transparent transparent transparent #ffffff;
+  margin-left: 6rpx;
+}
+
+/* 暂停图标 - 两个竖条 */
+.pomo-pause-icon {
+  width: 28rpx;
+  height: 32rpx;
+  display: flex;
+  gap: 8rpx;
+}
+
+.pomo-pause-icon::before,
+.pomo-pause-icon::after {
+  content: '';
+  width: 10rpx;
+  height: 100%;
+  background-color: #ffffff;
+  border-radius: 4rpx;
+}
+
+/* 重置图标 - ↻ 字符 */
+.pomo-reset-char {
+  font-size: 52rpx;
+  color: #5A6578;
+  font-weight: 600;
+}
+
+/* ── 设置面板 ── */
+.pomo-settings {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.pomo-setting-header-main {
+  margin-bottom: 24rpx;
+}
+
+.pomo-setting-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A2233;
+}
+
+.pomo-setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.pomo-setting-item:last-child {
+  border-bottom: none;
+}
+
+.pomo-setting-label {
+  font-size: 26rpx;
+  color: #5A6578;
+  font-weight: 500;
+  min-width: 160rpx;
+}
+
+.pomo-input-group {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.pomo-step-btn {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 14rpx;
+  background-color: #EBF2FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #71A5FF;
+}
+
+.pomo-input {
+  width: 80rpx;
+  height: 56rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A2233;
+  border: 2rpx solid #EDF0F5;
+  border-radius: 12rpx;
+}
+
+.pomo-unit {
+  font-size: 24rpx;
+  color: #9BA4B5;
+  min-width: 60rpx;
+}
+
+/* ── 番茄钟介绍 ── */
+.pomo-intro {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.pomo-intro-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A2233;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.pomo-intro-text {
+  font-size: 24rpx;
+  color: #5A6578;
+  line-height: 1.8;
+}

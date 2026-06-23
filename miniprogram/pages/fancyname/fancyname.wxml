@@ -1,0 +1,31 @@
+<!-- pages/fancyname/fancyname.wxml -->
+<view class="fn-page">
+  <!-- 功能介绍 -->
+  <view class="fn-section">
+    <view class="fn-hdr"><view class="fn-dot" style="background:#71A5FF"></view><text class="fn-title">功能介绍</text></view>
+    <view class="fn-body">
+      <view class="fn-feature-list">
+        <view class="fn-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="fn-feature-icon">{{item.icon}}</text>
+          <view class="fn-feature-text">
+            <text class="fn-feature-title">{{item.title}}</text>
+            <text class="fn-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="fn-section">
+    <view class="fn-hdr"><view class="fn-dot"></view><text class="fn-title">输入昵称</text></view>
+    <view class="fn-body"><input class="fn-input" placeholder="输入你的昵称" value="{{name}}" bindinput="onInput" /></view>
+  </view>
+  <view class="fn-section" wx:if="{{name}}">
+    <view class="fn-hdr"><view class="fn-dot" style="background:#71A5FF"></view><text class="fn-title">装饰效果</text></view>
+    <view class="fn-body">
+      <view class="fn-item" wx:for="{{styles}}" wx:key="label" bindtap="onCopy" data-text="{{item.result}}">
+        <text class="fn-result">{{item.result}}</text>
+        <text class="fn-label">{{item.label}} · 点击复制</text>
+      </view>
+    </view>
+  </view>
+</view>

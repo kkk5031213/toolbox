@@ -1,0 +1,43 @@
+<!-- pages/timestamp/timestamp.wxml -->
+<view class="ts-page">
+  <!-- 功能介绍 -->
+  <view class="ts-section">
+    <view class="ts-hdr"><view class="ts-dot" style="background:#71A5FF"></view><text class="ts-title">功能介绍</text></view>
+    <view class="ts-body">
+      <view class="ts-feature-list">
+        <view class="ts-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="ts-feature-icon">{{item.icon}}</text>
+          <view class="ts-feature-text">
+            <text class="ts-feature-title">{{item.title}}</text>
+            <text class="ts-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="ts-section">
+    <view class="ts-hdr"><view class="ts-dot" style="background:#71A5FF"></view><text class="ts-title">当前时间戳</text></view>
+    <view class="ts-body"><view class="ts-now"><text class="ts-now-val">{{nowTimestamp}}</text><text class="ts-now-date">{{nowDate}}</text></view></view>
+  </view>
+  <view class="ts-tab-seg"><view class="ts-tab {{mode==='ts2date'?'active':''}}" bindtap="onMode" data-m="ts2date">时间戳→日期</view><view class="ts-tab {{mode==='date2ts'?'active':''}}" bindtap="onMode" data-m="date2ts">日期→时间戳</view></view>
+  <view class="ts-section">
+    <view class="ts-hdr"><view class="ts-dot"></view><text class="ts-title">{{mode==='ts2date'?'时间戳转日期':'日期转时间戳'}}</text></view>
+    <view class="ts-body">
+      <view class="ts-row" wx:if="{{mode==='ts2date'}}">
+        <input class="ts-input" type="number" placeholder="输入时间戳" value="{{tsInput}}" bindinput="onTsInput" />
+        <view class="ts-opts"><view class="ts-opt {{tsUnit==='s'?'active':''}}" bindtap="onTsUnit" data-u="s">秒(s)</view><view class="ts-opt {{tsUnit==='ms'?'active':''}}" bindtap="onTsUnit" data-u="ms">毫秒(ms)</view></view>
+      </view>
+      <view class="ts-row" wx:if="{{mode==='date2ts'}}">
+        <picker mode="date" value="{{dateInput}}" bindchange="onDateInput"><view class="ts-picker"><text> </text><text>{{dateInput}}</text></view></picker>
+      </view>
+    </view>
+  </view>
+  <view class="ts-section" wx:if="{{convertResult}}">
+    <view class="ts-hdr"><view class="ts-dot" style="background:#71A5FF"></view><text class="ts-title">转换结果</text></view>
+    <view class="ts-body">
+      <view class="ts-info-list">
+        <view class="ts-info-item" wx:for="{{convertResult}}" wx:key="label"><text class="ts-key">{{item.label}}</text><text class="ts-val">{{item.value}}</text></view>
+      </view>
+    </view>
+  </view>
+</view>

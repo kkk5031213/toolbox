@@ -1,0 +1,23 @@
+/* pages/riddle/riddle.wxss */
+.rd-page{min-height:100vh;background:#F6F8FC;padding:24rpx;padding-bottom:120rpx}
+.rd-card{background:#fff;border-radius:24rpx;padding:40rpx;margin-bottom:24rpx;box-shadow:0 4rpx 16rpx rgba(0,0,0,0.08);text-align:center}
+.rd-num{font-size:24rpx;color:#9BA4B5;display:block;margin-bottom:24rpx}
+.rd-question{font-size:36rpx;font-weight:600;color:#1A2233;display:block;line-height:1.6;margin-bottom:32rpx}
+.rd-answer{background:#EBF2FF;border-radius:16rpx;padding:24rpx;min-height:80rpx;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rd-answer-label{font-size:28rpx;color:#71A5FF;font-weight:500}
+.rd-answer-text{font-size:32rpx;font-weight:600;color:#71A5FF;margin-top:12rpx}
+.rd-btns{display:flex;gap:20rpx}
+.rd-btn{flex:1;height:88rpx;border-radius:16rpx;display:flex;align-items:center;justify-content:center;font-size:28rpx;font-weight:600;background:#fff;color:#5A6578}
+.rd-btn.disabled{opacity:0.4}
+.rd-btn.primary{background:linear-gradient(150deg,#71A5FF,#5B8DEF);color:#fff}
+.rd-section{background:#fff;border-radius:24rpx;margin-bottom:24rpx;box-shadow:0 2rpx 12rpx rgba(0,0,0,0.04);overflow:hidden}
+.rd-hdr{display:flex;align-items:center;padding:24rpx 28rpx 12rpx}
+.rd-dot{width:8rpx;height:28rpx;border-radius:4rpx;background:#71A5FF;margin-right:12rpx}
+.rd-title{font-size:26rpx;font-weight:600;color:#5A6578}
+.rd-body{padding:8rpx 28rpx 28rpx}
+.rd-feature-list{display:flex;flex-direction:column;gap:20rpx}
+.rd-feature-item{display:flex;align-items:flex-start}
+.rd-feature-icon{font-size:36rpx;margin-right:16rpx;flex-shrink:0}
+.rd-feature-text{display:flex;flex-direction:column}
+.rd-feature-title{font-size:26rpx;font-weight:600;color:#1A2233;margin-bottom:4rpx}
+.rd-feature-desc{font-size:22rpx;color:#9BA4B5}

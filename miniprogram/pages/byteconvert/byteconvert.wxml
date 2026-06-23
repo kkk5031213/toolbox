@@ -1,0 +1,35 @@
+<!-- pages/byteconvert/byteconvert.wxml -->
+<view class="bc-page">
+  <!-- 功能介绍 -->
+  <view class="bc-section">
+    <view class="bc-hdr"><view class="bc-dot" style="background:#71A5FF"></view><text class="bc-title">功能介绍</text></view>
+    <view class="bc-body">
+      <view class="bc-feature-list">
+        <view class="bc-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="bc-feature-icon">{{item.icon}}</text>
+          <view class="bc-feature-text">
+            <text class="bc-feature-title">{{item.title}}</text>
+            <text class="bc-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="bc-section">
+    <view class="bc-hdr"><view class="bc-dot"></view><text class="bc-title">输入数值</text></view>
+    <view class="bc-body">
+      <view class="bc-row"><input class="bc-input" type="digit" value="{{input}}" bindinput="onInput" /><picker range="{{units}}" value="{{unitIdx}}" bindchange="onUnitChange"><view class="bc-picker"><text>{{units[unitIdx]}}</text></view></picker></view>
+      <view class="bc-opts"><view class="bc-opt {{useBinary?'active':''}}" bindtap="onBinary">1024进制</view><view class="bc-opt {{!useBinary?'active':''}}" bindtap="onDecimal">1000进制</view></view>
+    </view>
+  </view>
+  <view class="bc-section" wx:if="{{results}}">
+    <view class="bc-hdr"><view class="bc-dot" style="background:#71A5FF"></view><text class="bc-title">转换结果</text></view>
+    <view class="bc-body">
+      <view class="bc-result {{item.active?'active':''}}" wx:for="{{results}}" wx:key="unit">
+        <text class="bc-result-unit">{{item.unit}}</text>
+        <text class="bc-result-val">{{item.value}}</text>
+        <view class="bc-copy" bindtap="onCopy" data-v="{{item.value}}">复制</view>
+      </view>
+    </view>
+  </view>
+</view>

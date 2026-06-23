@@ -1,0 +1,18 @@
+# WorkBuddy and Qoder directories
+.workbuddy/
+.qoder/
+
+# Node modules
+node_modules/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log

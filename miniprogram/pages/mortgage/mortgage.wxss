@@ -1,0 +1,268 @@
+/* pages/mortgage/mortgage.wxss */
+
+.mt-page {
+  min-height: 100vh;
+  background: #F6F8FC;
+  padding: 24rpx;
+}
+
+/* ── 还款方式切换 ── */
+.mt-tab-seg {
+  display: flex;
+  background: #EDF0F5;
+  border-radius: 16rpx;
+  padding: 6rpx;
+  margin-bottom: 24rpx;
+}
+
+.mt-tab {
+  flex: 1;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #5A6578;
+  transition: all 0.2s ease;
+}
+
+.mt-tab.active {
+  background: #fff;
+  color: #71A5FF;
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+/* ── 卡片区块 ── */
+.mt-section {
+  background: #fff;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.mt-header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx 12rpx;
+}
+
+.mt-dot {
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  background: #71A5FF;
+  margin-right: 12rpx;
+}
+
+.mt-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5A6578;
+}
+
+.mt-body {
+  padding: 8rpx 28rpx 28rpx;
+}
+
+/* ── 表单字段 ── */
+.mt-field {
+  margin-bottom: 28rpx;
+}
+
+.mt-field:last-child {
+  margin-bottom: 0;
+}
+
+.mt-field-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.mt-field-value {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #71A5FF;
+}
+
+.mt-label {
+  font-size: 24rpx;
+  color: #5A6578;
+  font-weight: 500;
+}
+
+.mt-input {
+  height: 88rpx;
+  border: 2rpx solid #EDF0F5;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  background: #F6F8FC;
+  font-size: 30rpx;
+  color: #1A2233;
+}
+
+/* ── 滑块 ── */
+.mt-slider {
+  margin: 4rpx -8rpx;
+}
+
+/* ── 快捷选择按钮 ── */
+.mt-pick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.mt-pick-btn {
+  font-size: 22rpx;
+  color: #5A6578;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  background: #F6F8FC;
+  border: 2rpx solid transparent;
+  transition: all 0.15s ease;
+}
+
+.mt-pick-btn.active {
+  color: #71A5FF;
+  background: #EBF2FF;
+  border-color: #71A5FF;
+  font-weight: 600;
+}
+
+/* ── 结果区域 ── */
+.mt-result-section {
+  animation: mtFadeIn 0.3s ease;
+}
+
+@keyframes mtFadeIn {
+  from { opacity: 0; transform: translateY(16rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 月供高亮卡片 ── */
+.mt-hero {
+  background: linear-gradient(135deg, #71A5FF 0%, #5B8DEF 100%);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.mt-hero-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.mt-hero-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4rpx;
+}
+
+.mt-hero-symbol {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.mt-hero-num {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.mt-hero-sub {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.7);
+  display: block;
+  margin-top: 12rpx;
+}
+
+/* ── 四宫格统计 ── */
+.mt-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.mt-stat {
+  background: #F6F8FC;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  text-align: center;
+}
+
+.mt-stat-val {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A2233;
+  margin-bottom: 4rpx;
+}
+
+.mt-stat-label {
+  font-size: 22rpx;
+  color: #9BA4B5;
+}
+
+/* ── 还款构成比例条 ── */
+.mt-ratio-section {
+  padding-top: 8rpx;
+}
+
+.mt-ratio-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #5A6578;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.mt-ratio-bar {
+  display: flex;
+  height: 20rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+  margin-bottom: 12rpx;
+}
+
+.mt-ratio-principal {
+  background: #71A5FF;
+  transition: width 0.3s ease;
+}
+
+.mt-ratio-interest {
+  background: #FBBF24;
+  transition: width 0.3s ease;
+}
+
+.mt-ratio-legend {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mt-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+  color: #5A6578;
+}
+
+.mt-legend-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}

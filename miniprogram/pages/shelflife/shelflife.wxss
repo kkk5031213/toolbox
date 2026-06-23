@@ -1,0 +1,225 @@
+/* pages/shelflife/shelflife.wxss */
+.sl-page {
+  min-height: 100vh;
+  background-color: #F6F8FC;
+  padding: 24rpx;
+}
+
+/* ── Section 通用 ── */
+.sl-section {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.sl-header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx 12rpx;
+}
+
+.sl-dot {
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  background-color: #71A5FF;
+  margin-right: 12rpx;
+}
+
+.sl-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5A6578;
+}
+
+.sl-body {
+  padding: 8rpx 28rpx 28rpx;
+}
+
+/* ── 输入行 ── */
+.sl-row {
+  margin-bottom: 20rpx;
+}
+
+.sl-row:last-child {
+  margin-bottom: 0;
+}
+
+.sl-label {
+  font-size: 24rpx;
+  color: #5A6578;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+/* ── 日期选择器 ── */
+.sl-picker {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  border: 2rpx solid #EDF0F5;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  background-color: #F6F8FC;
+}
+
+.sl-picker-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.sl-picker-text {
+  font-size: 28rpx;
+  color: #1A2233;
+  font-weight: 500;
+}
+
+/* ── 输入组 ── */
+.sl-input-group {
+  display: flex;
+  gap: 16rpx;
+}
+
+.sl-input {
+  flex: 1;
+  height: 88rpx;
+  border: 2rpx solid #EDF0F5;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A2233;
+  text-align: center;
+}
+
+/* ── 单位选择器 ── */
+.sl-unit-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  min-width: 120rpx;
+  border: 2rpx solid #EDF0F5;
+  border-radius: 16rpx;
+  background-color: #F6F8FC;
+  padding: 0 16rpx;
+}
+
+.sl-unit-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #71A5FF;
+  margin-right: 8rpx;
+}
+
+.sl-unit-arrow {
+  font-size: 20rpx;
+  color: #9BA4B5;
+}
+
+/* ── 结果卡片 ── */
+.sl-result-card {
+  background-color: #F6F8FC;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.sl-result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.sl-result-divider {
+  height: 1rpx;
+  background-color: #EDF0F5;
+  margin: 8rpx 0;
+}
+
+.sl-result-label {
+  font-size: 26rpx;
+  color: #5A6578;
+}
+
+.sl-result-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A2233;
+}
+
+.sl-result-value.expire {
+  color: #71A5FF;
+}
+
+.sl-result-value.days.fresh {
+  color: #34C77B;
+}
+
+.sl-result-value.days.warning {
+  color: #71A5FF;
+}
+
+.sl-result-value.days.expired {
+  color: #EF4444;
+}
+
+/* ── 状态提示 ── */
+.sl-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  gap: 8rpx;
+}
+
+.sl-status.fresh {
+  background-color: #D1FAE5;
+}
+
+.sl-status.warning {
+  background-color: #FEF3C7;
+}
+
+.sl-status.expired {
+  background-color: #FEE2E2;
+}
+
+.sl-status-icon {
+  font-size: 28rpx;
+}
+
+.sl-status-text {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.sl-status.fresh .sl-status-text {
+  color: #059669;
+}
+
+.sl-status.warning .sl-status-text {
+  color: #D97706;
+}
+
+.sl-status.expired .sl-status-text {
+  color: #DC2626;
+}
+
+/* ── 使用说明 ── */
+.sl-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.sl-tip-item {
+  font-size: 24rpx;
+  color: #5A6578;
+  line-height: 1.6;
+}

@@ -1,0 +1,34 @@
+<!-- pages/radixconvert/radixconvert.wxml -->
+<view class="rc-page">
+  <!-- 功能介绍 -->
+  <view class="rc-section">
+    <view class="rc-hdr"><view class="rc-dot" style="background:#71A5FF"></view><text class="rc-title">功能介绍</text></view>
+    <view class="rc-body">
+      <view class="rc-feature-list">
+        <view class="rc-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="rc-feature-icon">{{item.icon}}</text>
+          <view class="rc-feature-text">
+            <text class="rc-feature-title">{{item.title}}</text>
+            <text class="rc-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="rc-section">
+    <view class="rc-hdr"><view class="rc-dot"></view><text class="rc-title">输入数字</text></view>
+    <view class="rc-body">
+      <view class="rc-row"><input class="rc-input" value="{{input}}" bindinput="onInput" placeholder="输入数字" /><picker range="{{bases}}" value="{{baseIdx}}" bindchange="onBaseChange"><view class="rc-picker"><text>{{bases[baseIdx]}}</text></view></picker></view>
+    </view>
+  </view>
+  <view class="rc-section" wx:if="{{results}}">
+    <view class="rc-hdr"><view class="rc-dot" style="background:#71A5FF"></view><text class="rc-title">转换结果</text></view>
+    <view class="rc-body">
+      <view class="rc-result {{item.active?'active':''}}" wx:for="{{results}}" wx:key="label">
+        <text class="rc-result-label">{{item.label}}</text>
+        <text class="rc-result-val">{{item.value}}</text>
+        <view class="rc-copy" bindtap="onCopy" data-v="{{item.value}}">复制</view>
+      </view>
+    </view>
+  </view>
+</view>

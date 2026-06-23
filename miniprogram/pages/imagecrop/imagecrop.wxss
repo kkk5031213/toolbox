@@ -1,0 +1,379 @@
+/* pages/imagecrop/imagecrop.wxss */
+
+.ic-page {
+  min-height: 100vh;
+  background: #F6F8FC;
+  padding: 24rpx;
+  padding-bottom: 200rpx;
+}
+
+/* ── 上传/预览区域 ── */
+.ic-preview {
+  background: #1A2233;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  height: 520rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.ic-preview-wrap {
+  margin-bottom: 0;
+}
+
+.ic-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ic-upload-icon {
+  font-size: 72rpx;
+  margin-bottom: 16rpx;
+}
+
+.ic-upload-text {
+  font-size: 30rpx;
+  color: #fff;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.ic-upload-hint {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ic-image {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+/* ── 裁剪框覆盖层（可交互）── */
+.ic-crop-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ic-crop-mask {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.ic-crop-row {
+  display: flex;
+  flex: none;
+}
+
+/* ── 裁剪框边框 ── */
+.ic-crop-frame {
+  position: relative;
+  flex: none;
+}
+
+/* 四边线 */
+.ic-crop-line-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.ic-line-top { top: 0; }
+.ic-line-bottom { bottom: 0; }
+
+.ic-crop-line-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2rpx;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.ic-line-left { left: 0; }
+.ic-line-right { right: 0; }
+
+/* 四角拖拽手柄（放大触摸区域） */
+.ic-crop-corner {
+  position: absolute;
+  width: 40rpx;
+  height: 40rpx;
+  border-color: #71A5FF;
+  border-style: solid;
+  border-width: 0;
+  z-index: 10;
+}
+
+.ic-corner-tl { top: -20rpx; left: -20rpx; padding: 16rpx; border-top-width: 4rpx; border-left-width: 4rpx; }
+.ic-corner-tr { top: -20rpx; right: -20rpx; padding: 16rpx; border-top-width: 4rpx; border-right-width: 4rpx; }
+.ic-corner-bl { bottom: -20rpx; left: -20rpx; padding: 16rpx; border-bottom-width: 4rpx; border-left-width: 4rpx; }
+.ic-corner-br { bottom: -20rpx; right: -20rpx; padding: 16rpx; border-bottom-width: 4rpx; border-right-width: 4rpx; }
+
+/* 三分线 */
+.ic-grid-line {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.ic-grid-h1 {
+  left: 0; right: 0;
+  top: 33.33%;
+  height: 1rpx;
+}
+
+.ic-grid-h2 {
+  left: 0; right: 0;
+  top: 66.66%;
+  height: 1rpx;
+}
+
+.ic-grid-v1 {
+  top: 0; bottom: 0;
+  left: 33.33%;
+  width: 1rpx;
+}
+
+.ic-grid-v2 {
+  top: 0; bottom: 0;
+  left: 66.66%;
+  width: 1rpx;
+}
+
+/* ── 卡片区块 ── */
+.ic-section {
+  background: #fff;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.ic-header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx 12rpx;
+}
+
+.ic-dot {
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  background: #71A5FF;
+  margin-right: 12rpx;
+}
+
+.ic-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5A6578;
+}
+
+.ic-body {
+  padding: 8rpx 28rpx 28rpx;
+}
+
+/* ── 图片信息 ── */
+.ic-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 12rpx;
+}
+
+.ic-info-item {
+  text-align: center;
+  background: #F6F8FC;
+  border-radius: 12rpx;
+  padding: 16rpx 8rpx;
+}
+
+.ic-info-val {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1A2233;
+  margin-bottom: 4rpx;
+}
+
+.ic-info-label {
+  font-size: 20rpx;
+  color: #9BA4B5;
+}
+
+/* ── 裁剪比例 ── */
+.ic-ratio-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.ic-ratio-btn {
+  flex: 1;
+  min-width: 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 8rpx;
+  border-radius: 16rpx;
+  background: #F6F8FC;
+  border: 2rpx solid transparent;
+  transition: all 0.15s ease;
+}
+
+.ic-ratio-btn.active {
+  background: #EBF2FF;
+  border-color: #71A5FF;
+}
+
+.ic-ratio-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40rpx;
+}
+
+.ic-ratio-box {
+  border: 2rpx solid #9BA4B5;
+  border-radius: 4rpx;
+}
+
+.ic-ratio-btn.active .ic-ratio-box {
+  border-color: #71A5FF;
+}
+
+.ic-ratio-label {
+  font-size: 22rpx;
+  color: #5A6578;
+  font-weight: 500;
+}
+
+.ic-ratio-btn.active .ic-ratio-label {
+  color: #71A5FF;
+  font-weight: 600;
+}
+
+/* ── 操作栏 ── */
+.ic-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.ic-tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.ic-tool-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.ic-tool-text {
+  font-size: 20rpx;
+  color: #5A6578;
+}
+
+/* ── 确认按钮 ── */
+.ic-action-bar {
+  padding: 0 24rpx;
+  margin-bottom: 48rpx;
+}
+
+.ic-btn {
+  height: 96rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.ic-btn.primary {
+  background: linear-gradient(150deg, #71A5FF, #5B8DEF);
+  color: #fff;
+  box-shadow: 0 6rpx 16rpx rgba(113, 165, 255, 0.3);
+}
+
+.ic-btn.primary.disabled {
+  opacity: 0.6;
+}
+
+/* ── 拖动提示 ── */
+.ic-drag-hint {
+  text-align: center;
+  font-size: 22rpx;
+  color: #9BA4B5;
+  margin-top: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+/* ── 功能介绍 ── */
+.ic-feature-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.ic-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  background: #F6F8FC;
+  border-radius: 16rpx;
+  padding: 20rpx 16rpx;
+}
+
+.ic-feature-icon {
+  font-size: 36rpx;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2rpx;
+}
+
+.ic-feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.ic-feature-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1A2233;
+}
+
+.ic-feature-desc {
+  font-size: 20rpx;
+  color: #9BA4B5;
+  line-height: 1.4;
+}
+
+/* ── 隐藏 Canvas ── */
+.ic-hidden-canvas {
+  position: fixed;
+  left: -9999rpx;
+  top: -9999rpx;
+  width: 200rpx;
+  height: 200rpx;
+}

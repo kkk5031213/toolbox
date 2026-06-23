@@ -1,0 +1,29 @@
+/* pages/cleandust/cleandust.wxss */
+.cd-page{min-height:100vh;background:#F6F8FC;padding:24rpx;padding-bottom:120rpx}
+.cd-section{background:#fff;border-radius:24rpx;margin-bottom:24rpx;box-shadow:0 2rpx 12rpx rgba(0,0,0,0.04);overflow:hidden}
+.cd-hdr{display:flex;align-items:center;padding:24rpx 28rpx 12rpx}
+.cd-dot{width:8rpx;height:28rpx;border-radius:4rpx;background:#71A5FF;margin-right:12rpx}
+.cd-title{font-size:26rpx;font-weight:600;color:#5A6578}
+.cd-body{padding:8rpx 28rpx 28rpx}
+.cd-opts{display:flex;gap:12rpx}
+.cd-opt{flex:1;height:72rpx;border-radius:16rpx;background:#F6F8FC;display:flex;align-items:center;justify-content:center;font-size:26rpx;color:#5A6578;border:2rpx solid transparent}
+.cd-opt.active{background:#EBF2FF;color:#71A5FF;border-color:#71A5FF;font-weight:600}
+.cd-slider-row{display:flex;align-items:center;gap:12rpx}
+.cd-slider-row slider{flex:1}
+.cd-label{font-size:24rpx;color:#5A6578}
+.cd-val{font-size:28rpx;font-weight:600;color:#1A2233;min-width:80rpx;text-align:right}
+.cd-center{text-align:center;padding:40rpx 0}
+.cd-circle{width:160rpx;height:160rpx;border-radius:50%;background:#EBF2FF;margin:0 auto 24rpx;display:flex;align-items:center;justify-content:center;font-size:64rpx;box-shadow:0 8rpx 32rpx rgba(113,165,255,0.2)}
+.cd-circle.playing{background:linear-gradient(150deg,#71A5FF,#5B8DEF);box-shadow:0 0 60rpx rgba(113,165,255,0.5);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.cd-tip{font-size:28rpx;color:#1A2233;font-weight:500;display:block;margin-bottom:8rpx}
+.cd-hint{font-size:24rpx;color:#9BA4B5;text-align:center;padding:0 40rpx}
+.cd-countdown{font-size:36rpx;font-weight:700;color:#71A5FF;display:block;margin-bottom:16rpx}
+.cd-progress{height:12rpx;border-radius:6rpx;background:#EDF0F5;margin:0 40rpx 24rpx;overflow:hidden}
+.cd-progress-bar{height:100%;border-radius:6rpx;background:linear-gradient(90deg,#71A5FF,#5B8DEF);transition:width 1s linear}
+.cd-feature-list{display:flex;flex-direction:column;gap:20rpx}
+.cd-feature-item{display:flex;align-items:flex-start}
+.cd-feature-icon{font-size:36rpx;margin-right:16rpx;flex-shrink:0}
+.cd-feature-text{display:flex;flex-direction:column}
+.cd-feature-title{font-size:26rpx;font-weight:600;color:#1A2233;margin-bottom:4rpx}
+.cd-feature-desc{font-size:22rpx;color:#9BA4B5}

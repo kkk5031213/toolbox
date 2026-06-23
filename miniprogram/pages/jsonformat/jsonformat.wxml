@@ -1,0 +1,37 @@
+<!-- pages/jsonformat/jsonformat.wxml -->
+<view class="jf-page">
+  <!-- 功能介绍 -->
+  <view class="jf-section">
+    <view class="jf-hdr"><view class="jf-dot" style="background:#71A5FF"></view><text class="jf-title">功能介绍</text></view>
+    <view class="jf-body">
+      <view class="jf-feature-list">
+        <view class="jf-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="jf-feature-icon">{{item.icon}}</text>
+          <view class="jf-feature-text">
+            <text class="jf-feature-title">{{item.title}}</text>
+            <text class="jf-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="jf-section">
+    <view class="jf-hdr"><view class="jf-dot"></view><text class="jf-title">输入JSON</text></view>
+    <view class="jf-body"><textarea class="jf-textarea" placeholder="粘贴JSON字符串..." value="{{input}}" bindinput="onInput" /></view>
+  </view>
+  <view class="jf-btns">
+    <view class="jf-btn primary" bindtap="onFormat">格式化</view>
+    <view class="jf-btn secondary" bindtap="onMinify">压缩</view>
+    <view class="jf-btn outline" bindtap="onCopy">复制</view>
+  </view>
+  <view class="jf-section" wx:if="{{result}}">
+    <view class="jf-hdr"><view class="jf-dot" style="background:#71A5FF"></view><text class="jf-title">格式化结果</text></view>
+    <view class="jf-body">
+      <view class="jf-code">{{result}}</view>
+      <view class="jf-status">
+        <text class="jf-valid {{valid?'yes':'no'}}">{{valid ? '✅ JSON有效' : '❌ JSON无效'}}</text>
+        <text class="jf-info" wx:if="{{valid}}">{{lineCount}}行 · {{charCount}}字符</text>
+      </view>
+    </view>
+  </view>
+</view>

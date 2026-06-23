@@ -1,0 +1,65 @@
+<!-- pages/randomnum/randomnum.wxml -->
+<view class="rn-page">
+  <!-- 功能介绍 -->
+  <view class="rn-section">
+    <view class="rn-hdr"><view class="rn-dot" style="background:#71A5FF"></view><text class="rn-title">功能介绍</text></view>
+    <view class="rn-body">
+      <view class="rn-feature-list">
+        <view class="rn-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="rn-feature-icon">{{item.icon}}</text>
+          <view class="rn-feature-text">
+            <text class="rn-feature-title">{{item.title}}</text>
+            <text class="rn-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 参数设置 -->
+  <view class="rn-section">
+    <view class="rn-hdr"><view class="rn-dot"></view><text class="rn-title">设置参数</text></view>
+    <view class="rn-body">
+      <view class="rn-input-group">
+        <view class="rn-input-wrap">
+          <text class="rn-label">最小值</text>
+          <input class="rn-input" type="text" value="{{minStr}}" bindinput="onMinInput" bindblur="onMinBlur" />
+        </view>
+        <view class="rn-divider">~</view>
+        <view class="rn-input-wrap">
+          <text class="rn-label">最大值</text>
+          <input class="rn-input" type="text" value="{{maxStr}}" bindinput="onMaxInput" bindblur="onMaxBlur" />
+        </view>
+      </view>
+      <view class="rn-row">
+        <text class="rn-label">生成数量</text>
+        <input class="rn-input rn-input-short" type="text" value="{{countStr}}" bindinput="onCountInput" bindblur="onCountBlur" />
+      </view>
+      <view class="rn-toggle-row">
+        <text class="rn-toggle-label">不允许重复</text>
+        <view class="rn-toggle {{noRepeat?'on':''}}" bindtap="onToggleRepeat">
+          <view class="rn-toggle-dot"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <view class="rn-btn primary" bindtap="onGenerate">🎲 生成随机数</view>
+
+  <!-- 结果展示 -->
+  <view class="rn-section" wx:if="{{results.length}}">
+    <view class="rn-hdr">
+      <view class="rn-dot" style="background:#34C77B"></view>
+      <text class="rn-title">生成结果</text>
+      <view class="rn-copy-btn" bindtap="onCopy">复制</view>
+    </view>
+    <view class="rn-body">
+      <view class="rn-results">
+        <view class="rn-ball" wx:for="{{results}}" wx:key="*this">
+          <text class="rn-ball-num">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

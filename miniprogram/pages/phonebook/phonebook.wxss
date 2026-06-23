@@ -1,0 +1,192 @@
+/* pages/phonebook/phonebook.wxss */
+.pb-page {
+  min-height: 100vh;
+  background-color: #F6F8FC;
+}
+
+/* ── 搜索栏 ── */
+.pb-search {
+  padding: 16rpx 24rpx;
+  background: linear-gradient(150deg, #71A5FF 0%, #5B8FE8 100%);
+}
+
+.pb-search-bar {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 36rpx;
+  padding: 0 28rpx;
+}
+
+.pb-search-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+  opacity: 0.8;
+}
+
+.pb-search-input {
+  flex: 1;
+  height: 72rpx;
+  font-size: 28rpx;
+  color: #ffffff;
+}
+
+/* ── 分类标签 ── */
+.pb-tags-scroll {
+  background-color: #ffffff;
+  white-space: nowrap;
+  border-bottom: 1rpx solid #EDF0F5;
+}
+
+.pb-tags {
+  display: inline-flex;
+  padding: 16rpx 24rpx;
+  gap: 12rpx;
+}
+
+.pb-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 28rpx;
+  border-radius: 32rpx;
+  background-color: #F6F8FC;
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.pb-tag text {
+  font-size: 26rpx;
+  color: #5A6578;
+  font-weight: 500;
+}
+
+/* 选中状态 - 更明显的视觉效果 */
+.pb-tag.active {
+  background-color: #EBF2FF;
+  border-color: #71A5FF;
+  box-shadow: 0 2rpx 8rpx rgba(113, 165, 255, 0.2);
+}
+
+.pb-tag.active text {
+  color: #71A5FF;
+  font-weight: 600;
+}
+
+/* ── 号码列表 ── */
+.pb-list {
+  padding: 16rpx 24rpx;
+}
+
+/* ── 分类区块 ── */
+.pb-section {
+  margin-bottom: 24rpx;
+}
+
+.pb-section-header {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0 12rpx;
+}
+
+.pb-section-dot {
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  margin-right: 12rpx;
+}
+
+.pb-section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A2233;
+  flex: 1;
+}
+
+.pb-section-count {
+  font-size: 22rpx;
+  color: #9BA4B5;
+}
+
+/* ── 号码卡片 ── */
+.pb-cards {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.03);
+}
+
+.pb-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.pb-card:last-child {
+  border-bottom: none;
+}
+
+.pb-card:active {
+  background-color: #F9FAFB;
+}
+
+.pb-card-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.pb-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pb-card-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A2233;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.pb-card-num {
+  font-size: 26rpx;
+  color: #5A6578;
+  font-family: monospace;
+}
+
+.pb-card-btn {
+  padding: 10rpx 24rpx;
+  background-color: #EBF2FF;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.pb-card-btn text {
+  font-size: 24rpx;
+  color: #71A5FF;
+  font-weight: 600;
+}
+
+/* ── 空状态 ── */
+.pb-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.pb-empty-icon {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+  opacity: 0.5;
+}
+
+.pb-empty-text {
+  font-size: 28rpx;
+  color: #9BA4B5;
+}

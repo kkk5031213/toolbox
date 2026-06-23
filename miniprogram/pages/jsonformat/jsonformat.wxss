@@ -1,0 +1,25 @@
+/* pages/jsonformat/jsonformat.wxss */
+.jf-page{min-height:100vh;background:#F6F8FC;padding:24rpx;padding-bottom:120rpx}
+.jf-section{background:#fff;border-radius:24rpx;margin-bottom:24rpx;box-shadow:0 2rpx 12rpx rgba(0,0,0,0.04);overflow:hidden}
+.jf-hdr{display:flex;align-items:center;padding:24rpx 28rpx 12rpx}
+.jf-dot{width:8rpx;height:28rpx;border-radius:4rpx;background:#9B7BFF;margin-right:12rpx}
+.jf-title{font-size:26rpx;font-weight:600;color:#5A6578}
+.jf-body{padding:8rpx 28rpx 28rpx}
+.jf-textarea{width:100%;min-height:200rpx;border:2rpx solid #EDF0F5;border-radius:16rpx;padding:20rpx;font-size:24rpx;color:#1A2233;font-family:monospace;line-height:1.6}
+.jf-btns{display:flex;gap:12rpx;margin-bottom:24rpx}
+.jf-btn{flex:1;height:72rpx;border-radius:14rpx;display:flex;align-items:center;justify-content:center;font-size:26rpx;font-weight:600}
+.jf-btn.primary{background:linear-gradient(150deg,#9B7BFF,#8A6AEE);color:#fff}
+.jf-btn.secondary{background:#F0ECFF;color:#9B7BFF}
+.jf-btn.outline{background:#fff;color:#9B7BFF;border:2rpx solid #9B7BFF}
+.jf-code{background:#1E1E2E;border-radius:16rpx;padding:24rpx;font-size:22rpx;font-family:monospace;color:#CDD6F4;line-height:1.6;overflow-x:auto;white-space:pre}
+.jf-status{display:flex;justify-content:space-between;margin-top:12rpx}
+.jf-valid{font-size:22rpx}
+.jf-valid.yes{color:#34C77B}
+.jf-valid.no{color:#EF4444}
+.jf-info{font-size:22rpx;color:#9BA4B5}
+.jf-feature-list{display:flex;flex-direction:column;gap:20rpx}
+.jf-feature-item{display:flex;align-items:flex-start}
+.jf-feature-icon{font-size:36rpx;margin-right:16rpx;flex-shrink:0}
+.jf-feature-text{display:flex;flex-direction:column}
+.jf-feature-title{font-size:26rpx;font-weight:600;color:#1A2233;margin-bottom:4rpx}
+.jf-feature-desc{font-size:22rpx;color:#9BA4B5}

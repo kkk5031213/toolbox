@@ -1,0 +1,10 @@
+<view class="tool-cell {{isFavorite ? 'tool-cell--favorited' : ''}}" 
+      bindtap="onTap" 
+      bindlongpress="onLongPress"
+      data-url="{{url}}">
+  <view class="tool-cell__icon-wrap" style="background-color: {{bgColor}};">
+    <text class="tool-cell__icon">{{icon}}</text>
+  </view>
+  <text class="tool-cell__name">{{name}}</text>
+  <view class="tool-cell__fav-dot" wx:if="{{isFavorite}}"></view>
+</view>

@@ -1,0 +1,154 @@
+/* pages/flashlight/flashlight.wxss */
+.flash-page {
+  min-height: 100vh;
+  background-color: #F6F8FC;
+  padding: 24rpx;
+}
+
+/* ── 隐藏的相机组件 ── */
+.flash-camera {
+  position: fixed;
+  top: -200rpx;
+  left: -200rpx;
+  width: 100rpx;
+  height: 100rpx;
+  opacity: 0;
+  z-index: -1;
+}
+
+/* ── 主开关区域 ── */
+.flash-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.flash-circle {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background-color: #EDF0F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+  transition: all 0.3s;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
+}
+
+.flash-circle.on {
+  background: linear-gradient(150deg, #71A5FF 0%, #5B8FE8 100%);
+  box-shadow: 0 0 60rpx rgba(113, 165, 255, 0.5);
+}
+
+.flash-icon {
+  font-size: 80rpx;
+}
+
+.flash-status {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A2233;
+  margin-bottom: 8rpx;
+}
+
+.flash-hint {
+  font-size: 24rpx;
+  color: #9BA4B5;
+}
+
+/* ── Section 通用 ── */
+.flash-section {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.flash-section-header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx 12rpx;
+}
+
+.flash-dot {
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  background-color: #71A5FF;
+  margin-right: 12rpx;
+}
+
+.flash-section-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5A6578;
+}
+
+.flash-section-body {
+  padding: 8rpx 28rpx 28rpx;
+}
+
+/* ── Toggle 开关 ── */
+.flash-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.flash-toggle-row:last-child {
+  border-bottom: none;
+}
+
+.flash-toggle-label {
+  font-size: 28rpx;
+  color: #1A2233;
+}
+
+.flash-toggle {
+  width: 88rpx;
+  height: 52rpx;
+  border-radius: 26rpx;
+  background-color: #EDF0F5;
+  position: relative;
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+
+.flash-toggle.on {
+  background-color: #71A5FF;
+}
+
+.flash-toggle::after {
+  content: '';
+  position: absolute;
+  top: 6rpx;
+  left: 6rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: transform 0.2s;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+.flash-toggle.on::after {
+  transform: translateX(36rpx);
+}
+
+/* ── 提示信息 ── */
+.flash-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.flash-tip {
+  font-size: 26rpx;
+  color: #5A6578;
+  line-height: 1.5;
+}

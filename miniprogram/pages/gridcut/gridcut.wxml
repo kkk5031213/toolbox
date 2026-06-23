@@ -1,0 +1,143 @@
+<!-- pages/gridcut/gridcut.wxml -->
+<view class="gc-page">
+
+  <!-- 功能介绍 -->
+  <view class="gc-section">
+    <view class="gc-hdr"><view class="gc-dot"></view><text class="gc-title">这是什么？</text></view>
+    <view class="gc-body">
+      <text class="gc-intro">九宫格切图是将一张图片均匀切割成多张小图的工具。最常见的用法是切成 3×3 = 9 张，发到朋友圈时会自动拼成一张完整大图，视觉效果非常震撼。也支持 2×2、4×4 等多种切割方式。</text>
+    </view>
+  </view>
+
+  <!-- 用途介绍 -->
+  <view class="gc-section">
+    <view class="gc-hdr"><view class="gc-dot"></view><text class="gc-title">常见用途</text></view>
+    <view class="gc-body">
+      <view class="gc-feature-list">
+        <view class="gc-feature-item" wx:for="{{useCases}}" wx:key="title">
+          <text class="gc-feature-icon">{{item.icon}}</text>
+          <view class="gc-feature-text">
+            <text class="gc-feature-title">{{item.title}}</text>
+            <text class="gc-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能特点 -->
+  <view class="gc-section">
+    <view class="gc-hdr"><view class="gc-dot"></view><text class="gc-title">功能特点</text></view>
+    <view class="gc-body">
+      <view class="gc-feature-list">
+        <view class="gc-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="gc-feature-icon">{{item.icon}}</text>
+          <view class="gc-feature-text">
+            <text class="gc-feature-title">{{item.title}}</text>
+            <text class="gc-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 上传区域 -->
+  <view class="gc-upload" wx:if="{{!imageUrl}}" bindtap="onChooseImage">
+    <view class="gc-upload-inner">
+      <text class="gc-upload-icon">#️⃣</text>
+      <text class="gc-upload-text">点击选择图片</text>
+      <text class="gc-upload-hint">支持 JPG / PNG 格式</text>
+    </view>
+  </view>
+
+  <!-- 图片信息 -->
+  <view class="gc-section" wx:if="{{imageInfo}}">
+    <view class="gc-hdr"><view class="gc-dot"></view><text class="gc-title">图片信息</text></view>
+    <view class="gc-body">
+      <view class="gc-info-grid">
+        <view class="gc-info-item">
+          <text class="gc-info-val">{{imageInfo.width}}</text>
+          <text class="gc-info-label">宽 (px)</text>
+        </view>
+        <view class="gc-info-item">
+          <text class="gc-info-val">{{imageInfo.height}}</text>
+          <text class="gc-info-label">高 (px)</text>
+        </view>
+        <view class="gc-info-item">
+          <text class="gc-info-val">{{imageInfo.size}}</text>
+          <text class="gc-info-label">文件大小</text>
+        </view>
+        <view class="gc-info-item">
+          <text class="gc-info-val">{{cols}}×{{rows}}</text>
+          <text class="gc-info-label">切割方式</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 网格预览 -->
+  <view class="gc-section" wx:if="{{cells.length > 0}}">
+    <view class="gc-hdr"><view class="gc-dot"></view><text class="gc-title">切割预览</text></view>
+    <view class="gc-body">
+      <view class="gc-preview-grid {{gap > 0 ? 'has-gap-bg' : ''}}" style="grid-template-columns: repeat({{cols}}, 1fr); gap: {{gap > 0 ? gap * 5 + 8 : 8}}rpx;">
+        <view class="gc-cell" wx:for="{{cells}}" wx:key="index"
+              style="aspect-ratio: 1; background-image: url('{{imageUrl}}'); background-size: {{cols * 100}}% {{rows * 100}}%; background-position: {{item.bgPosX}}% {{item.bgPosY}}%;">
+          <text class="gc-cell-label">{{item.index + 1}}</text>
+        </view>
+      </view>
+      <view class="gc-preview-hint">共 {{cells.length}} 格（{{cols}}列 × {{rows}}行）</view>
+    </view>
+  </view>
+
+  <!-- 切割设置 -->
+  <view class="gc-section">
+    <view class="gc-hdr"><view class="gc-dot"></view><text class="gc-title">切割方式</text></view>
+    <view class="gc-body">
+      <!-- 网格选项 -->
+      <view class="gc-grid-opts">
+        <view class="gc-opt {{cols===item.cols && rows===item.rows ? 'active' : ''}}"
+              wx:for="{{gridOptions}}" wx:key="label"
+              data-idx="{{index}}" bindtap="onGrid">
+          <text class="gc-opt-icon">{{item.icon}}</text>
+          <text class="gc-opt-label">{{item.label}}</text>
+        </view>
+      </view>
+
+      <!-- 间距滑块 -->
+      <view class="gc-gap-field">
+        <view class="gc-gap-top">
+          <text class="gc-label">格子间距</text>
+          <text class="gc-gap-val">{{gap}}%</text>
+        </view>
+        <slider class="gc-slider" min="0" max="20" value="{{gap}}" step="1"
+                activeColor="#71A5FF" backgroundColor="#EDF0F5"
+                block-color="#71A5FF" block-size="18"
+                bindchanging="onGapChanging"
+                bindchange="onGapChange" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 切割结果 -->
+  <view class="gc-section gc-result-section" wx:if="{{cutDone && cutPaths}}">
+    <view class="gc-hdr"><view class="gc-dot" style="background:#34D399"></view><text class="gc-title">切割结果（{{cutPaths.length}} 张）</text></view>
+    <view class="gc-body">
+      <view class="gc-result-grid" style="grid-template-columns: repeat({{cols}}, 1fr);">
+        <view class="gc-result-cell" wx:for="{{cutPaths}}" wx:key="label">
+          <image class="gc-result-img" src="{{item.path}}" mode="aspectFit" />
+          <text class="gc-result-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="gc-btns" wx:if="{{imageUrl}}">
+    <view class="gc-btn outline" bindtap="onReset">重新选择</view>
+    <view class="gc-btn primary {{cutting ? 'disabled' : ''}}" bindtap="{{cutting ? '' : 'onCutAll'}}">
+      {{cutting ? '切割中...' : (cutDone ? '重新切割' : '开始切割')}}
+    </view>
+    <view class="gc-btn success {{!cutDone ? 'disabled' : ''}}" bindtap="{{cutDone ? 'onSaveAll' : ''}}">保存全部</view>
+  </view>
+
+</view>

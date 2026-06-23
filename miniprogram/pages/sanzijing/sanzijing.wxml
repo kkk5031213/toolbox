@@ -1,0 +1,29 @@
+<!-- pages/sanzijing/sanzijing.wxml -->
+<view class="sz-page">
+  <!-- 功能介绍 -->
+  <view class="sz-section">
+    <view class="sz-hdr"><view class="sz-dot" style="background:#71A5FF"></view><text class="sz-title">功能介绍</text></view>
+    <view class="sz-body">
+      <view class="sz-feature-list">
+        <view class="sz-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="sz-feature-icon">{{item.icon}}</text>
+          <view class="sz-feature-text">
+            <text class="sz-feature-title">{{item.title}}</text>
+            <text class="sz-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="sz-tabs">
+    <view class="sz-tab {{activeChapter===index?'active':''}}" wx:for="{{chapters}}" wx:key="title" bindtap="onChapter" data-idx="{{index}}">{{item.title}}</view>
+  </view>
+  <view class="sz-card" wx:if="{{current}}">
+    <text class="sz-title">{{current.title}}</text>
+    <text class="sz-text">{{current.text}}</text>
+    <view class="sz-note">
+      <text class="sz-note-label">注释：</text>
+      <text class="sz-note-text">{{current.note}}</text>
+    </view>
+  </view>
+</view>

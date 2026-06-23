@@ -1,0 +1,74 @@
+<!-- pages/shelflife/shelflife.wxml -->
+<view class="sl-page">
+  <!-- 输入区域 -->
+  <view class="sl-section">
+    <view class="sl-header">
+      <view class="sl-dot"></view>
+      <text class="sl-title">输入信息</text>
+    </view>
+    <view class="sl-body">
+      <view class="sl-row">
+        <text class="sl-label">生产日期</text>
+        <picker mode="date" value="{{prodDate}}" bindchange="onDateChange">
+          <view class="sl-picker">
+            <text class="sl-picker-icon"> </text>
+            <text class="sl-picker-text">{{prodDate}}</text>
+          </view>
+        </picker>
+      </view>
+      <view class="sl-row">
+        <text class="sl-label">保质期</text>
+        <view class="sl-input-group">
+          <input class="sl-input" type="number" value="{{shelfDays}}" bindinput="onDaysChange" placeholder="输入数字" />
+          <picker range="{{units}}" value="{{unitIndex}}" bindchange="onUnitChange">
+            <view class="sl-unit-picker">
+              <text class="sl-unit-text">{{units[unitIndex]}}</text>
+              <text class="sl-unit-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 计算结果 -->
+  <view class="sl-section" wx:if="{{result}}">
+    <view class="sl-header">
+      <view class="sl-dot" style="background:#71A5FF"></view>
+      <text class="sl-title">计算结果</text>
+    </view>
+    <view class="sl-body">
+      <view class="sl-result-card">
+        <view class="sl-result-item">
+          <text class="sl-result-label">到期日期</text>
+          <text class="sl-result-value expire">{{result.expireDate}}</text>
+        </view>
+        <view class="sl-result-divider"></view>
+        <view class="sl-result-item">
+          <text class="sl-result-label">剩余天数</text>
+          <text class="sl-result-value days {{result.statusClass}}">{{result.daysLeft}} 天</text>
+        </view>
+      </view>
+      <view class="sl-status {{result.statusClass}}">
+        <text class="sl-status-icon">{{result.statusIcon}}</text>
+        <text class="sl-status-text">{{result.statusText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 使用说明 -->
+  <view class="sl-section">
+    <view class="sl-header">
+      <view class="sl-dot" style="background:#9BA4B5"></view>
+      <text class="sl-title">使用说明</text>
+    </view>
+    <view class="sl-body">
+      <view class="sl-tips">
+        <text class="sl-tip-item">  选择产品的生产日期</text>
+        <text class="sl-tip-item">  输入保质期时长</text>
+        <text class="sl-tip-item">  选择保质期单位（天/月/年）</text>
+        <text class="sl-tip-item">  系统自动计算到期日期和剩余天数</text>
+      </view>
+    </view>
+  </view>
+</view>

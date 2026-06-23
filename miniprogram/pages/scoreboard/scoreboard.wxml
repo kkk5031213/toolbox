@@ -1,0 +1,52 @@
+<!-- pages/scoreboard/scoreboard.wxml -->
+<view class="sb-page">
+  <!-- 功能介绍 -->
+  <view class="sb-section">
+    <view class="sb-hdr"><view class="sb-dot" style="background:#71A5FF"></view><text class="sb-title">功能介绍</text></view>
+    <view class="sb-body">
+      <view class="sb-feature-list">
+        <view class="sb-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="sb-feature-icon">{{item.icon}}</text>
+          <view class="sb-feature-text">
+            <text class="sb-feature-title">{{item.title}}</text>
+            <text class="sb-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="sb-card">
+    <view class="sb-row">
+      <view class="sb-team">
+        <text class="sb-name">{{teamA}}</text>
+        <text class="sb-score">{{scoreA}}</text>
+        <view class="sb-btns">
+          <view class="sb-btn minus" bindtap="onAdd" data-team="A" data-n="-3">-3</view>
+          <view class="sb-btn minus" bindtap="onAdd" data-team="A" data-n="-2">-2</view>
+          <view class="sb-btn minus" bindtap="onAdd" data-team="A" data-n="-1">-1</view>
+        </view>
+        <view class="sb-btns" style="margin-top:12rpx">
+          <view class="sb-btn" bindtap="onAdd" data-team="A" data-n="1">+1</view>
+          <view class="sb-btn" bindtap="onAdd" data-team="A" data-n="2">+2</view>
+          <view class="sb-btn" bindtap="onAdd" data-team="A" data-n="3">+3</view>
+        </view>
+      </view>
+      <text class="sb-vs">VS</text>
+      <view class="sb-team">
+        <text class="sb-name">{{teamB}}</text>
+        <text class="sb-score">{{scoreB}}</text>
+        <view class="sb-btns">
+          <view class="sb-btn minus" bindtap="onAdd" data-team="B" data-n="-3">-3</view>
+          <view class="sb-btn minus" bindtap="onAdd" data-team="B" data-n="-2">-2</view>
+          <view class="sb-btn minus" bindtap="onAdd" data-team="B" data-n="-1">-1</view>
+        </view>
+        <view class="sb-btns" style="margin-top:12rpx">
+          <view class="sb-btn" bindtap="onAdd" data-team="B" data-n="1">+1</view>
+          <view class="sb-btn" bindtap="onAdd" data-team="B" data-n="2">+2</view>
+          <view class="sb-btn" bindtap="onAdd" data-team="B" data-n="3">+3</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="sb-reset" bindtap="onReset">重置比分</view>
+</view>

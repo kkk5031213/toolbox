@@ -1,0 +1,336 @@
+/* pages/watermark/watermark.wxss */
+
+.wm-page {
+  min-height: 100vh;
+  background: #F6F8FC;
+  padding: 24rpx;
+  padding-bottom: 200rpx;
+}
+
+/* ── 卡片区块 ── */
+.wm-section {
+  background: #fff;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.wm-hdr {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx 12rpx;
+}
+
+.wm-dot {
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  background: #71A5FF;
+  margin-right: 12rpx;
+}
+
+.wm-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5A6578;
+}
+
+.wm-change {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #71A5FF;
+  padding: 4rpx 16rpx;
+  border-radius: 10rpx;
+  background: #EBF2FF;
+}
+
+.wm-body {
+  padding: 8rpx 28rpx 28rpx;
+}
+
+/* ── 功能介绍 ── */
+.wm-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.wm-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.wm-feature-icon {
+  font-size: 36rpx;
+  margin-top: 2rpx;
+  flex-shrink: 0;
+}
+
+.wm-feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.wm-feature-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1A2233;
+}
+
+.wm-feature-desc {
+  font-size: 22rpx;
+  color: #8A95A8;
+}
+
+/* ── 上传区域 ── */
+.wm-upload {
+  background: #F6F8FC;
+  border-radius: 20rpx;
+  padding: 60rpx;
+  text-align: center;
+  border: 2rpx dashed #D8DDE6;
+}
+
+.wm-upload-icon {
+  font-size: 64rpx;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.wm-upload-text {
+  font-size: 28rpx;
+  color: #5A6578;
+}
+
+/* ── 实时预览 ── */
+.wm-preview-wrap {
+  position: relative;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: #F6F8FC;
+  min-height: 360rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wm-preview-img {
+  width: 100%;
+  max-height: 500rpx;
+  border-radius: 20rpx;
+}
+
+/* 单个水印预览 */
+.wm-wm-wrap {
+  position: absolute;
+  pointer-events: none;
+}
+
+.wm-preview-wm {
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 9 宫格位置（包装容器） */
+.wm-pos-tl { top: 6%; left: 6%; }
+.wm-pos-tc { top: 6%; left: 50%; transform: translateX(-50%); }
+.wm-pos-tr { top: 6%; right: 6%; }
+.wm-pos-ml { top: 50%; left: 6%; transform: translateY(-50%); }
+.wm-pos-mc { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.wm-pos-mr { top: 50%; right: 6%; transform: translateY(-50%); }
+.wm-pos-bl { bottom: 6%; left: 6%; }
+.wm-pos-bc { bottom: 6%; left: 50%; transform: translateX(-50%); }
+.wm-pos-br { bottom: 6%; right: 6%; }
+
+/* 平铺预览 */
+.wm-tile-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 20rpx;
+  pointer-events: none;
+}
+
+.wm-tile-item {
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+/* ── 水印文字输入 ── */
+.wm-text-input {
+  height: 80rpx;
+  border: 2rpx solid #EDF0F5;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: #1A2233;
+  background: #F6F8FC;
+}
+
+/* ── 设置字段 ── */
+.wm-field {
+  margin-bottom: 24rpx;
+}
+
+.wm-field:last-child {
+  margin-bottom: 0;
+}
+
+.wm-label {
+  font-size: 24rpx;
+  color: #5A6578;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+/* ── 颜色选择 ── */
+.wm-color-row {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.wm-color-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 10rpx 16rpx;
+  border-radius: 12rpx;
+  background: #F6F8FC;
+  border: 2rpx solid transparent;
+}
+
+.wm-color-item.active {
+  border-color: #71A5FF;
+  background: #EBF2FF;
+}
+
+.wm-color-dot {
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  border: 2rpx solid #D8DDE6;
+}
+
+.wm-color-label {
+  font-size: 22rpx;
+  color: #5A6578;
+}
+
+/* ── 滑块行 ── */
+.wm-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.wm-slider-row slider {
+  flex: 1;
+}
+
+.wm-val {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1A2233;
+  min-width: 72rpx;
+  text-align: right;
+}
+
+/* ── 平铺开关行 ── */
+.wm-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wm-switch-row .wm-label {
+  margin-bottom: 0;
+}
+
+/* ── 位置网格 ── */
+.wm-pos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+}
+
+.wm-pos {
+  padding: 16rpx;
+  text-align: center;
+  border-radius: 12rpx;
+  background: #F6F8FC;
+  font-size: 24rpx;
+  color: #5A6578;
+  border: 2rpx solid transparent;
+}
+
+.wm-pos.active {
+  background: #EBF2FF;
+  color: #71A5FF;
+  font-weight: 600;
+  border-color: #71A5FF;
+}
+
+/* ── 渲染结果 ── */
+.wm-result-size {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #8A95A8;
+}
+
+.wm-result-wrap {
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #F6F8FC;
+}
+
+.wm-result-img {
+  width: 100%;
+  border-radius: 16rpx;
+}
+
+/* ── 操作按钮 ── */
+.wm-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 12rpx;
+  padding-bottom: 60rpx;
+}
+
+.wm-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.wm-btn.primary {
+  background: linear-gradient(150deg, #71A5FF, #5B8DEF);
+  color: #fff;
+}
+
+.wm-btn.success {
+  background: linear-gradient(150deg, #34D399, #10B981);
+  color: #fff;
+}
+
+.wm-btn.disabled {
+  opacity: 0.5;
+}

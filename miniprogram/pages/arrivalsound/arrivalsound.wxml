@@ -1,0 +1,35 @@
+<!-- pages/arrivalsound/arrivalsound.wxml -->
+<view class="as-page">
+  <!-- 功能介绍 -->
+  <view class="as-section">
+    <view class="as-hdr"><view class="as-dot" style="background:#71A5FF"></view><text class="as-title">功能介绍</text></view>
+    <view class="as-body">
+      <view class="as-feature-list">
+        <view class="as-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="as-feature-icon">{{item.icon}}</text>
+          <view class="as-feature-text">
+            <text class="as-feature-title">{{item.title}}</text>
+            <text class="as-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="as-display">
+    <text class="as-label">到账金额</text>
+    <text class="as-amount">¥<text class="as-num">{{amount || '0.00'}}</text></text>
+  </view>
+  <view class="as-section">
+    <view class="as-hdr"><view class="as-dot"></view><text class="as-title">设置金额</text></view>
+    <view class="as-body"><input class="as-input" type="digit" placeholder="输入金额" value="{{amount}}" bindinput="onInput" /></view>
+  </view>
+  <view class="as-section">
+    <view class="as-hdr"><view class="as-dot"></view><text class="as-title">语音风格</text></view>
+    <view class="as-body"><view class="as-opts">
+      <view class="as-opt {{style==='wechat'?'active':''}}" bindtap="onStyle" data-s="wechat">  微信支付</view>
+      <view class="as-opt {{style==='alipay'?'active':''}}" bindtap="onStyle" data-s="alipay">  支付宝</view>
+    </view></view>
+  </view>
+  <view class="as-play {{playing?'playing':''}}" bindtap="onPlay">{{playing?'🔊 播放中...':'▶ 播放到账语音'}}</view>
+  <view class="as-hint">⚠️ 使用声波合成技术生成到账提示音</view>
+</view>

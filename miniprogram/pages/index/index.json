@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "万能工具箱",
+  "usingComponents": {
+    "search-bar": "/components/search-bar/search-bar",
+    "category-section": "/components/category-section/category-section",
+    "tool-cell": "/components/tool-cell/tool-cell"
+  }
+}

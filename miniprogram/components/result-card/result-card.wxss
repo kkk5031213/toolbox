@@ -1,0 +1,51 @@
+/* result-card 组件样式 */
+.result-card {
+  margin: 24rpx 32rpx;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  opacity: 0;
+  transform: translateY(10rpx);
+  transition: all 0.3s ease;
+}
+
+.result-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.result-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx 16rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.result-card__title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #374151;
+}
+
+.result-card__copy {
+  padding: 8rpx 20rpx;
+  background-color: #EBF2FF;
+  border-radius: 20rpx;
+  transition: background-color 0.2s;
+}
+
+.result-card__copy:active {
+  background-color: #D6E4FF;
+}
+
+.result-card__copy text {
+  font-size: 22rpx;
+  color: #71A5FF;
+  font-weight: 500;
+}
+
+.result-card__body {
+  padding: 24rpx 28rpx;
+}

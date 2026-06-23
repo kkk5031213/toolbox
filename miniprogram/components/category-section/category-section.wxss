@@ -1,0 +1,39 @@
+/* category-section 组件样式 */
+.category-section {
+  margin: 20rpx 24rpx 8rpx;
+}
+
+.category-section__header {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 12rpx;
+}
+
+.category-section__indicator {
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 4rpx;
+  margin-right: 16rpx;
+}
+
+.category-section__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+  flex: 1;
+}
+
+.category-section__count {
+  font-size: 22rpx;
+  color: #9CA3AF;
+  font-weight: 400;
+}
+
+.category-section__grid {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 8rpx 0;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}

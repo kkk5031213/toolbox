@@ -1,0 +1,71 @@
+<!-- pages/index/index.wxml -->
+<view class="index-page">
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-bar">
+      <text class="search-icon"> </text>
+      <input class="search-input" 
+             placeholder="搜索工具" 
+             placeholder-class="search-placeholder"
+             value="{{keyword}}" 
+             bindinput="onSearch"
+             confirm-type="search" />
+      <view class="search-clear" wx:if="{{keyword}}" bindtap="onClearSearch">
+        <text>✕</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近使用 -->
+  <view class="recent-section" wx:if="{{recentTools.length > 0 && !keyword}}">
+    <view class="recent-header">
+      <text class="recent-title">最近使用</text>
+    </view>
+    <view class="recent-grid">
+      <view class="recent-item" wx:for="{{recentTools}}" wx:key="name" 
+            bindtap="onRecentTap" data-url="{{item.url}}">
+        <text class="recent-icon">{{item.icon}}</text>
+        <text class="recent-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 工具分类列表 -->
+  <view class="categories">
+    <view class="category-section" wx:for="{{categories}}" wx:key="name">
+      <view class="category-header">
+        <view class="category-indicator" style="background-color: {{item.indicatorColor}};"></view>
+        <text class="category-title">{{item.name}}</text>
+        <text class="category-count">{{item.tools.length}}个工具</text>
+      </view>
+      <view class="category-grid">
+        <view class="tool-cell {{tool.isFavorite ? 'tool-cell--favorited' : ''}}" 
+              wx:for="{{item.tools}}" 
+              wx:for-item="tool"
+              wx:key="name"
+              bindtap="onToolTap"
+              bindlongpress="onToolLongPress"
+              data-url="{{tool.url}}"
+              data-name="{{tool.name}}"
+              data-icon="{{tool.icon}}"
+              data-category="{{tool.category}}">
+          <view class="tool-cell__icon-wrap" style="background-color: {{tool.bgColor}};">
+            <text class="tool-cell__icon">{{tool.icon}}</text>
+          </view>
+          <text class="tool-cell__name">{{tool.name}}</text>
+          <view class="tool-cell__fav-dot" wx:if="{{tool.isFavorite}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空搜索结果 -->
+  <view class="empty-search" wx:if="{{keyword && categories.length === 0}}">
+    <text class="empty-search__icon"> </text>
+    <text class="empty-search__title">没有找到相关工具</text>
+    <text class="empty-search__desc">试试其他关键词</text>
+  </view>
+
+  <!-- 底部留白 -->
+  <view class="footer-space"></view>
+</view>

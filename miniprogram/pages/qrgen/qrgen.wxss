@@ -1,0 +1,356 @@
+/* pages/qrgen/qrgen.wxss */
+
+.qg-page {
+  min-height: 100vh;
+  background: #F6F8FC;
+  padding: 24rpx;
+  padding-bottom: 200rpx;
+}
+
+/* ── 卡片区块 ── */
+.qg-section {
+  background: #fff;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.qg-hdr {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx 12rpx;
+}
+
+.qg-dot {
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  background: #71A5FF;
+  margin-right: 12rpx;
+}
+
+.qg-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5A6578;
+}
+
+.qg-clear {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #71A5FF;
+  padding: 4rpx 16rpx;
+  border-radius: 10rpx;
+  background: #EBF2FF;
+}
+
+.qg-body {
+  padding: 8rpx 28rpx 28rpx;
+}
+
+/* ── 功能介绍 ── */
+.qg-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.qg-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.qg-feature-icon {
+  font-size: 32rpx;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.qg-feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.qg-feature-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1A2233;
+}
+
+.qg-feature-desc {
+  font-size: 22rpx;
+  color: #9BA4B5;
+  line-height: 1.5;
+}
+
+/* ── 输入区域 ── */
+.qg-textarea {
+  width: 100%;
+  min-height: 140rpx;
+  border: 2rpx solid #EDF0F5;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+  color: #1A2233;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.qg-textarea:focus {
+  border-color: #71A5FF;
+}
+
+.qg-char-count {
+  text-align: right;
+  font-size: 22rpx;
+  color: #9BA4B5;
+  margin-top: 12rpx;
+}
+
+.qg-warn {
+  color: #FF4444;
+}
+
+/* ── 设置行 ── */
+.qg-row {
+  margin-bottom: 28rpx;
+}
+
+.qg-row:last-child {
+  margin-bottom: 0;
+}
+
+.qg-label {
+  font-size: 24rpx;
+  color: #5A6578;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+/* ── 通用选项 ── */
+.qg-opts {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.qg-opt {
+  flex: 1;
+  min-width: 0;
+  height: 72rpx;
+  border-radius: 12rpx;
+  background: #F6F8FC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #5A6578;
+  border: 2rpx solid transparent;
+  white-space: nowrap;
+  padding: 0 12rpx;
+}
+
+.qg-opt.active {
+  background: #EBF2FF;
+  color: #71A5FF;
+  border-color: #71A5FF;
+  font-weight: 600;
+}
+
+/* ── 纠错等级 ── */
+.qg-ec-opts {
+  gap: 16rpx;
+}
+
+.qg-ec-opt {
+  flex: 1;
+  min-width: 0;
+  padding: 16rpx 8rpx;
+  border-radius: 12rpx;
+  background: #F6F8FC;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  border: 2rpx solid transparent;
+}
+
+.qg-ec-opt.active {
+  background: #EBF2FF;
+  border-color: #71A5FF;
+}
+
+.qg-ec-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #5A6578;
+}
+
+.qg-ec-opt.active .qg-ec-label {
+  color: #71A5FF;
+}
+
+.qg-ec-desc {
+  font-size: 20rpx;
+  color: #9BA4B5;
+}
+
+.qg-ec-opt.active .qg-ec-desc {
+  color: #4A7FD4;
+}
+
+/* ── 颜色选项 ── */
+.qg-color-opts {
+  gap: 16rpx;
+}
+
+.qg-color-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid transparent;
+  min-width: 80rpx;
+}
+
+.qg-color-opt.active {
+  border-color: #71A5FF;
+  background: #EBF2FF;
+}
+
+.qg-color-circle {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  border: 2rpx solid #E0E4EB;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qg-color-circle.qg-transparent {
+  background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 50% / 16rpx 16rpx;
+  border-color: #ccc;
+}
+
+.qg-no-bg {
+  font-size: 28rpx;
+  color: #999;
+  font-weight: bold;
+}
+
+.qg-color-label {
+  font-size: 20rpx;
+  color: #9BA4B5;
+}
+
+.qg-color-opt.active .qg-color-label {
+  color: #71A5FF;
+  font-weight: 500;
+}
+
+/* ── 预览区域 ── */
+.qg-preview-section {
+  background: #fff;
+}
+
+.qg-preview-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx 28rpx 36rpx;
+}
+
+.qg-result-img {
+  width: 400rpx;
+  height: 400rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.qg-result-info {
+  width: 100%;
+  margin-top: 24rpx;
+  background: #F6F8FC;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+}
+
+.qg-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.qg-info-label {
+  font-size: 22rpx;
+  color: #9BA4B5;
+}
+
+.qg-info-value {
+  font-size: 22rpx;
+  color: #1A2233;
+  font-weight: 500;
+}
+
+.qg-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  padding: 80rpx 0;
+}
+
+.qg-placeholder-icon {
+  font-size: 64rpx;
+  opacity: 0.4;
+}
+
+.qg-placeholder-text {
+  font-size: 26rpx;
+  color: #9BA4B5;
+}
+
+/* ── 操作按钮 ── */
+.qg-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 8rpx;
+}
+
+.qg-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.qg-btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+.qg-btn.primary {
+  background: linear-gradient(150deg, #71A5FF, #5B8DEF);
+  color: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(113, 165, 255, 0.3);
+}
+
+.qg-btn.outline {
+  background: #EBF2FF;
+  color: #71A5FF;
+  border: 2rpx solid #71A5FF;
+}

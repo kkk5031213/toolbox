@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>万能工具箱 - 全部界面原型</title>
+<style>
+:root {
+  --primary: #71A5FF;
+  --primary-dark: #5B8FE8;
+  --primary-light: #EBF2FF;
+  --primary-glow: rgba(113,165,255,0.25);
+  --bg: #F6F8FC;
+  --card: #FFFFFF;
+  --text-1: #1A2233;
+  --text-2: #5A6578;
+  --text-3: #9BA4B5;
+  --border: #EDF0F5;
+  --success: #34C77B;
+  --warning: #F5A623;
+  --danger: #EF4444;
+  --shadow-sm: 0 2px 8px rgba(26,34,51,0.05);
+  --shadow-md: 0 4px 16px rgba(26,34,51,0.08);
+  --shadow-lg: 0 8px 32px rgba(26,34,51,0.12);
+  --r-sm: 12px; --r-md: 16px; --r-lg: 20px; --r-xl: 24px;
+  --cat-life: #71A5FF; --cat-life-bg: #EBF2FF;
+  --cat-image: #F5A623; --cat-image-bg: #FEF5E7;
+  --cat-text: #34C77B; --cat-text-bg: #E8F8F0;
+  --cat-fun: #F06292; --cat-fun-bg: #FDE8F0;
+  --cat-dev: #9B7BFF; --cat-dev-bg: #F0ECFF;
+  --phone-w: 390px; --phone-h: 844px;
+  --statusbar-h: 54px; --navbar-h: 44px; --tabbar-h: 83px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:linear-gradient(160deg,#E8EFF8 0%,#D4DFEF 50%,#C8D5E8 100%);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  padding:20px 16px;-webkit-font-smoothing:antialiased;
+}
+.page-header{text-align:center;margin-bottom:16px}
+.page-header h1{font-size:18px;font-weight:700;color:var(--text-1);letter-spacing:-0.3px}
+.page-header p{font-size:12px;color:var(--text-3);margin-top:3px}
+.phone-frame{
+  width:var(--phone-w);height:var(--phone-h);background:#000;border-radius:50px;
+  padding:12px;box-shadow:0 20px 60px rgba(0,0,0,0.3);position:relative;flex-shrink:0;
+}
+.phone-screen{
+  width:100%;height:100%;background:var(--bg);border-radius:40px;overflow:hidden;
+  position:relative;display:flex;flex-direction:column;
+}
+.dynamic-island{
+  position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:126px;height:36px;background:#000;border-radius:20px;z-index:100;
+}
+.status-bar{
+  height:var(--statusbar-h);padding:14px 24px 0;display:flex;justify-content:space-between;
+  align-items:center;position:relative;z-index:50;
+}
+.status-bar .time{font-size:15px;font-weight:600;color:#fff}
+.status-bar .icons{display:flex;gap:5px;align-items:center;font-size:12px;color:#fff}
+.nav-bar{
+  height:var(--navbar-h);display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:50;padding:0 16px;flex-shrink:0;
+  background:linear-gradient(150deg,var(--primary),var(--primary-dark));
+}
+.nav-bar .nav-title{font-size:17px;font-weight:600;color:#fff}
+.nav-bar .nav-back{
+  position:absolute;left:16px;font-size:22px;color:#fff;cursor:pointer;
+  display:none;align-items:center;gap:2px;font-weight:300;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-bar .nav-back:active{opacity:0.7}
+.tab-bar{
+  height:var(--tabbar-h);background:var(--card);display:flex;align-items:flex-start;
+  padding-top:8px;border-top:0.5px solid var(--border);position:relative;z-index:50;flex-shrink:0;
+}
+.tab-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 0.15s;padding:4px 0;
+}
+.tab-item:active{transform:scale(0.92)}
+.tab-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.tab-icon svg{width:24px;height:24px;fill:none;stroke:var(--text-3);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab-label{font-size:10px;color:var(--text-3);font-weight:500;transition:color 0.2s}
+.tab-item.active .tab-icon svg{stroke:var(--primary)}
+.tab-item.active .tab-label{color:var(--primary);font-weight:600}
+.content-area{flex:1;overflow:hidden;position:relative}
+.page{
+  position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  opacity:0;transform:translateY(8px);transition:opacity 0.25s,transform 0.25s;
+  pointer-events:none;scrollbar-width:none;
+}
+.page::-webkit-scrollbar{display:none}
+.page.active{opacity:1;transform:translateY(0);pointer-events:auto}
+
+/* ── Search ── */
+.search-section{background:linear-gradient(150deg,var(--primary),var(--primary-dark));padding:0 16px 14px}
+.search-bar{display:flex;align-items:center;height:36px;background:rgba(255,255,255,0.18);border-radius:18px;padding:0 14px;backdrop-filter:blur(8px);border:0.5px solid rgba(255,255,255,0.15)}
+.search-bar:focus-within{background:rgba(255,255,255,0.25)}
+.search-bar .si{font-size:14px;margin-right:8px;opacity:0.7}
+.search-bar input{flex:1;height:100%;background:transparent;border:none;outline:none;font-size:14px;color:#fff}
+.search-bar input::placeholder{color:rgba(255,255,255,0.55)}
+.search-clear{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,0.2);display:none;align-items:center;justify-content:center;cursor:pointer;font-size:10px;color:rgba(255,255,255,0.8);margin-left:8px}
+.search-clear.visible{display:flex}
+
+/* ── Recent ── */
+.recent-section{margin:12px;background:var(--card);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow-sm)}
+.recent-header{display:flex;align-items:center;padding:4px 6px 10px}
+.recent-title{font-size:13px;font-weight:600;color:var(--text-2)}
+.recent-grid{display:flex;flex-wrap:wrap}
+.recent-item{width:25%;display:flex;flex-direction:column;align-items:center;padding:8px 0;cursor:pointer;transition:transform 0.15s}
+.recent-item:active{transform:scale(0.9)}
+.recent-item .ri-icon{font-size:22px;margin-bottom:4px}
+.recent-item .ri-name{font-size:11px;color:var(--text-2)}
+
+/* ── Category ── */
+.category-section{margin:8px 12px 4px}
+.cat-header{display:flex;align-items:center;padding:8px 6px}
+.cat-indicator{width:4px;height:16px;border-radius:2px;margin-right:8px}
+.cat-title{font-size:15px;font-weight:600;color:var(--text-1);flex:1}
+.cat-count{font-size:11px;color:var(--text-3)}
+.cat-grid{display:flex;flex-wrap:wrap;background:var(--card);border-radius:var(--r-lg);padding:4px 0;box-shadow:var(--shadow-sm)}
+.tool-cell{
+  width:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:12px 0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform 0.15s;position:relative;
+}
+.tool-cell:active{transform:scale(0.88)}
+.tool-cell .tc-icon-wrap{
+  width:48px;height:48px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;margin-bottom:6px;transition:transform 0.2s;
+}
+.tool-cell .tc-icon{font-size:22px;line-height:1}
+.tool-cell .tc-name{font-size:11px;color:var(--text-1);text-align:center;font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool-cell .tc-fav{position:absolute;top:8px;right:16px;width:6px;height:6px;border-radius:50%;background:#F5A623;display:none}
+.tool-cell.fav .tc-fav{display:block}
+.footer-space{height:20px}
+.empty-search{display:none;flex-direction:column;align-items:center;padding:60px 0}
+.empty-search.visible{display:flex}
+.empty-search .es-icon{font-size:36px;margin-bottom:12px;opacity:0.5}
+.empty-search .es-title{font-size:15px;font-weight:600;color:var(--text-1);margin-bottom:4px}
+.empty-search .es-desc{font-size:13px;color:var(--text-3)}
+
+/* ── Favorites Page ── */
+.fav-page{background:var(--bg);min-height:100%}
+.fav-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.fav-count{font-size:13px;color:var(--text-2)}
+.fav-clear{padding:5px 12px;background:#FEF0F0;border-radius:12px;font-size:12px;color:var(--danger);cursor:pointer;border:none}
+.fav-grid{display:flex;flex-wrap:wrap;background:var(--card);margin:0 12px;border-radius:var(--r-lg);padding:4px 0;box-shadow:var(--shadow-sm)}
+.fav-empty{display:flex;flex-direction:column;align-items:center;padding-top:100px}
+.fav-empty .fe-icon{font-size:44px;margin-bottom:14px;opacity:0.5}
+.fav-empty .fe-title{font-size:16px;font-weight:600;color:var(--text-1);margin-bottom:6px}
+.fav-empty .fe-desc{font-size:13px;color:var(--text-3);margin-bottom:20px}
+.fav-empty .fe-btn{padding:10px 24px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:20px;font-size:14px;color:#fff;font-weight:500;cursor:pointer;border:none;box-shadow:0 4px 12px var(--primary-glow)}
+
+/* ── Mine Page ── */
+.mine-page{background:var(--bg);min-height:100%}
+.mine-header{display:flex;align-items:center;padding:20px 16px;background:linear-gradient(150deg,var(--primary),var(--primary-dark));border-radius:0 0 24px 24px}
+.mine-avatar{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:26px;margin-right:14px;flex-shrink:0}
+.mine-nickname{font-size:18px;font-weight:600;color:#fff;display:block;margin-bottom:2px}
+.mine-desc{font-size:12px;color:rgba(255,255,255,0.75)}
+.mine-stats{display:flex;align-items:center;justify-content:space-around;background:var(--card);margin:-12px 12px 14px;border-radius:var(--r-lg);padding:16px 0;box-shadow:var(--shadow-md);position:relative;z-index:1}
+.mine-stat-item{display:flex;flex-direction:column;align-items:center;flex:1}
+.mine-stat-num{font-size:22px;font-weight:700;color:var(--text-1);font-variant-numeric:tabular-nums}
+.mine-stat-label{font-size:11px;color:var(--text-3);margin-top:2px}
+.mine-stat-div{width:0.5px;height:28px;background:var(--border)}
+.mine-menu{padding:0 12px}
+.mine-menu-group{background:var(--card);border-radius:var(--r-lg);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.mine-menu-item{display:flex;align-items:center;padding:15px 16px;cursor:pointer;border-bottom:0.5px solid var(--border);transition:background 0.15s}
+.mine-menu-item:last-child{border-bottom:none}
+.mine-menu-item:active{background:var(--bg)}
+.mm-icon{font-size:18px;margin-right:12px;width:22px;text-align:center}
+.mm-text{flex:1;font-size:14px;color:var(--text-1);font-weight:500}
+.mm-arrow{font-size:16px;color:var(--text-3)}
+.mine-footer{text-align:center;padding:24px 0 40px}
+.mine-version{font-size:11px;color:var(--text-3)}
+
+/* ── About Page ── */
+.about-page{background:var(--bg);min-height:100%}
+.about-hdr{display:flex;flex-direction:column;align-items:center;padding:30px 16px 24px;background:linear-gradient(150deg,var(--primary),var(--primary-dark));border-radius:0 0 28px 28px}
+.about-logo{width:72px;height:72px;border-radius:18px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:14px;backdrop-filter:blur(8px);border:0.5px solid rgba(255,255,255,0.12)}
+.about-name{font-size:20px;font-weight:700;color:#fff;margin-bottom:4px}
+.about-slogan{font-size:13px;color:rgba(255,255,255,0.75);margin-bottom:10px}
+.about-ver{font-size:11px;color:rgba(255,255,255,0.55);background:rgba(255,255,255,0.1);padding:3px 12px;border-radius:12px}
+.about-section{margin:14px 12px}
+.about-section-title{font-size:14px;font-weight:600;color:var(--text-1);padding:8px 4px}
+.about-features{background:var(--card);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.about-feature{display:flex;align-items:center;padding:14px 16px;border-bottom:0.5px solid var(--border)}
+.about-feature:last-child{border-bottom:none}
+.af-icon{font-size:22px;margin-right:12px;width:26px;text-align:center}
+.af-info{flex:1}
+.af-name{font-size:14px;font-weight:600;color:var(--text-1);display:block;margin-bottom:2px}
+.af-desc{font-size:12px;color:var(--text-2)}
+.about-contact{background:var(--card);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);padding:14px 16px}
+.ac-label{font-size:13px;font-weight:600;color:var(--text-1);display:block;margin-bottom:4px}
+.ac-value{font-size:12px;color:var(--text-2)}
+.about-footer{display:flex;flex-direction:column;align-items:center;padding:24px 0 40px}
+.about-copyright{font-size:11px;color:var(--text-3);margin-bottom:4px}
+.about-motto{font-size:10px;color:var(--text-3);opacity:0.6}
+
+/* ═══════════════════════════════════════════
+   TOOL DETAIL PAGES
+   ═══════════════════════════════════════════ */
+.tool-page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--bg);scrollbar-width:none;opacity:0;transform:translateX(100%);transition:opacity 0.3s,transform 0.3s;pointer-events:none;z-index:60}
+.tool-page::-webkit-scrollbar{display:none}
+.tool-page.active{opacity:1;transform:translateX(0);pointer-events:auto}
+
+/* Tool Header */
+.tool-hdr{padding:20px 16px 16px;display:flex;align-items:center;gap:14px}
+.tool-hdr-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.tool-hdr-info{flex:1}
+.tool-hdr-name{font-size:18px;font-weight:700;color:var(--text-1);display:block;margin-bottom:3px}
+.tool-hdr-desc{font-size:12px;color:var(--text-2)}
+
+/* Tool Sections */
+.tool-section{margin:0 12px 12px;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+.tool-section-title{font-size:13px;font-weight:600;color:var(--text-2);padding:14px 16px 8px;display:flex;align-items:center;gap:6px}
+.tool-section-title .st-dot{width:4px;height:14px;border-radius:2px}
+.tool-section-body{padding:0 16px 16px}
+
+/* Inputs */
+.tool-input{width:100%;height:44px;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:0 14px;font-size:15px;color:var(--text-1);background:var(--bg);transition:border-color 0.2s;outline:none}
+.tool-input:focus{border-color:var(--primary);background:#fff}
+.tool-input::placeholder{color:var(--text-3)}
+.tool-textarea{width:100%;min-height:100px;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;font-size:14px;color:var(--text-1);background:var(--bg);transition:border-color 0.2s;outline:none;resize:none;line-height:1.6}
+.tool-textarea:focus{border-color:var(--primary);background:#fff}
+.tool-row{display:flex;gap:10px;margin-bottom:10px}
+.tool-row:last-child{margin-bottom:0}
+.tool-row .tool-input{flex:1}
+.tool-label{font-size:12px;color:var(--text-2);margin-bottom:6px;display:block;font-weight:500}
+.tool-select{height:44px;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:0 14px;font-size:14px;color:var(--text-1);background:var(--bg);cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%239BA4B5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.tool-select:focus{border-color:var(--primary)}
+
+/* Slider */
+.tool-slider-wrap{display:flex;align-items:center;gap:12px}
+.tool-slider{flex:1;-webkit-appearance:none;height:6px;border-radius:3px;background:var(--border);outline:none}
+.tool-slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--primary);box-shadow:0 2px 8px var(--primary-glow);cursor:pointer}
+.tool-slider-val{font-size:14px;font-weight:600;color:var(--text-1);min-width:36px;text-align:right}
+
+/* Toggle */
+.tool-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.tool-toggle-row:last-child{border-bottom:none}
+.tool-toggle-label{font-size:14px;color:var(--text-1)}
+.tool-toggle{width:44px;height:26px;border-radius:13px;background:var(--border);position:relative;cursor:pointer;transition:background 0.2s}
+.tool-toggle.on{background:var(--primary)}
+.tool-toggle::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform 0.2s;box-shadow:0 1px 4px rgba(0,0,0,0.15)}
+.tool-toggle.on::after{transform:translateX(18px)}
+
+/* Buttons */
+.tool-btn{display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:var(--r-sm);font-size:15px;font-weight:600;cursor:pointer;border:none;transition:transform 0.15s,opacity 0.15s;padding:0 20px}
+.tool-btn:active{transform:scale(0.97);opacity:0.85}
+.tool-btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 4px 12px var(--primary-glow)}
+.tool-btn-secondary{background:var(--primary-light);color:var(--primary)}
+.tool-btn-outline{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
+.tool-btn-full{width:100%;height:48px;border-radius:var(--r-md);font-size:16px}
+.tool-btn-sm{height:36px;font-size:13px;padding:0 14px;border-radius:10px}
+.tool-btn-row{display:flex;gap:10px;margin-top:12px}
+.tool-btn-row .tool-btn{flex:1}
+
+/* Result Card */
+.result-card{background:var(--primary-light);border-radius:var(--r-md);padding:14px 16px;margin-top:12px;position:relative}
+.result-label{font-size:12px;color:var(--text-2);margin-bottom:6px;display:block}
+.result-value{font-size:18px;font-weight:700;color:var(--primary);word-break:break-all}
+.result-value.lg{font-size:24px}
+.result-copy{position:absolute;top:14px;right:14px;padding:5px 10px;background:var(--primary);color:#fff;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;border:none}
+.result-copy:active{opacity:0.8}
+
+/* Stats Grid */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-card{background:var(--bg);border-radius:var(--r-md);padding:14px;text-align:center}
+.stat-val{font-size:22px;font-weight:700;color:var(--text-1);display:block;margin-bottom:2px}
+.stat-label{font-size:11px;color:var(--text-3)}
+.stat-card.primary{background:var(--primary-light)}
+.stat-card.primary .stat-val{color:var(--primary)}
+
+/* Tab Segments */
+.tab-seg{display:flex;background:var(--bg);border-radius:var(--r-sm);padding:3px;margin-bottom:12px}
+.tab-seg-item{flex:1;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:13px;font-weight:500;color:var(--text-2);cursor:pointer;transition:all 0.2s}
+.tab-seg-item.active{background:var(--card);color:var(--primary);font-weight:600;box-shadow:var(--shadow-sm)}
+
+/* Grid Options */
+.opt-grid{display:flex;flex-wrap:wrap;gap:8px}
+.opt-item{padding:8px 16px;border-radius:var(--r-sm);background:var(--bg);font-size:13px;color:var(--text-2);cursor:pointer;transition:all 0.15s;border:1.5px solid transparent}
+.opt-item.active{background:var(--primary-light);color:var(--primary);border-color:var(--primary);font-weight:600}
+.opt-item:active{transform:scale(0.95)}
+
+/* Calculator Keypad */
+.calc-display{background:var(--text-1);border-radius:var(--r-lg);padding:20px;margin:0 12px 12px;text-align:right}
+.calc-expr{font-size:14px;color:rgba(255,255,255,0.5);min-height:20px;margin-bottom:8px}
+.calc-result{font-size:40px;font-weight:300;color:#fff;font-variant-numeric:tabular-nums}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px}
+.calc-btn{height:56px;border-radius:var(--r-md);font-size:20px;font-weight:500;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;transition:transform 0.1s,opacity 0.1s}
+.calc-btn:active{transform:scale(0.93);opacity:0.8}
+.calc-btn.num{background:var(--card);color:var(--text-1);box-shadow:var(--shadow-sm)}
+.calc-btn.op{background:var(--primary);color:#fff}
+.calc-btn.func{background:var(--bg);color:var(--text-2)}
+.calc-btn.zero{grid-column:span 2}
+
+/* Pomodoro Circle */
+.pomo-circle{width:200px;height:200px;border-radius:50%;margin:20px auto;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.pomo-circle svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.pomo-circle circle{fill:none;stroke-width:6;stroke-linecap:round}
+.pomo-time{font-size:48px;font-weight:200;color:var(--text-1);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.pomo-status{font-size:13px;color:var(--text-2);position:relative;z-index:1;margin-top:4px}
+.pomo-controls{display:flex;gap:16px;justify-content:center;margin-top:16px}
+.pomo-btn{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;border:none;transition:transform 0.15s}
+.pomo-btn:active{transform:scale(0.9)}
+.pomo-btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 12px var(--primary-glow)}
+.pomo-btn-secondary{background:var(--bg);color:var(--text-2)}
+.pomo-tomatoes{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.pomo-tomato{font-size:24px;opacity:0.2}
+.pomo-tomato.done{opacity:1}
+
+/* Scoreboard */
+.score-row{display:flex;align-items:center;gap:12px;padding:16px 0}
+.score-team{flex:1;text-align:center}
+.score-name{font-size:14px;font-weight:600;color:var(--text-1);margin-bottom:8px}
+.score-num{font-size:56px;font-weight:200;color:var(--text-1);font-variant-numeric:tabular-nums;margin-bottom:12px}
+.score-btns{display:flex;gap:6px;justify-content:center}
+.score-btn{width:44px;height:36px;border-radius:10px;background:var(--bg);color:var(--text-2);font-size:14px;font-weight:600;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center}
+.score-btn:active{background:var(--primary-light);color:var(--primary)}
+.score-vs{font-size:20px;font-weight:700;color:var(--text-3);flex-shrink:0}
+
+/* LED */
+.led-preview{background:#000;border-radius:var(--r-lg);padding:40px 20px;margin:0 12px 12px;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:120px}
+.led-text{font-size:64px;font-weight:700;color:#FF3B30;white-space:nowrap;animation:ledScroll 4s linear infinite}
+@keyframes ledScroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+
+/* Noise Meter */
+.noise-meter{text-align:center;padding:20px}
+.noise-circle{width:180px;height:180px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;flex-direction:column;border:6px solid var(--primary-light)}
+.noise-db{font-size:48px;font-weight:200;color:var(--text-1)}
+.noise-unit{font-size:14px;color:var(--text-2)}
+.noise-level{font-size:16px;font-weight:600;color:var(--primary);margin-bottom:8px}
+.noise-bar{height:8px;border-radius:4px;background:var(--border);margin:12px 16px;overflow:hidden}
+.noise-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--success),var(--warning),var(--danger));transition:width 0.3s}
+
+/* Password */
+.pwd-result{background:var(--text-1);border-radius:var(--r-md);padding:16px;margin:0 12px 12px;text-align:center}
+.pwd-text{font-size:20px;font-weight:500;color:#fff;font-family:'SF Mono',Consolas,monospace;word-break:break-all;letter-spacing:1px}
+.pwd-strength{display:flex;gap:4px;margin-top:12px;justify-content:center}
+.pwd-bar{height:4px;width:48px;border-radius:2px;background:rgba(255,255,255,0.15)}
+.pwd-bar.active{background:var(--success)}
+
+/* Countdown */
+.countdown-list{padding:0 12px}
+.countdown-card{background:var(--card);border-radius:var(--r-lg);padding:16px;margin-bottom:10px;display:flex;align-items:center;box-shadow:var(--shadow-sm)}
+.cd-icon{font-size:32px;margin-right:14px;flex-shrink:0}
+.cd-info{flex:1}
+.cd-name{font-size:15px;font-weight:600;color:var(--text-1);display:block;margin-bottom:3px}
+.cd-date{font-size:12px;color:var(--text-3);display:block;margin-bottom:4px}
+.cd-days{font-size:24px;font-weight:700;color:var(--primary)}
+
+/* Color Picker */
+.color-preview{width:100%;height:120px;border-radius:var(--r-lg);margin-bottom:12px;position:relative}
+.color-values{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.color-val{background:var(--bg);border-radius:var(--r-sm);padding:10px;text-align:center}
+.color-val-label{font-size:11px;color:var(--text-3);display:block;margin-bottom:4px}
+.color-val-text{font-size:13px;font-weight:600;color:var(--text-1);font-family:'SF Mono',Consolas,monospace}
+
+/* QR Gen */
+.qr-preview{width:160px;height:160px;background:#fff;border-radius:var(--r-md);margin:16px auto;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+.qr-placeholder{width:120px;height:120px;background:repeating-conic-gradient(var(--text-1) 0% 25%, #fff 0% 50%) 50%/12px 12px;border-radius:4px}
+
+/* BMI Gauge */
+.bmi-gauge{margin:16px auto;text-align:center}
+.bmi-value{font-size:56px;font-weight:200;color:var(--text-1);margin-bottom:4px}
+.bmi-label{font-size:16px;font-weight:600;color:var(--primary);margin-bottom:12px}
+.bmi-bar{height:12px;border-radius:6px;background:linear-gradient(90deg,#60A5FA 0%,#34D399 30%,#FBBF24 60%,#F87171 100%);margin:0 20px;position:relative}
+.bmi-marker{position:absolute;top:-4px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--primary);transform:translateX(-50%);box-shadow:var(--shadow-md)}
+.bmi-ranges{display:flex;justify-content:space-between;margin:8px 20px 0;font-size:10px;color:var(--text-3)}
+
+/* Toast */
+.toast{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.85);
+  background:rgba(0,0,0,0.72);color:#fff;padding:12px 24px;border-radius:12px;
+  font-size:13px;font-weight:500;z-index:200;opacity:0;transition:opacity 0.2s,transform 0.2s;
+  pointer-events:none;text-align:center;backdrop-filter:blur(6px);
+}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* Longpress Hint */
+.lp-hint{
+  position:absolute;bottom:96px;left:50%;transform:translateX(-50%);
+  background:rgba(26,34,51,0.85);color:#fff;padding:6px 14px;border-radius:10px;
+  font-size:11px;z-index:60;white-space:nowrap;backdrop-filter:blur(6px);
+  animation:hintP 2s ease-in-out infinite;
+}
+@keyframes hintP{0%,100%{opacity:0.85}50%{opacity:0.5}}
+
+/* Intro */
+.intro-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0.55);z-index:300;
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px);
+  border-radius:40px;cursor:pointer;transition:opacity 0.4s;
+}
+.intro-overlay.hidden{opacity:0;pointer-events:none}
+.intro-card{background:var(--card);border-radius:20px;padding:28px 24px;margin:0 24px;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,0.2);animation:introIn 0.4s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes introIn{from{transform:scale(0.8) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.ic-emoji{font-size:40px;margin-bottom:12px}
+.ic-title{font-size:18px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.ic-desc{font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:16px}
+.ic-btn{display:inline-block;padding:10px 32px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;border:none;box-shadow:0 4px 12px var(--primary-glow)}
+
+/* Bottom safe */
+.tool-bottom-space{height:30px}
+
+/* Tag chips */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.15s;border:1.5px solid transparent;background:var(--bg);color:var(--text-2)}
+.tag.active{background:var(--primary-light);color:var(--primary);border-color:var(--primary)}
+.tag:active{transform:scale(0.95)}
+
+/* Info list */
+.info-list{padding:0}
+.info-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:0.5px solid var(--border)}
+.info-item:last-child{border-bottom:none}
+.info-key{font-size:13px;color:var(--text-2)}
+.info-val{font-size:13px;font-weight:600;color:var(--text-1)}
+
+/* Progress ring */
+.progress-ring{position:relative;width:120px;height:120px;margin:0 auto}
+.progress-ring svg{transform:rotate(-90deg)}
+.progress-ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.progress-ring .bg{stroke:var(--border)}
+.progress-ring .fg{stroke:var(--primary);transition:stroke-dashoffset 0.5s}
+.progress-ring .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;color:var(--text-1)}
+
+.proto-footer{margin-top:16px;text-align:center;font-size:12px;color:rgba(26,34,51,0.4)}
+.proto-footer .td{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--primary);margin-right:4px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>万能工具箱 · 全部界面原型</h1>
+  <p><span class="td" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#71A5FF;vertical-align:middle;margin-right:3px"></span>#71A5FF · 41 款工具 · 5 大分类 · 点击工具进入详情</p>
+</div>
+
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="dynamic-island"></div>
+<div class="status-bar"><span class="time">11:09</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+<div class="nav-bar" id="navBar">
+  <span class="nav-back" id="navBack" onclick="goHome()">‹</span>
+  <span class="nav-title" id="navTitle">万能工具箱</span>
+</div>
+<div class="content-area" id="contentArea">
+
+<!-- ═══ HOME PAGE ═══ -->
+<div class="page active" id="page-home">
+  <div class="search-section">
+    <div class="search-bar">
+      <span class="si"> </span>
+      <input type="text" placeholder="搜索工具" id="searchInput"/>
+      <div class="search-clear" id="searchClear" onclick="clearSearch()">✕</div>
+    </div>
+  </div>
+  <div class="recent-section" id="recentSection">
+    <div class="recent-header"><span class="recent-title">最近使用</span></div>
+    <div class="recent-grid" id="recentGrid"></div>
+  </div>
+  <div id="catContainer"></div>
+  <div class="empty-search" id="emptySearch"><span class="es-icon"> </span><span class="es-title">没有找到相关工具</span><span class="es-desc">试试其他关键词</span></div>
+  <div class="footer-space"></div>
+</div>
+
+<!-- ═══ FAVORITES PAGE ═══ -->
+<div class="page" id="page-favorites">
+  <div class="fav-page">
+    <div id="favContent" style="display:none">
+      <div class="fav-header"><span class="fav-count" id="favCount">已收藏 0 个工具</span><button class="fav-clear" onclick="clearFav()">清空</button></div>
+      <div class="fav-grid" id="favGrid"></div>
+    </div>
+    <div class="fav-empty" id="favEmpty"><span class="fe-icon">⭐</span><span class="fe-title">还没有收藏工具</span><span class="fe-desc">长按首页的工具图标即可收藏</span><button class="fe-btn" onclick="switchTab(0)">去首页看看</button></div>
+  </div>
+</div>
+
+<!-- ═══ MINE PAGE ═══ -->
+<div class="page" id="page-mine">
+  <div class="mine-page">
+    <div class="mine-header">
+      <div class="mine-avatar"> </div>
+      <div><span class="mine-nickname">万能工具箱</span><span class="mine-desc">41款实用工具，即开即用</span></div>
+    </div>
+    <div class="mine-stats">
+      <div class="mine-stat-item"><span class="mine-stat-num" id="sFav">0</span><span class="mine-stat-label">收藏工具</span></div>
+      <div class="mine-stat-div"></div>
+      <div class="mine-stat-item"><span class="mine-stat-num" id="sHist">0</span><span class="mine-stat-label">使用次数</span></div>
+      <div class="mine-stat-div"></div>
+      <div class="mine-stat-item"><span class="mine-stat-num">41</span><span class="mine-stat-label">可用工具</span></div>
+    </div>
+    <div class="mine-menu">
+      <div class="mine-menu-group">
+        <div class="mine-menu-item" onclick="switchTab(1)"><span class="mm-icon">⭐</span><span class="mm-text">我的收藏</span><span class="mm-arrow">›</span></div>
+        <div class="mine-menu-item"><span class="mm-icon"> </span><span class="mm-text">使用历史</span><span class="mm-arrow">›</span></div>
+        <div class="mine-menu-item"><span class="mm-icon"> ️</span><span class="mm-text">清除缓存</span><span class="mm-arrow">›</span></div>
+      </div>
+      <div class="mine-menu-group">
+        <div class="mine-menu-item"><span class="mm-icon"> </span><span class="mm-text">分享给朋友</span><span class="mm-arrow">›</span></div>
+        <div class="mine-menu-item" onclick="switchTab(3)"><span class="mm-icon"> </span><span class="mm-text">关于我们</span><span class="mm-arrow">›</span></div>
+      </div>
+    </div>
+    <div class="mine-footer"><span class="mine-version">万能工具箱 v1.2.0</span></div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT PAGE ═══ -->
+<div class="page" id="page-about">
+  <div class="about-page">
+    <div class="about-hdr">
+      <div class="about-logo"> </div>
+      <span class="about-name">万能工具箱</span>
+      <span class="about-slogan">41款实用工具，即开即用</span>
+      <span class="about-ver">Version 1.2.0</span>
+    </div>
+    <div class="about-section">
+      <span class="about-section-title">功能特点</span>
+      <div class="about-features">
+        <div class="about-feature"><span class="af-icon"> </span><div class="af-info"><span class="af-name">种类齐全</span><span class="af-desc">覆盖生活、图片、文本、娱乐、开发五大场景</span></div></div>
+        <div class="about-feature"><span class="af-icon">⚡</span><div class="af-info"><span class="af-name">即开即用</span><span class="af-desc">无需下载安装，打开就能用</span></div></div>
+        <div class="about-feature"><span class="af-icon"> </span><div class="af-info"><span class="af-name">完全免费</span><span class="af-desc">所有工具完全免费，无任何限制</span></div></div>
+        <div class="about-feature"><span class="af-icon"> </span><div class="af-info"><span class="af-name">持续更新</span><span class="af-desc">定期添加新工具，满足更多需求</span></div></div>
+      </div>
+    </div>
+    <div class="about-section">
+      <span class="about-section-title">联系我们</span>
+      <div class="about-contact"><span class="ac-label">反馈建议</span><span class="ac-value">欢迎在「我的」页面分享给朋友</span></div>
+    </div>
+    <div class="about-footer"><span class="about-copyright">© 2026 万能工具箱</span><span class="about-motto">让工具触手可及</span></div>
+  </div>
+</div>
+
+<!-- ═══ TOOL DETAIL PAGES (generated by JS) ═══ -->
+
+</div><!-- /content-area -->
+
+<div class="tab-bar" id="tabBar">
+  <div class="tab-item active" onclick="switchTab(0)" data-tab="0">
+    <div class="tab-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+    <span class="tab-label">工具</span>
+  </div>
+  <div class="tab-item" onclick="switchTab(1)" data-tab="1">
+    <div class="tab-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+    <span class="tab-label">收藏</span>
+  </div>
+  <div class="tab-item" onclick="switchTab(2)" data-tab="2">
+    <div class="tab-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+    <span class="tab-label">我的</span>
+  </div>
+  <div class="tab-item" onclick="switchTab(3)" data-tab="3">
+    <div class="tab-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+    <span class="tab-label">关于</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="lp-hint" id="lpHint" style="display:none">长按工具图标可收藏 ⭐</div>
+<div class="intro-overlay" id="introOverlay" onclick="dismissIntro()">
+  <div class="intro-card">
+    <div class="ic-emoji"> </div>
+    <div class="ic-title">万能工具箱 · 全部界面</div>
+    <div class="ic-desc">41 款工具完整界面原型<br>点击任意工具查看详细设计<br><strong>长按</strong>可收藏工具</div>
+    <button class="ic-btn" onclick="dismissIntro()">开始体验</button>
+  </div>
+</div>
+</div><!-- /phone-screen -->
+</div><!-- /phone-frame -->
+<div class="proto-footer"><span class="td"></span>万能工具箱 WeChat Mini Program · 41 Tools Full Prototype</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const CATS=[
+{name:'生活常用',color:'var(--cat-life)',bg:'var(--cat-life-bg)',tools:[
+  {name:'计算器',icon:' ',type:'calc'},
+  {name:'SOS手电筒',icon:' ',type:'flashlight'},
+  {name:'号码大全',icon:' ',type:'phonebook'},
+  {name:'日期计算',icon:' ',type:'datecalc'},
+  {name:'节日倒计时',icon:' ',type:'countdown'},
+  {name:'安全期计算',icon:' ',type:'safeperiod'},
+  {name:'番茄专注',icon:' ',type:'pomodoro'},
+  {name:'二维码解析',icon:' ',type:'qrscan'},
+  {name:'保质期计算',icon:' ',type:'shelflife'},
+  {name:'身材评估',icon:' ',type:'bmi'},
+  {name:'房贷计算器',icon:' ',type:'mortgage'},
+  {name:'车牌归属地',icon:' ',type:'plate'}
+]},
+{name:'图片处理',color:'var(--cat-image)',bg:'var(--cat-image-bg)',tools:[
+  {name:'图片裁剪',icon:' ✂️',type:'imgcrop'},
+  {name:'图片压缩',icon:' ',type:'imgcompress'},
+  {name:'九宫格切图',icon:'#️⃣',type:'gridcut'},
+  {name:'图片拼接',icon:' ',type:'imgstitch'},
+  {name:'图片加水印',icon:' ️',type:'watermark'},
+  {name:'图片格式转换',icon:' ',type:'imgconvert'},
+  {name:'头像加装饰',icon:' ',type:'avatar'},
+  {name:'二维码生成',icon:' ',type:'qrgen'},
+  {name:'图片取色器',icon:' ',type:'colorpicker'}
+]},
+{name:'文本工具',color:'var(--cat-text)',bg:'var(--cat-text-bg)',tools:[
+  {name:'金额转大写',icon:' ',type:'amount'},
+  {name:'字数统计',icon:' ',type:'textcount'},
+  {name:'文本替换',icon:' ',type:'textreplace'},
+  {name:'身份证解析',icon:' ',type:'idcard'}
+]},
+{name:'趣味娱乐',color:'var(--cat-fun)',bg:'var(--cat-fun-bg)',tools:[
+  {name:'比赛记分牌',icon:' ',type:'scoreboard'},
+  {name:'星座百科',icon:'✨',type:'constellation'},
+  {name:'随机选号',icon:' ',type:'randomnum'},
+  {name:'脑筋急转弯',icon:' ',type:'riddle'},
+  {name:'翅膀昵称',icon:' ',type:'fancyname'},
+  {name:'到账语音',icon:' ',type:'arrivalsound'},
+  {name:'LED弹幕',icon:' ',type:'led'},
+  {name:'手机清灰',icon:' ',type:'cleandust'},
+  {name:'噪音检测',icon:' ',type:'noise'},
+  {name:'三字经',icon:' ',type:'sanzijing'}
+]},
+{name:'开发者工具',color:'var(--cat-dev)',bg:'var(--cat-dev-bg)',tools:[
+  {name:'JSON格式化',icon:'{}',type:'jsonformat'},
+  {name:'时间戳转换',icon:'⏱',type:'timestamp'},
+  {name:'进制转换',icon:' ',type:'radixconvert'},
+  {name:'字节单位转换',icon:' ',type:'byteconvert'},
+  {name:'调色板',icon:' ',type:'palette'},
+  {name:'随机密码',icon:' ',type:'passwordgen'}
+]}
+];
+
+const RECENT=[{name:'计算器',icon:' '},{name:'图片压缩',icon:' '},{name:'JSON格式化',icon:'{}'},{name:'二维码生成',icon:' '},{name:'番茄专注',icon:' '},{name:'LED弹幕',icon:' '},{name:'金额转大写',icon:' '},{name:'随机密码',icon:' '}];
+
+let favs=new Set(), histCount=12, curTab=0, lpTimer=null, hintShown=false, curTool=null;
+
+// ═══════════════════════════════════════════
+// TOOL PAGE TEMPLATES
+// ═══════════════════════════════════════════
+function toolHdr(icon,name,desc,bg){
+  return `<div class="tool-hdr"><div class="tool-hdr-icon" style="background:${bg}"><span>${icon}</span></div><div class="tool-hdr-info"><span class="tool-hdr-name">${name}</span><span class="tool-hdr-desc">${desc}</span></div></div>`;
+}
+function sec(title,color,content,icon=''){
+  return `<div class="tool-section"><div class="tool-section-title"><div class="st-dot" style="background:${color||'var(--primary)'}"></div>${icon} ${title}</div><div class="tool-section-body">${content}</div></div>`;
+}
+function inp(id,ph){return `<input class="tool-input" id="${id}" placeholder="${ph}"/>`;}
+function textarea(id,ph,rows=4){return `<textarea class="tool-textarea" id="${id}" placeholder="${ph}" rows="${rows}"></textarea>`;}
+function btn(text,cls='tool-btn-primary',onclick=''){return `<button class="tool-btn ${cls}" onclick="${onclick}">${text}</button>`;}
+function resCard(label,value,cls=''){return `<div class="result-card"><span class="result-label">${label}</span><span class="result-value ${cls}">${value}</span><button class="result-copy" onclick="copyText(this)">复制</button></div>`;}
+
+const TOOL_HTML={
+// ── 计算器 ──
+calc:()=>toolHdr(' ','计算器','基础四则运算、百分比、正负号','var(--cat-life-bg)')
+  +`<div class="calc-display"><div class="calc-expr"></div><div class="calc-result">0</div></div>`
+  +`<div class="calc-grid">`
+  +`<button class="calc-btn func">C</button><button class="calc-btn func">±</button><button class="calc-btn func">%</button><button class="calc-btn op">÷</button>`
+  +`<button class="calc-btn num">7</button><button class="calc-btn num">8</button><button class="calc-btn num">9</button><button class="calc-btn op">×</button>`
+  +`<button class="calc-btn num">4</button><button class="calc-btn num">5</button><button class="calc-btn num">6</button><button class="calc-btn op">−</button>`
+  +`<button class="calc-btn num">1</button><button class="calc-btn num">2</button><button class="calc-btn num">3</button><button class="calc-btn op">+</button>`
+  +`<button class="calc-btn num zero">0</button><button class="calc-btn num">.</button><button class="calc-btn op">=</button>`
+  +`</div><div class="tool-bottom-space"></div>`,
+
+// ── SOS手电筒 ──
+flashlight:()=>toolHdr(' ','SOS手电筒','一键开关、屏幕常亮照明','var(--cat-life-bg)')
+  +`<div style="text-align:center;padding:30px 0"><div style="width:120px;height:120px;border-radius:50%;background:var(--primary);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 0 40px var(--primary-glow)"> </div><div style="font-size:16px;font-weight:600;color:var(--text-1);margin-bottom:4px">已开启</div><div style="font-size:12px;color:var(--text-3)">屏幕亮度已调至最高</div></div>`
+  +sec('模式设置','var(--cat-life)',`<div class="tool-toggle-row"><span class="tool-toggle-label">SOS求救模式</span><div class="tool-toggle" onclick="this.classList.toggle('on')"></div></div><div class="tool-toggle-row"><span class="tool-toggle-label">屏幕常亮</span><div class="tool-toggle on" onclick="this.classList.toggle('on')"></div></div>`)
+  +sec('亮度调节','var(--cat-life)',`<div class="tool-slider-wrap"><span style="font-size:14px"> </span><input type="range" class="tool-slider" min="0" max="100" value="100"/><span class="tool-slider-val">100%</span></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 号码大全 ──
+phonebook:()=>toolHdr(' ','号码大全','常用服务号码查询','var(--cat-life-bg)')
+  +`<div style="margin:0 12px 12px"><div class="search-bar" style="background:var(--bg);border:1.5px solid var(--border)"><span class="si" style="color:var(--text-3)"> </span><input type="text" placeholder="搜索号码名称" style="color:var(--text-1)"/></div></div>`
+  +`<div style="padding:0 12px;margin-bottom:10px"><div class="tag-row"><span class="tag active">紧急求助</span><span class="tag">生活服务</span><span class="tag">银行客服</span><span class="tag">运营商</span><span class="tag">政务服务</span></div></div>`
+  +sec('紧急求助','var(--danger)',[
+    ['  ','报警电话','110'],['  ','急救电话','120'],['  ','火警电话','119'],['  ','交通事故','122']
+  ].map(([i,n,num])=>`<div style="display:flex;align-items:center;padding:12px 0;border-bottom:0.5px solid var(--border)"><span style="font-size:20px;margin-right:12px">${i}</span><div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text-1)">${n}</div><div style="font-size:13px;color:var(--text-2);font-family:monospace">${num}</div></div><button class="tool-btn tool-btn-sm tool-btn-secondary" onclick="showToast('已复制 ${num}')">拨打</button></div>`).join(''))
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 日期计算 ──
+datecalc:()=>toolHdr(' ','日期计算','日期差计算、工作日计算','var(--cat-life-bg)')
+  +`<div style="padding:0 12px 12px"><div class="tab-seg"><div class="tab-seg-item active">日期差</div><div class="tab-seg-item">日期加减</div></div></div>`
+  +sec('选择日期','var(--cat-life)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">开始日期</label><input class="tool-input" type="date" value="2026-01-01"/></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">结束日期</label><input class="tool-input" type="date" value="2026-06-05"/></div></div><div style="display:flex;gap:8px;margin-top:8px">${btn('今天','tool-btn-sm tool-btn-outline')}<span style="flex:1"></span>${btn('计算','tool-btn-sm tool-btn-primary')}</div>`)
+  +sec('计算结果','var(--primary)',`<div class="stats-grid"><div class="stat-card primary"><span class="stat-val">155</span><span class="stat-label">总天数</span></div><div class="stat-card"><span class="stat-val">22周1天</span><span class="stat-label">周数</span></div><div class="stat-card"><span class="stat-val">111天</span><span class="stat-label">工作日</span></div><div class="stat-card"><span class="stat-val">5个月</span><span class="stat-label">自然月</span></div></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 节日倒计时 ──
+countdown:()=>toolHdr(' ','节日倒计时','重要节日倒计时','var(--cat-life-bg)')
+  +`<div class="countdown-list">`
+  +[{icon:' ',n:'端午节',d:'2026-06-19',days:'14天'},{icon:' ',n:'中秋节',d:'2026-10-06',days:'123天'},{icon:' ',n:'国庆节',d:'2026-10-01',days:'118天'},{icon:' ',n:'元旦',d:'2027-01-01',days:'210天'},{icon:' ',n:'春节',d:'2027-02-06',days:'246天'},{icon:' ',n:'元宵节',d:'2027-02-20',days:'260天'},{icon:' ',n:'清明节',d:'2027-04-05',days:'304天'},{icon:' ',n:'劳动节',d:'2027-05-01',days:'330天'}]
+  .map(c=>`<div class="countdown-card"><span class="cd-icon">${c.icon}</span><div class="cd-info"><span class="cd-name">${c.n}</span><span class="cd-date">${c.d}</span></div><span class="cd-days">${c.days}</span></div>`).join('')
+  +`</div><div class="tool-bottom-space"></div>`,
+
+// ── 安全期计算 ──
+safeperiod:()=>toolHdr(' ','安全期计算','女性安全期参考','var(--cat-life-bg)')
+  +sec('设置参数','var(--cat-life)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">月经周期（天）</label><div style="display:flex;align-items:center;gap:10px"><button class="tool-btn tool-btn-sm tool-btn-secondary" style="width:36px;padding:0">-</button><input class="tool-input" value="28" style="text-align:center;flex:1"/><button class="tool-btn tool-btn-sm tool-btn-secondary" style="width:36px;padding:0">+</button></div></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">最后月经开始日期</label><input class="tool-input" type="date" value="2026-05-15"/></div></div>`)
+  +sec('计算结果','var(--primary)',`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><span style="padding:4px 12px;border-radius:8px;font-size:12px;background:#DCFCE7;color:#16A34A">● 安全期</span><span style="padding:4px 12px;border-radius:8px;font-size:12px;background:#FEF3C7;color:#D97706">● 排卵期</span><span style="padding:4px 12px;border-radius:8px;font-size:12px;background:#FEE2E2;color:#DC2626">● 危险期</span></div><div class="info-list"><div class="info-item"><span class="info-key">排卵日</span><span class="info-val">2026-06-08</span></div><div class="info-item"><span class="info-key">排卵期</span><span class="info-val">06-03 ~ 06-12</span></div><div class="info-item"><span class="info-key">危险期</span><span class="info-val">06-01 ~ 06-14</span></div><div class="info-item"><span class="info-key">安全期</span><span class="info-val">06-15 ~ 06-28</span></div></div>`)
+  +`<div style="padding:12px;font-size:11px;color:var(--text-3);text-align:center">⚠️ 仅供参考，不能作为避孕依据</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 番茄专注 ──
+pomodoro:()=>toolHdr(' ','番茄专注','番茄工作法计时器','var(--cat-life-bg)')
+  +`<div class="pomo-circle"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" stroke="var(--border)" stroke-width="6" fill="none"/><circle cx="100" cy="100" r="90" stroke="var(--primary)" stroke-width="6" fill="none" stroke-dasharray="565.5" stroke-dashoffset="141.4" stroke-linecap="round" style="transform:rotate(-90deg);transform-origin:center"/></svg><span class="pomo-time">18:45</span><span class="pomo-status">工作中</span></div>`
+  +`<div class="pomo-tomatoes"><span class="pomo-tomato done"> </span><span class="pomo-tomato done"> </span><span class="pomo-tomato"> </span><span class="pomo-tomato"> </span></div>`
+  +`<div class="pomo-controls"><button class="pomo-btn pomo-btn-secondary">⟳</button><button class="pomo-btn pomo-btn-primary">⏸</button><button class="pomo-btn pomo-btn-secondary">⏹</button></div>`
+  +sec('设置','var(--cat-life)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">工作时长</label><div class="tool-slider-wrap"><input type="range" class="tool-slider" min="5" max="60" value="25"/><span class="tool-slider-val">25分</span></div></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">休息时长</label><div class="tool-slider-wrap"><input type="range" class="tool-slider" min="1" max="30" value="5"/><span class="tool-slider-val">5分</span></div></div></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 二维码解析 ──
+qrscan:()=>toolHdr(' ','二维码解析','扫描或识别二维码','var(--cat-life-bg)')
+  +`<div style="background:#1a1a1a;border-radius:var(--r-lg);margin:0 12px 12px;height:280px;display:flex;align-items:center;justify-content:center;position:relative"><div style="width:200px;height:200px;border:2px solid rgba(113,165,255,0.6);border-radius:16px;position:relative"><div style="position:absolute;top:-2px;left:20px;width:30px;height:4px;background:var(--primary);border-radius:2px"></div><div style="position:absolute;top:20px;right:-2px;width:4px;height:30px;background:var(--primary);border-radius:2px"></div><div style="position:absolute;bottom:20px;left:-2px;width:4px;height:30px;background:var(--primary);border-radius:2px"></div><div style="position:absolute;bottom:-2px;right:20px;width:30px;height:4px;background:var(--primary);border-radius:2px"></div><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--primary);opacity:0.6;animation:scanLine 2s ease-in-out infinite"></div></div><div style="position:absolute;bottom:16px;color:rgba(255,255,255,0.6);font-size:12px">将二维码放入框内自动识别</div></div><style>@keyframes scanLine{0%,100%{top:0}50%{top:calc(100% - 2px)}}</style>`
+  +`<div style="padding:0 12px">${btn('从相册选择','tool-btn-full tool-btn-secondary')}</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 保质期计算 ──
+shelflife:()=>toolHdr(' ','保质期计算','食品保质期到期计算','var(--cat-life-bg)')
+  +sec('输入信息','var(--cat-life)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">生产日期</label><input class="tool-input" type="date" value="2026-05-01"/></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">保质期</label><input class="tool-input" value="90" style="text-align:center"/></div><div style="width:80px"><label class="tool-label">单位</label><select class="tool-select" style="width:100%"><option>天</option><option>月</option><option>年</option></select></div></div>`)
+  +sec('计算结果','var(--primary)',`<div class="info-list"><div class="info-item"><span class="info-key">到期日期</span><span class="info-val">2026-07-30</span></div><div class="info-item"><span class="info-key">剩余天数</span><span class="info-val" style="color:var(--primary)">55天</span></div></div><div style="margin-top:12px;padding:10px 14px;background:var(--success);color:#fff;border-radius:10px;font-size:13px;font-weight:600;text-align:center">✅ 新鲜 — 距离到期还有55天</div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 身材评估 BMI ──
+bmi:()=>toolHdr(' ','身材评估','BMI计算与身材评估','var(--cat-life-bg)')
+  +sec('输入数据','var(--cat-life)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">身高 (cm)</label><div class="tool-slider-wrap"><input type="range" class="tool-slider" min="100" max="220" value="172"/><span class="tool-slider-val">172</span></div></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">体重 (kg)</label><div class="tool-slider-wrap"><input type="range" class="tool-slider" min="30" max="200" value="68"/><span class="tool-slider-val">68</span></div></div></div>`)
+  +sec('评估结果','var(--primary)',`<div class="bmi-gauge"><div class="bmi-value">23.0</div><div class="bmi-label">正常</div><div class="bmi-bar"><div class="bmi-marker" style="left:42%"></div></div><div class="bmi-ranges"><span>偏瘦&lt;18.5</span><span>正常</span><span>超重</span><span>肥胖≥28</span></div></div><div class="info-list" style="margin-top:12px"><div class="info-item"><span class="info-key">健康体重范围</span><span class="info-val">54.9 ~ 70.7 kg</span></div><div class="info-item"><span class="info-key">建议</span><span class="info-val" style="color:var(--success)">体重正常，继续保持</span></div></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 房贷计算器 ──
+mortgage:()=>toolHdr(' ','房贷计算器','等额本息/等额本金','var(--cat-life-bg)')
+  +`<div style="padding:0 12px 12px"><div class="tab-seg"><div class="tab-seg-item active">等额本息</div><div class="tab-seg-item">等额本金</div></div></div>`
+  +sec('贷款信息','var(--cat-life)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">贷款金额（万元）</label><input class="tool-input" value="100" type="number"/></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">贷款年限（年）</label><div class="tool-slider-wrap"><input type="range" class="tool-slider" min="1" max="30" value="30"/><span class="tool-slider-val">30</span></div></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">年利率（%）</label><input class="tool-input" value="3.1" type="number" step="0.01"/></div></div>`)
+  +sec('计算结果','var(--primary)',`<div class="stats-grid"><div class="stat-card primary"><span class="stat-val">4,270</span><span class="stat-label">月供(元)</span></div><div class="stat-card"><span class="stat-val">53.7万</span><span class="stat-label">总利息</span></div><div class="stat-card"><span class="stat-val">153.7万</span><span class="stat-label">还款总额</span></div><div class="stat-card"><span class="stat-val">360期</span><span class="stat-label">还款月数</span></div></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 车牌归属地 ──
+plate:()=>toolHdr(' ','车牌归属地','车牌号归属地查询','var(--cat-life-bg)')
+  +sec('输入车牌号','var(--cat-life)',`<input class="tool-input" placeholder="例如: 京A12345" style="font-size:18px;text-align:center;font-weight:600;letter-spacing:2px"/>`+btn('查询','tool-btn-full tool-btn-primary','showToast("查询结果：北京市")'))
+  +sec('查询结果','var(--primary)',`<div class="info-list"><div class="info-item"><span class="info-key">省份</span><span class="info-val">北京市</span></div><div class="info-item"><span class="info-key">城市</span><span class="info-val">北京</span></div><div class="info-item"><span class="info-key">车牌类型</span><span class="info-val">普通小型汽车</span></div><div class="info-item"><span class="info-key">发牌机关</span><span class="info-val">北京市公安局交通管理局</span></div></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 图片裁剪 ──
+imgcrop:()=>toolHdr(' ✂️','图片裁剪','自由裁剪，支持多种比例','var(--cat-image-bg)')
+  +`<div style="background:#f0f0f0;border-radius:var(--r-lg);margin:0 12px 12px;height:240px;display:flex;align-items:center;justify-content:center;position:relative"><div style="width:200px;height:160px;border:2px dashed var(--primary);border-radius:4px;position:relative"><div style="position:absolute;top:-6px;left:-6px;width:12px;height:12px;border:2px solid var(--primary);background:#fff;border-radius:2px"></div><div style="position:absolute;top:-6px;right:-6px;width:12px;height:12px;border:2px solid var(--primary);background:#fff;border-radius:2px"></div><div style="position:absolute;bottom:-6px;left:-6px;width:12px;height:12px;border:2px solid var(--primary);background:#fff;border-radius:2px"></div><div style="position:absolute;bottom:-6px;right:-6px;width:12px;height:12px;border:2px solid var(--primary);background:#fff;border-radius:2px"></div></div><div style="position:absolute;bottom:10px;color:var(--text-3);font-size:11px">拖动裁剪框调整区域</div></div>`
+  +sec('裁剪比例','var(--cat-image)',`<div class="opt-grid"><div class="opt-item">自由</div><div class="opt-item active">1:1</div><div class="opt-item">4:3</div><div class="opt-item">16:9</div><div class="opt-item">3:4</div><div class="opt-item">9:16</div></div>`)
+  +`<div style="padding:0 12px;display:flex;gap:10px"><button class="tool-btn tool-btn-secondary" style="flex:1">↻ 旋转</button><button class="tool-btn tool-btn-primary" style="flex:2">确认裁剪</button></div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 图片压缩 ──
+imgcompress:()=>toolHdr(' ','图片压缩','压缩图片文件大小','var(--cat-image-bg)')
+  +`<div style="background:var(--bg);border-radius:var(--r-lg);margin:0 12px 12px;padding:30px;text-align:center;border:2px dashed var(--border)"><div style="font-size:36px;margin-bottom:8px"> </div><div style="font-size:14px;font-weight:600;color:var(--text-1)">点击选择图片</div><div style="font-size:12px;color:var(--text-3);margin-top:4px">支持 JPG、PNG 格式</div></div>`
+  +sec('压缩设置','var(--cat-image)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">压缩质量</label><div class="tool-slider-wrap"><input type="range" class="tool-slider" min="10" max="100" value="80"/><span class="tool-slider-val">80%</span></div></div></div>`)
+  +sec('压缩结果','var(--primary)',`<div class="stats-grid"><div class="stat-card"><span class="stat-val">2.4 MB</span><span class="stat-label">原始大小</span></div><div class="stat-card primary"><span class="stat-val">680 KB</span><span class="stat-label">压缩后</span></div><div class="stat-card"><span class="stat-val">72%</span><span class="stat-label">压缩率</span></div><div class="stat-card"><span class="stat-val">1920×1080</span><span class="stat-label">尺寸不变</span></div></div>`)
+  +`<div style="padding:12px">${btn('保存压缩图片','tool-btn-full tool-btn-primary')}</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 九宫格切图 ──
+gridcut:()=>toolHdr('#️⃣','九宫格切图','图片切割为九宫格','var(--cat-image-bg)')
+  +`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:0 12px 12px;background:var(--card);border-radius:var(--r-lg);padding:12px;box-shadow:var(--shadow-sm)">${Array(9).fill(0).map((_,i)=>`<div style="aspect-ratio:1;background:linear-gradient(${135+i*20}deg,var(--primary-light),var(--cat-image-bg));border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--text-3)">${i+1}</div>`).join('')}</div>`
+  +sec('切割方式','var(--cat-image)',`<div class="opt-grid"><div class="opt-item">2×2</div><div class="opt-item active">3×3</div><div class="opt-item">4×4</div></div>`)
+  +`<div style="padding:0 12px;display:flex;gap:10px"><button class="tool-btn tool-btn-secondary" style="flex:1">保存全部</button><button class="tool-btn tool-btn-primary" style="flex:1">分享</button></div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 图片拼接 ──
+imgstitch:()=>toolHdr(' ','图片拼接','多张图片拼接成一张','var(--cat-image-bg)')
+  +sec('拼接方向','var(--cat-image)',`<div class="opt-grid"><div class="opt-item">横向</div><div class="opt-item active">纵向</div><div class="opt-item">网格</div></div>`)
+  +sec('已选图片','var(--cat-image)',`<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px">${['#71A5FF','#F5A623','#34C77B'].map(c=>`<div style="width:80px;height:80px;border-radius:10px;background:${c};flex-shrink:0;opacity:0.6;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px"> </div>`).join('')}<div style="width:80px;height:80px;border-radius:10px;border:2px dashed var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--text-3)">+</div></div>`)
+  +sec('间距设置','var(--cat-image)',`<div class="tool-slider-wrap"><span style="font-size:13px;color:var(--text-2)">间距</span><input type="range" class="tool-slider" min="0" max="20" value="4"/><span class="tool-slider-val">4px</span></div>`)
+  +`<div style="padding:0 12px">${btn('保存拼接图片','tool-btn-full tool-btn-primary')}</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 图片加水印 ──
+watermark:()=>toolHdr(' ️','图片加水印','给图片添加文字水印','var(--cat-image-bg)')
+  +`<div style="background:var(--bg);border-radius:var(--r-lg);margin:0 12px 12px;height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden"><div style="position:absolute;bottom:20px;right:20px;font-size:20px;font-weight:700;color:rgba(113,165,255,0.4);transform:rotate(-15deg)">万能工具箱</div><div style="color:var(--text-3);font-size:13px">图片预览区域</div></div>`
+  +sec('水印设置','var(--cat-image)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">水印文字</label><input class="tool-input" value="万能工具箱" placeholder="输入水印文字"/></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">透明度</label><div class="tool-slider-wrap"><input type="range" class="tool-slider" min="10" max="100" value="40"/><span class="tool-slider-val">40%</span></div></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">字体大小</label><div class="tool-slider-wrap"><input type="range" class="tool-slider" min="12" max="72" value="20"/><span class="tool-slider-val">20px</span></div></div></div>`)
+  +sec('水印位置','var(--cat-image)',`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${['左上','顶部','右上','左侧','居中','右侧','左下','底部','右下'].map((p,i)=>`<div style="padding:8px;text-align:center;font-size:12px;border-radius:8px;background:${i===8?'var(--primary-light)':'var(--bg)'};color:${i===8?'var(--primary)':'var(--text-2)'};cursor:pointer;${i===8?'font-weight:600;border:1.5px solid var(--primary)':''}">${p}</div>`).join('')}</div>`)
+  +`<div style="padding:12px">${btn('保存图片','tool-btn-full tool-btn-primary')}</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 图片格式转换 ──
+imgconvert:()=>toolHdr(' ','图片格式转换','图片格式转换','var(--cat-image-bg)')
+  +sec('目标格式','var(--cat-image)',`<div class="opt-grid"><div class="opt-item active">JPEG</div><div class="opt-item">PNG</div><div class="opt-item">WebP</div></div>`)
+  +sec('输出质量','var(--cat-image)',`<div class="tool-slider-wrap"><span style="font-size:13px;color:var(--text-2)">质量</span><input type="range" class="tool-slider" min="10" max="100" value="90"/><span class="tool-slider-val">90%</span></div>`)
+  +sec('转换结果','var(--primary)',`<div class="info-list"><div class="info-item"><span class="info-key">原始格式</span><span class="info-val">PNG</span></div><div class="info-item"><span class="info-key">目标格式</span><span class="info-val">JPEG</span></div><div class="info-item"><span class="info-key">原始大小</span><span class="info-val">3.2 MB</span></div><div class="info-item"><span class="info-key">转换后</span><span class="info-val" style="color:var(--success)">1.1 MB</span></div></div>`)
+  +`<div style="padding:12px">${btn('保存转换结果','tool-btn-full tool-btn-primary')}</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 头像加装饰 ──
+avatar:()=>toolHdr(' ','头像加装饰','给头像添加装饰效果','var(--cat-image-bg)')
+  +`<div style="text-align:center;padding:20px 0"><div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--primary-light),var(--cat-image-bg));margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;border:3px solid var(--primary)"><div style="position:absolute;top:-8px;right:-4px;font-size:20px"> </div> </div></div>`
+  +sec('装饰类型','var(--cat-image)',`<div class="tab-seg"><div class="tab-seg-item active">边框</div><div class="tab-seg-item">贴纸</div><div class="tab-seg-item">滤镜</div></div><div class="opt-grid"><div class="opt-item active"> </div><div class="opt-item"> </div><div class="opt-item">⭐</div><div class="opt-item"> </div><div class="opt-item"> </div><div class="opt-item"> </div></div>`)
+  +`<div style="padding:0 12px">${btn('保存头像','tool-btn-full tool-btn-primary')}</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 二维码生成 ──
+qrgen:()=>toolHdr(' ','二维码生成','文本转二维码图片','var(--cat-image-bg)')
+  +sec('输入内容','var(--cat-image)',`<textarea class="tool-textarea" rows="3" placeholder="输入文本或URL">https://toolkit.mini.app</textarea>`)
+  +`<div class="qr-preview"><div class="qr-placeholder"></div></div>`
+  +sec('样式设置','var(--cat-image)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">前景色</label><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:6px;background:#000;border:1px solid var(--border)"></div><input class="tool-input" value="#000000" style="flex:1;font-family:monospace"/></div></div><div style="flex:1"><label class="tool-label">背景色</label><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:6px;background:#fff;border:1px solid var(--border)"></div><input class="tool-input" value="#FFFFFF" style="flex:1;font-family:monospace"/></div></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">纠错等级</label><div class="opt-grid"><div class="opt-item">L</div><div class="opt-item active">M</div><div class="opt-item">Q</div><div class="opt-item">H</div></div></div></div>`)
+  +`<div style="padding:0 12px;display:flex;gap:10px"><button class="tool-btn tool-btn-secondary" style="flex:1">保存图片</button><button class="tool-btn tool-btn-primary" style="flex:1">分享</button></div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 图片取色器 ──
+colorpicker:()=>toolHdr(' ','图片取色器','提取图片颜色值','var(--cat-image-bg)')
+  +`<div style="background:linear-gradient(135deg,#FF6B6B,#4ECDC4,#45B7D1,#96CEB4);border-radius:var(--r-lg);margin:0 12px 12px;height:200px;display:flex;align-items:center;justify-content:center;position:relative"><div style="width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)"><div style="position:absolute;inset:4px;border-radius:50%;background:#4ECDC4"></div></div><div style="position:absolute;bottom:10px;color:rgba(255,255,255,0.8);font-size:11px">点击图片取色</div></div>`
+  +sec('取色结果','var(--primary)',`<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><div style="width:52px;height:52px;border-radius:14px;background:#4ECDC4;flex-shrink:0"></div><div style="flex:1"><div style="font-size:16px;font-weight:700;color:var(--text-1)">#4ECDC4</div><div style="font-size:12px;color:var(--text-2);margin-top:2px">rgb(78, 205, 196)</div></div><button class="tool-btn tool-btn-sm tool-btn-secondary" onclick="showToast('已复制颜色值')">复制</button></div><div class="color-values"><div class="color-val"><span class="color-val-label">HEX</span><span class="color-val-text">#4ECDC4</span></div><div class="color-val"><span class="color-val-label">RGB</span><span class="color-val-text">78,205,196</span></div><div class="color-val"><span class="color-val-label">HSL</span><span class="color-val-text">174°,56%,56%</span></div></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 金额转大写 ──
+amount:()=>toolHdr(' ','金额转大写','数字金额转中文大写','var(--cat-text-bg)')
+  +sec('输入金额','var(--cat-text)',`<input class="tool-input" placeholder="输入数字金额" value="12345.67" type="number" style="font-size:18px;font-weight:600"/>`+`<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><span class="tag" onclick="document.querySelector('#page-amount .tool-input').value='100.50'">¥100.50</span><span class="tag" onclick="document.querySelector('#page-amount .tool-input').value='8888.88'">¥8888.88</span><span class="tag" onclick="document.querySelector('#page-amount .tool-input').value='10000'">¥10000</span></div>`)
+  +sec('转换结果','var(--primary)',`<div class="result-card"><span class="result-label">人民币大写</span><span class="result-value" style="font-size:16px">壹万贰仟叁佰肆拾伍圆陆角柒分</span><button class="result-copy" onclick="showToast('已复制')">复制</button></div><div style="margin-top:8px;padding:10px;background:var(--bg);border-radius:10px;font-size:13px;color:var(--text-2)"><strong>规范写法：</strong>人民币壹万贰仟叁佰肆拾伍圆陆角柒分整</div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 字数统计 ──
+textcount:()=>toolHdr(' ','字数统计','文本字数、字符统计','var(--cat-text-bg)')
+  +sec('输入文本','var(--cat-text)',`<textarea class="tool-textarea" rows="5" placeholder="在此输入或粘贴文本...">万能工具箱是一款微信小程序端的一站式工具集合，旨在为用户提供便捷、高效的各类实用工具。</textarea>`)
+  +sec('统计结果','var(--primary)',`<div class="stats-grid"><div class="stat-card primary"><span class="stat-val">42</span><span class="stat-label">总字符数</span></div><div class="stat-card"><span class="stat-val">38</span><span class="stat-label">不含空格</span></div><div class="stat-card"><span class="stat-val">40</span><span class="stat-label">中文字数</span></div><div class="stat-card"><span class="stat-val">2</span><span class="stat-label">英文字母</span></div><div class="stat-card"><span class="stat-val">1</span><span class="stat-label">行数</span></div><div class="stat-card"><span class="stat-val">0</span><span class="stat-label">段落数</span></div></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 文本替换 ──
+textreplace:()=>toolHdr(' ','文本替换','查找并替换文本','var(--cat-text-bg)')
+  +sec('原始文本','var(--cat-text)',`<textarea class="tool-textarea" rows="4" placeholder="输入原始文本">万能工具箱是一款好用的工具箱小程序</textarea>`)
+  +sec('查找替换','var(--cat-text)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">查找</label><input class="tool-input" value="工具箱" placeholder="查找内容"/></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">替换为</label><input class="tool-input" value="ToolBox" placeholder="替换内容"/></div></div><div style="display:flex;gap:12px;margin-top:8px"><label style="font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:4px"><input type="checkbox"/> 区分大小写</label><label style="font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:4px"><input type="checkbox"/> 全字匹配</label></div>`)
+  +sec('替换结果','var(--primary)',`<div style="margin-bottom:8px;font-size:12px;color:var(--text-2)">找到 <strong style="color:var(--primary)">2</strong> 处匹配</div><div style="padding:12px;background:var(--bg);border-radius:10px;font-size:14px;color:var(--text-1);line-height:1.8">万能<span style="background:#FEF3C7;padding:2px 4px;border-radius:4px">ToolBox</span>是一款好用的<span style="background:#FEF3C7;padding:2px 4px;border-radius:4px">ToolBox</span>小程序</div>`)
+  +`<div style="padding:12px">${btn('全部替换','tool-btn-full tool-btn-primary')}</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 身份证解析 ──
+idcard:()=>toolHdr(' ','身份证解析','解析生日、性别、籍贯','var(--cat-text-bg)')
+  +sec('输入身份证号','var(--cat-text)',`<input class="tool-input" placeholder="输入15位或18位身份证号" style="font-family:monospace;font-size:15px;letter-spacing:1px"/>`+btn('解析','tool-btn-full tool-btn-primary','showToast("解析完成")'))
+  +sec('解析结果','var(--primary)',`<div class="info-list"><div class="info-item"><span class="info-key">出生日期</span><span class="info-val">1990年05月15日</span></div><div class="info-item"><span class="info-key">性别</span><span class="info-val">男</span></div><div class="info-item"><span class="info-key">年龄</span><span class="info-val">36周岁</span></div><div class="info-item"><span class="info-key">籍贯</span><span class="info-val">北京市朝阳区</span></div><div class="info-item"><span class="info-key">生肖</span><span class="info-val">马</span></div><div class="info-item"><span class="info-key">星座</span><span class="info-val">金牛座</span></div><div class="info-item"><span class="info-key">校验结果</span><span class="info-val" style="color:var(--success)">✅ 号码有效</span></div></div>`)
+  +`<div style="padding:12px;font-size:11px;color:var(--text-3);text-align:center">⚠️ 您的输入不会被存储，请放心使用</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 比赛记分牌 ──
+scoreboard:()=>toolHdr(' ','比赛记分牌','体育比赛记分','var(--cat-fun-bg)')
+  +`<div style="background:var(--card);border-radius:var(--r-lg);margin:0 12px 12px;box-shadow:var(--shadow-md);padding:20px"><div class="score-row"><div class="score-team"><div class="score-name">主队</div><div class="score-num" id="scoreA">0</div><div class="score-btns"><button class="score-btn" onclick="addScore('A',1)">+1</button><button class="score-btn" onclick="addScore('A',2)">+2</button><button class="score-btn" onclick="addScore('A',3)">+3</button></div></div><div class="score-vs">VS</div><div class="score-team"><div class="score-name">客队</div><div class="score-num" id="scoreB">0</div><div class="score-btns"><button class="score-btn" onclick="addScore('B',1)">+1</button><button class="score-btn" onclick="addScore('B',2)">+2</button><button class="score-btn" onclick="addScore('B',3)">+3</button></div></div></div></div>`
+  +`<div style="padding:0 12px">${btn('重置比分','tool-btn-full tool-btn-outline')}</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 星座百科 ──
+constellation:()=>toolHdr('✨','星座百科','星座运势查询','var(--cat-fun-bg)')
+  +`<div style="display:flex;flex-wrap:wrap;padding:0 12px;gap:6px;margin-bottom:12px">♈♉♊♋♌♍♎♏♐♑♒♓</div>`
+  +sec('白羊座 3.21-4.19','var(--cat-fun)',`<div style="text-align:center;padding:8px 0"><div style="font-size:40px;margin-bottom:8px">♈</div><div style="font-size:14px;color:var(--text-2);margin-bottom:12px">火象星座 · 守护星：火星</div></div><div class="info-list"><div class="info-item"><span class="info-key">综合运势</span><span class="info-val">⭐⭐⭐⭐</span></div><div class="info-item"><span class="info-key">爱情运势</span><span class="info-val">⭐⭐⭐</span></div><div class="info-item"><span class="info-key">事业运势</span><span class="info-val">⭐⭐⭐⭐⭐</span></div><div class="info-item"><span class="info-key">财运</span><span class="info-val">⭐⭐⭐⭐</span></div><div class="info-item"><span class="info-key">幸运数字</span><span class="info-val">3、7</span></div><div class="info-item"><span class="info-key">幸运颜色</span><span class="info-val">红色</span></div></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 随机选号 ──
+randomnum:()=>toolHdr(' ','随机选号','随机号码生成','var(--cat-fun-bg)')
+  +sec('设置参数','var(--cat-fun)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">最小值</label><input class="tool-input" value="1" type="number"/></div><div style="flex:1"><label class="tool-label">最大值</label><input class="tool-input" value="100" type="number"/></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">生成数量</label><input class="tool-input" value="6" type="number"/></div></div><div class="tool-toggle-row"><span class="tool-toggle-label">不允许重复</span><div class="tool-toggle on" onclick="this.classList.toggle('on')"></div></div>`)
+  +sec('生成结果','var(--primary)',`<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0"><span style="width:56px;height:56px;border-radius:14px;background:var(--primary);color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center">23</span><span style="width:56px;height:56px;border-radius:14px;background:var(--primary-light);color:var(--primary);font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center">7</span><span style="width:56px;height:56px;border-radius:14px;background:var(--primary);color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center">56</span><span style="width:56px;height:56px;border-radius:14px;background:var(--primary-light);color:var(--primary);font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center">91</span><span style="width:56px;height:56px;border-radius:14px;background:var(--primary);color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center">14</span><span style="width:56px;height:56px;border-radius:14px;background:var(--primary-light);color:var(--primary);font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center">42</span></div>`)
+  +`<div style="padding:0 12px;display:flex;gap:10px"><button class="tool-btn tool-btn-secondary" style="flex:1" onclick="showToast('已复制号码')">复制结果</button><button class="tool-btn tool-btn-primary" style="flex:1">重新生成</button></div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 脑筋急转弯 ──
+riddle:()=>toolHdr(' ','脑筋急转弯','趣味问答游戏','var(--cat-fun-bg)')
+  +`<div style="background:var(--card);border-radius:var(--r-lg);margin:0 12px 12px;box-shadow:var(--shadow-md);padding:24px;text-align:center"><div style="font-size:12px;color:var(--text-3);margin-bottom:12px">第 1 题 / 共 100 题</div><div style="font-size:18px;font-weight:600;color:var(--text-1);line-height:1.6;margin-bottom:20px">什么东西越洗越脏？</div><div style="background:var(--primary-light);border-radius:12px;padding:16px;margin-bottom:16px"><div style="font-size:14px;color:var(--primary);font-weight:600">答案：水</div></div><div style="font-size:12px;color:var(--text-3)">点击卡片查看/隐藏答案</div></div>`
+  +`<div style="padding:0 12px;display:flex;gap:10px"><button class="tool-btn tool-btn-secondary" style="flex:1">‹ 上一题</button><button class="tool-btn tool-btn-primary" style="flex:1">下一题 ›</button></div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 翅膀昵称 ──
+fancyname:()=>toolHdr(' ','翅膀昵称','特殊字符装饰昵称','var(--cat-fun-bg)')
+  +sec('输入昵称','var(--cat-fun)',`<input class="tool-input" placeholder="输入你的昵称" value="万能工具箱"/>`)
+  +sec('装饰效果','var(--primary)',`<div style="display:flex;flex-direction:column;gap:10px">`
+  +[{s:'  万能工具箱  ',n:'翅膀'},{s:'★万能工具箱★',n:'星星'},{s:' 万能工具箱 ',n:'花朵'},{s:'♥万能工具箱♥',n:'爱心'},{s:' 万能工具箱 ',n:'皇冠'},{s:'【万能工具箱】',n:'方括号'}]
+  .map(f=>`<div style="display:flex;align-items:center;padding:10px 14px;background:var(--bg);border-radius:10px;cursor:pointer" onclick="showToast('已复制')"><span style="flex:1;font-size:15px;color:var(--text-1)">${f.s}</span><span style="font-size:11px;color:var(--text-3)">${f.n}</span></div>`).join('')
+  +`</div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 到账语音 ──
+arrivalsound:()=>toolHdr(' ','到账语音','微信到账语音播放','var(--cat-fun-bg)')
+  +`<div style="text-align:center;padding:20px 0"><div style="font-size:14px;color:var(--text-2);margin-bottom:8px">到账金额</div><div style="font-size:48px;font-weight:200;color:var(--text-1);margin-bottom:4px">¥<span style="font-size:56px">888.88</span></div></div>`
+  +sec('设置金额','var(--cat-fun)',`<input class="tool-input" type="number" value="888.88" placeholder="输入金额" style="text-align:center;font-size:18px;font-weight:600"/>`)
+  +sec('语音风格','var(--cat-fun)',`<div class="opt-grid"><div class="opt-item active" style="flex:1;text-align:center">  微信支付</div><div class="opt-item" style="flex:1;text-align:center">  支付宝</div></div>`)
+  +`<div style="padding:0 12px"><button class="tool-btn tool-btn-full tool-btn-primary" style="height:56px;font-size:18px">  播放到账语音</button></div>`
+  +`<div style="padding:8px 12px;font-size:11px;color:var(--text-3);text-align:center">⚠️ 仅供娱乐使用</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── LED弹幕 ──
+led:()=>toolHdr(' ','LED弹幕','自定义滚动弹幕效果','var(--cat-fun-bg)')
+  +`<div class="led-preview"><span class="led-text">Hello!</span></div>`
+  +sec('弹幕设置','var(--cat-fun)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">弹幕文字</label><input class="tool-input" value="Hello!" placeholder="输入弹幕内容"/></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">字体大小</label><div class="opt-grid"><div class="opt-item">小</div><div class="opt-item active">中</div><div class="opt-item">大</div><div class="opt-item">特大</div></div></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">滚动速度</label><div class="opt-grid"><div class="opt-item">慢</div><div class="opt-item active">中</div><div class="opt-item">快</div></div></div></div><div class="tool-row"><div style="flex:1"><label class="tool-label">文字颜色</label><div class="opt-grid"><div class="opt-item active" style="color:#FF3B30">红</div><div class="opt-item" style="color:#FFCC00">黄</div><div class="opt-item" style="color:#34C77B">绿</div><div class="opt-item" style="color:#71A5FF">蓝</div><div class="opt-item" style="color:#fff;background:#333">白</div></div></div></div>`)
+  +`<div style="padding:0 12px">${btn('全屏显示','tool-btn-full tool-btn-primary')}</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 手机清灰 ──
+cleandust:()=>toolHdr(' ','手机清灰','扬声器清灰','var(--cat-fun-bg)')
+  +sec('清理模式','var(--cat-fun)',`<div class="opt-grid"><div class="opt-item active" style="flex:1;text-align:center">⚡ 快速(30秒)</div><div class="opt-item" style="flex:1;text-align:center">  深度(60秒)</div></div>`)
+  +sec('频率选择','var(--cat-fun)',`<div class="tool-slider-wrap"><span style="font-size:13px;color:var(--text-2)">频率</span><input type="range" class="tool-slider" min="100" max="1000" value="300" step="50"/><span class="tool-slider-val">300Hz</span></div>`)
+  +`<div style="text-align:center;padding:20px 0"><div style="width:100px;height:100px;border-radius:50%;background:var(--primary);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 0 30px var(--primary-glow)"> </div><div style="font-size:14px;color:var(--text-2);margin-bottom:4px">请调高手机音量</div><div style="font-size:12px;color:var(--text-3)">将扬声器朝下放置效果更佳</div></div>`
+  +`<div style="padding:0 12px">${btn('开始清理','tool-btn-full tool-btn-primary')}</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 噪音检测 ──
+noise:()=>toolHdr(' ','噪音检测','环境噪音检测','var(--cat-fun-bg)')
+  +`<div class="noise-meter"><div class="noise-circle"><span class="noise-db">45</span><span class="noise-unit">dB</span></div><div class="noise-level">适中 — 正常交谈</div><div class="noise-bar"><div class="noise-bar-fill" style="width:45%"></div></div></div>`
+  +sec('噪音等级参考','var(--cat-fun)',`<div class="info-list"><div class="info-item"><span class="info-key">0-30 dB</span><span class="info-val" style="color:var(--success)">安静 · 图书馆</span></div><div class="info-item"><span class="info-key">30-60 dB</span><span class="info-val" style="color:var(--primary)">适中 · 正常交谈</span></div><div class="info-item"><span class="info-key">60-80 dB</span><span class="info-val" style="color:var(--warning)">嘈杂 · 繁忙街道</span></div><div class="info-item"><span class="info-key">80+ dB</span><span class="info-val" style="color:var(--danger)">危险 · 需要防护</span></div></div>`)
+  +`<div style="padding:0 12px">${btn('开始检测','tool-btn-full tool-btn-primary')}</div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 三字经 ──
+sanzijing:()=>toolHdr(' ','三字经','三字经学习阅读','var(--cat-fun-bg)')
+  +sec('第一章：教育篇','var(--cat-fun)',`<div style="font-size:18px;line-height:2;color:var(--text-1);font-weight:500;margin-bottom:12px">人之初，性本善。<br>性相近，习相远。<br>苟不教，性乃迁。<br>教之道，贵以专。</div><div style="font-size:13px;color:var(--text-2);line-height:1.8;background:var(--bg);padding:12px;border-radius:10px"><strong>注释：</strong>人刚出生的时候，本性都是善良的。人的本性原本是相近的，因为后天的学习环境不同，才有了大的差别。如果从小不好好教育，善良的本性就会变坏。教育的方法，最重要的是专心致志、持之以恒。</div>`)
+  +`<div style="display:flex;gap:6px;padding:0 12px;margin-bottom:12px;overflow-x:auto"><span class="tag active">第一章</span><span class="tag">第二章</span><span class="tag">第三章</span><span class="tag">第四章</span><span class="tag">第五章</span></div>`
+  +'<div class="tool-bottom-space"></div>',
+
+// ── JSON格式化 ──
+jsonformat:()=>toolHdr('{}','JSON格式化','JSON格式化与压缩','var(--cat-dev-bg)')
+  +sec('输入JSON','var(--cat-dev)',`<textarea class="tool-textarea" rows="5" placeholder="粘贴JSON字符串..." style="font-family:'SF Mono',Consolas,monospace;font-size:13px">{"name":"万能工具箱","version":"1.2.0","tools":41}</textarea>`)
+  +`<div style="padding:0 12px 12px;display:flex;gap:8px"><button class="tool-btn tool-btn-sm tool-btn-primary">格式化</button><button class="tool-btn tool-btn-sm tool-btn-secondary">压缩</button><button class="tool-btn tool-btn-sm tool-btn-outline">复制</button></div>`
+  +sec('格式化结果','var(--primary)',`<div style="background:#1E1E2E;border-radius:10px;padding:14px;font-family:'SF Mono',Consolas,monospace;font-size:13px;line-height:1.6;overflow-x:auto"><span style="color:#CDD6F4">{</span><br><span style="color:#89B4FA">  "name"</span><span style="color:#CDD6F4">:</span> <span style="color:#A6E3A1">"万能工具箱"</span><span style="color:#CDD6F4">,</span><br><span style="color:#89B4FA">  "version"</span><span style="color:#CDD6F4">:</span> <span style="color:#A6E3A1">"1.2.0"</span><span style="color:#CDD6F4">,</span><br><span style="color:#89B4FA">  "tools"</span><span style="color:#CDD6F4">:</span> <span style="color:#FAB387">41</span><br><span style="color:#CDD6F4">}</span></div><div style="margin-top:8px;display:flex;gap:12px"><span style="font-size:11px;color:var(--success)">✅ JSON有效</span><span style="font-size:11px;color:var(--text-3)">3行 · 48字符</span></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 时间戳转换 ──
+timestamp:()=>toolHdr('⏱','时间戳转换','时间戳与日期互转','var(--cat-dev-bg)')
+  +sec('当前时间戳','var(--primary)',`<div style="text-align:center;padding:8px 0"><div style="font-size:28px;font-weight:600;color:var(--primary);font-variant-numeric:tabular-nums;font-family:monospace">1749093361</div><div style="font-size:12px;color:var(--text-3);margin-top:4px">2026-06-05 11:09:21 (UTC+8)</div></div>`)
+  +`<div style="padding:0 12px 12px"><div class="tab-seg"><div class="tab-seg-item active">时间戳→日期</div><div class="tab-seg-item">日期→时间戳</div></div></div>`
+  +sec('时间戳转日期','var(--cat-dev)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">输入时间戳</label><input class="tool-input" value="1749093361" type="number" style="font-family:monospace"/></div></div><div class="opt-grid" style="margin-top:8px"><div class="opt-item active">秒(s)</div><div class="opt-item">毫秒(ms)</div></div>`)
+  +sec('转换结果','var(--primary)',`<div class="info-list"><div class="info-item"><span class="info-key">北京时间</span><span class="info-val">2026-06-05 11:09:21</span></div><div class="info-item"><span class="info-key">UTC时间</span><span class="info-val">2026-06-05 03:09:21</span></div><div class="info-item"><span class="info-key">ISO 8601</span><span class="info-val" style="font-size:12px;font-family:monospace">2026-06-05T03:09:21Z</span></div></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 进制转换 ──
+radixconvert:()=>toolHdr(' ','进制转换','二/八/十/十六进制转换','var(--cat-dev-bg)')
+  +sec('输入数字','var(--cat-dev)',`<div class="tool-row"><div style="flex:2"><input class="tool-input" value="255" style="font-family:monospace;font-size:16px"/></div><div style="flex:1"><select class="tool-select" style="width:100%"><option>十进制</option><option>二进制</option><option>八进制</option><option>十六进制</option></select></div></div>`)
+  +sec('转换结果','var(--primary)',`<div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;padding:12px;background:var(--bg);border-radius:10px"><span style="font-size:12px;color:var(--text-3);width:50px">二进制</span><span style="flex:1;font-family:monospace;font-size:15px;font-weight:600;color:var(--text-1)">11111111</span><button class="tool-btn tool-btn-sm tool-btn-secondary" onclick="showToast('已复制')">复制</button></div><div style="display:flex;align-items:center;padding:12px;background:var(--bg);border-radius:10px"><span style="font-size:12px;color:var(--text-3);width:50px">八进制</span><span style="flex:1;font-family:monospace;font-size:15px;font-weight:600;color:var(--text-1)">377</span><button class="tool-btn tool-btn-sm tool-btn-secondary" onclick="showToast('已复制')">复制</button></div><div style="display:flex;align-items:center;padding:12px;background:var(--primary-light);border-radius:10px"><span style="font-size:12px;color:var(--text-3);width:50px">十进制</span><span style="flex:1;font-family:monospace;font-size:15px;font-weight:600;color:var(--primary)">255</span><button class="tool-btn tool-btn-sm tool-btn-secondary" onclick="showToast('已复制')">复制</button></div><div style="display:flex;align-items:center;padding:12px;background:var(--bg);border-radius:10px"><span style="font-size:12px;color:var(--text-3);width:50px">十六进制</span><span style="flex:1;font-family:monospace;font-size:15px;font-weight:600;color:var(--text-1)">0xFF</span><button class="tool-btn tool-btn-sm tool-btn-secondary" onclick="showToast('已复制')">复制</button></div></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 字节单位转换 ──
+byteconvert:()=>toolHdr(' ','字节单位转换','B/KB/MB/GB单位转换','var(--cat-dev-bg)')
+  +sec('输入数值','var(--cat-dev)',`<div class="tool-row"><div style="flex:2"><input class="tool-input" value="1024" type="number" style="font-family:monospace;font-size:16px"/></div><div style="flex:1"><select class="tool-select" style="width:100%"><option>B</option><option selected>KB</option><option>MB</option><option>GB</option><option>TB</option></select></div></div><div class="opt-grid" style="margin-top:8px"><div class="opt-item active">1024进制</div><div class="opt-item">1000进制</div></div>`)
+  +sec('转换结果','var(--primary)',`<div style="display:flex;flex-direction:column;gap:8px">`+
+  [{u:'B',v:'1,048,576',active:false},{u:'KB',v:'1,024',active:true},{u:'MB',v:'1',active:false},{u:'GB',v:'0.000977',active:false},{u:'TB',v:'0.000000954',active:false}]
+  .map(r=>`<div style="display:flex;align-items:center;padding:12px;background:${r.active?'var(--primary-light)':'var(--bg)'};border-radius:10px"><span style="font-size:12px;color:var(--text-3);width:40px">${r.u}</span><span style="flex:1;font-family:monospace;font-size:15px;font-weight:600;color:${r.active?'var(--primary)':'var(--text-1)'}">${r.v}</span><button class="tool-btn tool-btn-sm tool-btn-secondary" onclick="showToast('已复制')">复制</button></div>`).join('')
+  +`</div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 调色板 ──
+palette:()=>toolHdr(' ','调色板','颜色选择与转换','var(--cat-dev-bg)')
+  +`<div class="color-preview" style="background:linear-gradient(135deg,#71A5FF,#5B8FE8);margin:0 12px 12px"></div>`
+  +sec('颜色选择','var(--cat-dev)',`<div style="height:160px;border-radius:10px;background:linear-gradient(to right,#fff,#f00);position:relative;margin-bottom:12px"><div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent,#000)"></div><div style="position:absolute;top:60%;left:40%;width:20px;height:20px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.3);transform:translate(-50%,-50%)"></div></div><div class="tool-slider-wrap"><span style="font-size:13px;color:var(--text-2)">亮度</span><input type="range" class="tool-slider" min="0" max="100" value="60"/><span class="tool-slider-val">60%</span></div>`)
+  +sec('颜色值','var(--primary)',`<div class="color-values"><div class="color-val"><span class="color-val-label">HEX</span><span class="color-val-text">#71A5FF</span></div><div class="color-val"><span class="color-val-label">RGB</span><span class="color-val-text">113,165,255</span></div><div class="color-val"><span class="color-val-label">HSL</span><span class="color-val-text">218°,100%,72%</span></div></div>`)
+  +'<div class="tool-bottom-space"></div>',
+
+// ── 随机密码 ──
+passwordgen:()=>toolHdr(' ','随机密码','安全随机密码生成','var(--cat-dev-bg)')
+  +`<div class="pwd-result"><div class="pwd-text" id="pwdText">Kj8#mP2$xL9nQ4</div><div class="pwd-strength"><div class="pwd-bar active"></div><div class="pwd-bar active"></div><div class="pwd-bar active"></div></div><div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:6px">密码强度：强</div></div>`
+  +sec('密码设置','var(--cat-dev)',`<div class="tool-row"><div style="flex:1"><label class="tool-label">密码长度</label><div class="tool-slider-wrap"><input type="range" class="tool-slider" min="4" max="64" value="15"/><span class="tool-slider-val">15</span></div></div></div><div class="tool-toggle-row"><span class="tool-toggle-label">大写字母 A-Z</span><div class="tool-toggle on" onclick="this.classList.toggle('on')"></div></div><div class="tool-toggle-row"><span class="tool-toggle-label">小写字母 a-z</span><div class="tool-toggle on" onclick="this.classList.toggle('on')"></div></div><div class="tool-toggle-row"><span class="tool-toggle-label">数字 0-9</span><div class="tool-toggle on" onclick="this.classList.toggle('on')"></div></div><div class="tool-toggle-row"><span class="tool-toggle-label">特殊字符 !@#$</span><div class="tool-toggle on" onclick="this.classList.toggle('on')"></div></div>`)
+  +`<div style="padding:0 12px;display:flex;gap:10px"><button class="tool-btn tool-btn-secondary" style="flex:1" onclick="showToast('已复制密码')">复制密码</button><button class="tool-btn tool-btn-primary" style="flex:1">重新生成</button></div>`
+  +'<div class="tool-bottom-space"></div>'
+};
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+function init(){
+  renderRecent();renderCats();genToolPages();updateStats();
+}
+
+function renderRecent(){
+  document.getElementById('recentGrid').innerHTML=RECENT.map(t=>`<div class="recent-item" onclick="openTool('${t.name}')"><span class="ri-icon">${t.icon}</span><span class="ri-name">${t.name}</span></div>`).join('');
+}
+
+function renderCats(filter=''){
+  const c=document.getElementById('catContainer'),e=document.getElementById('emptySearch'),r=document.getElementById('recentSection');
+  let html='',has=false;
+  CATS.forEach(cat=>{
+    const tools=filter?cat.tools.filter(t=>t.name.toLowerCase().includes(filter.toLowerCase())):cat.tools;
+    if(!tools.length)return;has=true;
+    html+=`<div class="category-section"><div class="cat-header"><div class="cat-indicator" style="background:${cat.color}"></div><span class="cat-title">${cat.name}</span><span class="cat-count">${tools.length}个工具</span></div><div class="cat-grid">${tools.map(t=>{
+      const k=cat.name+'-'+t.name,f=favs.has(k);
+      return`<div class="tool-cell ${f?'fav':''}" onclick="openTool('${t.name}')" onmousedown="startLP('${k}','${t.name}')" onmouseup="cancelLP()" onmouseleave="cancelLP()" ontouchstart="startLP('${k}','${t.name}')" ontouchend="cancelLP()" ontouchcancel="cancelLP()"><div class="tc-icon-wrap" style="background:${cat.bg}"><span class="tc-icon">${t.icon}</span></div><span class="tc-name">${t.name}</span><div class="tc-fav"></div></div>`;
+    }).join('')}</div></div>`;
+  });
+  c.innerHTML=html;
+  r.style.display=filter?'none':'';
+  e.classList.toggle('visible',!has);
+}
+
+function genToolPages(){
+  const area=document.getElementById('contentArea');
+  let allTools=[];
+  CATS.forEach(cat=>cat.tools.forEach(t=>allTools.push({...t,catName:cat.name,catColor:cat.color,catBg:cat.bg})));
+  allTools.forEach(t=>{
+    if(!TOOL_HTML[t.type])return;
+    const div=document.createElement('div');
+    div.className='tool-page';
+    div.id='tool-'+t.type;
+    div.innerHTML=TOOL_HTML[t.type]();
+    area.appendChild(div);
+  });
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+const TAB_TITLES=['万能工具箱','我的收藏','我的','关于'];
+
+function switchTab(i){
+  curTab=i;curTool=null;
+  document.querySelectorAll('.page').forEach((p,j)=>p.classList.toggle('active',j===i));
+  document.querySelectorAll('.tool-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-item').forEach((t,j)=>t.classList.toggle('active',j===i));
+  document.getElementById('navTitle').textContent=TAB_TITLES[i];
+  document.getElementById('navBack').style.display='none';
+  document.getElementById('tabBar').style.display='';
+  if(i===1)renderFav();
+  if(i===2)updateStats();
+  hideHint();
+}
+
+function openTool(name){
+  let toolType=null;
+  CATS.forEach(cat=>cat.tools.forEach(t=>{if(t.name===name)toolType=t.type;}));
+  if(!toolType||!document.getElementById('tool-'+toolType))return;
+  histCount++;updateStats();
+  curTool=toolType;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tool-page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tool-'+toolType).classList.add('active');
+  document.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));
+  document.getElementById('navTitle').textContent=name;
+  document.getElementById('navBack').style.display='flex';
+  document.getElementById('tabBar').style.display='none';
+}
+
+function goHome(){
+  switchTab(curTab>=4?0:curTab);
+}
+
+// ═══════════════════════════════════════════
+// SEARCH
+// ═══════════════════════════════════════════
+const si=document.getElementById('searchInput'),sc=document.getElementById('searchClear');
+si.addEventListener('input',function(){const v=this.value.trim();sc.classList.toggle('visible',v.length>0);renderCats(v);});
+function clearSearch(){si.value='';sc.classList.remove('visible');renderCats();si.focus();}
+
+// ═══════════════════════════════════════════
+// FAVORITES
+// ═══════════════════════════════════════════
+function startLP(k,n){cancelLP();lpTimer=setTimeout(()=>{toggleFav(k,n);lpTimer=null;},500);}
+function cancelLP(){if(lpTimer){clearTimeout(lpTimer);lpTimer=null;}}
+function toggleFav(k,n){
+  if(favs.has(k)){favs.delete(k);showToast('已取消收藏');}
+  else{favs.add(k);showToast('⭐ 已收藏「'+n+'」');histCount++;}
+  renderCats(si.value.trim());updateStats();
+}
+function clearFav(){favs.clear();renderFav();updateStats();showToast('已清空收藏');}
+function renderFav(){
+  const c=document.getElementById('favContent'),e=document.getElementById('favEmpty'),g=document.getElementById('favGrid'),n=document.getElementById('favCount');
+  if(!favs.size){c.style.display='none';e.style.display='';return;}
+  c.style.display='';e.style.display='none';n.textContent=`已收藏 ${favs.size} 个工具`;
+  let h='';favs.forEach(k=>{const[cn,tn]=k.split('-');const cat=CATS.find(c=>c.name===cn);if(!cat)return;const t=cat.tools.find(t=>t.name===tn);if(!t)return;h+=`<div class="tool-cell fav" onclick="openTool('${t.name}')" style="width:25%"><div class="tc-icon-wrap" style="background:${cat.bg}"><span class="tc-icon">${t.icon}</span></div><span class="tc-name">${t.name}</span><div class="tc-fav"></div></div>`;});g.innerHTML=h;
+}
+
+// ═══════════════════════════════════════════
+// SCOREBOARD
+// ═══════════════════════════════════════════
+let scoreA=0,scoreB=0;
+function addScore(team,n){
+  if(team==='A')scoreA+=n;else scoreB+=n;
+  const el=document.getElementById('score'+team);
+  if(el)el.textContent=team==='A'?scoreA:scoreB;
+}
+
+// ═══════════════════════════════════════════
+// STATS & TOAST
+// ═══════════════════════════════════════════
+function updateStats(){document.getElementById('sFav').textContent=favs.size;document.getElementById('sHist').textContent=histCount;}
+let tt=null;
+function showToast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');if(tt)clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1500);}
+function copyText(el){showToast('已复制');}
+function showHint(){if(hintShown)return;hintShown=true;document.getElementById('lpHint').style.display='';setTimeout(()=>document.getElementById('lpHint').style.display='none',4000);}
+function hideHint(){document.getElementById('lpHint').style.display='none';}
+function dismissIntro(){document.getElementById('introOverlay').classList.add('hidden');setTimeout(showHint,1200);}
+
+// Option grid click handler
+document.addEventListener('click',function(e){
+  const item=e.target.closest('.opt-item');
+  if(!item)return;
+  const grid=item.parentElement;
+  if(!grid)return;
+  grid.querySelectorAll('.opt-item').forEach(i=>i.classList.remove('active'));
+  item.classList.add('active');
+});
+
+// Tab segment click handler
+document.addEventListener('click',function(e){
+  const item=e.target.closest('.tab-seg-item');
+  if(!item)return;
+  const seg=item.parentElement;
+  if(!seg)return;
+  seg.querySelectorAll('.tab-seg-item').forEach(i=>i.classList.remove('active'));
+  item.classList.add('active');
+});
+
+init();
+</script>
+</body>
+</html>

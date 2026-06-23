@@ -1,0 +1,51 @@
+<!-- pages/textcount/textcount.wxml -->
+<view class="tc-page">
+
+  <!-- 功能介绍 -->
+  <view class="tc-section">
+    <view class="tc-hdr"><view class="tc-dot" style="background:#71A5FF"></view><text class="tc-title">功能介绍</text></view>
+    <view class="tc-body">
+      <view class="tc-feature-list">
+        <view class="tc-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="tc-feature-icon">{{item.icon}}</text>
+          <view class="tc-feature-text">
+            <text class="tc-feature-title">{{item.title}}</text>
+            <text class="tc-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 输入文本 -->
+  <view class="tc-section">
+    <view class="tc-hdr">
+      <view class="tc-dot"></view>
+      <text class="tc-title">输入文本</text>
+      <view class="tc-clear" bindtap="onClear" wx:if="{{text}}">清空</view>
+    </view>
+    <view class="tc-body">
+      <textarea class="tc-textarea" placeholder="在此输入或粘贴文本..." value="{{text}}" bindinput="onInput" auto-height maxlength="-1" />
+      <view class="tc-actions" wx:if="{{text}}">
+        <view class="tc-action-btn" bindtap="onCopy">复制文本</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计结果 -->
+  <view class="tc-section" wx:if="{{text}}">
+    <view class="tc-hdr"><view class="tc-dot" style="background:#71A5FF"></view><text class="tc-title">统计结果</text></view>
+    <view class="tc-body">
+      <view class="tc-stats">
+        <view class="tc-stat primary"><text class="tc-stat-val">{{stats.total}}</text><text class="tc-stat-label">总字符</text></view>
+        <view class="tc-stat"><text class="tc-stat-val">{{stats.noSpace}}</text><text class="tc-stat-label">不含空格</text></view>
+        <view class="tc-stat"><text class="tc-stat-val">{{stats.chinese}}</text><text class="tc-stat-label">中文字数</text></view>
+        <view class="tc-stat"><text class="tc-stat-val">{{stats.english}}</text><text class="tc-stat-label">英文字母</text></view>
+        <view class="tc-stat"><text class="tc-stat-val">{{stats.numbers}}</text><text class="tc-stat-label">数字个数</text></view>
+        <view class="tc-stat"><text class="tc-stat-val">{{stats.punctuation}}</text><text class="tc-stat-label">标点符号</text></view>
+        <view class="tc-stat"><text class="tc-stat-val">{{stats.lines}}</text><text class="tc-stat-label">行数</text></view>
+        <view class="tc-stat"><text class="tc-stat-val">{{stats.paragraphs}}</text><text class="tc-stat-label">段落数</text></view>
+      </view>
+    </view>
+  </view>
+</view>

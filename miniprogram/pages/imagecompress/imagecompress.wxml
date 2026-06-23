@@ -1,0 +1,184 @@
+<!-- pages/imagecompress/imagecompress.wxml -->
+<view class="imc-page">
+
+  <!-- 功能介绍 -->
+  <view class="imc-section">
+    <view class="imc-hdr"><view class="imc-dot"></view><text class="imc-title">功能介绍</text></view>
+    <view class="imc-body">
+      <view class="imc-feature-list">
+        <view class="imc-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="imc-feature-icon">{{item.icon}}</text>
+          <view class="imc-feature-text">
+            <text class="imc-feature-title">{{item.title}}</text>
+            <text class="imc-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 上传区域 -->
+  <view class="imc-upload" wx:if="{{!imageUrl}}" bindtap="onChooseImage">
+    <view class="imc-upload-inner">
+      <text class="imc-icon">🗜️</text>
+      <text class="imc-text">点击选择图片</text>
+      <text class="imc-hint">支持 JPG / PNG 格式，建议不超过 10MB</text>
+    </view>
+  </view>
+
+  <!-- 图片预览 + 信息 -->
+  <block wx:if="{{imageUrl}}">
+    <view class="imc-preview-section">
+      <image src="{{imageUrl}}" mode="aspectFit" class="imc-img" />
+      <!-- 重新选择浮层 -->
+      <view class="imc-rechoose" bindtap="onReset">重新选择</view>
+    </view>
+
+    <!-- 图片信息 -->
+    <view class="imc-section" wx:if="{{imageInfo}}">
+      <view class="imc-hdr"><view class="imc-dot" style="background:#71A5FF"></view><text class="imc-title">图片信息</text></view>
+      <view class="imc-body">
+        <view class="imc-info-grid">
+          <view class="imc-info-item">
+            <text class="imc-info-val">{{imageInfo.width}}</text>
+            <text class="imc-info-label">宽度 (px)</text>
+          </view>
+          <view class="imc-info-item">
+            <text class="imc-info-val">{{imageInfo.height}}</text>
+            <text class="imc-info-label">高度 (px)</text>
+          </view>
+          <view class="imc-info-item">
+            <text class="imc-info-val">{{imageInfo.size}}</text>
+            <text class="imc-info-label">文件大小</text>
+          </view>
+          <view class="imc-info-item">
+            <text class="imc-info-val">{{imageInfo.megapixels}}</text>
+            <text class="imc-info-label">总像素</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 压缩设置 -->
+  <view class="imc-section">
+    <view class="imc-hdr"><view class="imc-dot"></view><text class="imc-title">压缩设置</text></view>
+    <view class="imc-body">
+
+      <!-- 压缩策略 -->
+      <view class="imc-field">
+        <text class="imc-label">压缩策略</text>
+        <view class="imc-strategy-list">
+          <view class="imc-strategy {{strategy === item.value ? 'active' : ''}}"
+                wx:for="{{strategyOptions}}" wx:key="value"
+                data-value="{{item.value}}" bindtap="onStrategy">
+            <text class="imc-strategy-icon">{{item.icon}}</text>
+            <text class="imc-strategy-label">{{item.label}}</text>
+            <text class="imc-strategy-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 质量预设 -->
+      <view class="imc-field">
+        <text class="imc-label">快速选择</text>
+        <view class="imc-preset-list">
+          <view class="imc-preset {{quality === item.value ? 'active' : ''}}"
+                wx:for="{{qualityPresets}}" wx:key="value"
+                data-value="{{item.value}}" bindtap="onPreset">
+            <text class="imc-preset-label">{{item.label}}</text>
+            <text class="imc-preset-val">{{item.value}}%</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 质量滑块 -->
+      <view class="imc-field">
+        <view class="imc-label-row">
+          <text class="imc-label">压缩质量</text>
+          <text class="imc-label-hint">质量越低，文件越小</text>
+        </view>
+        <view class="imc-slider-row">
+          <text class="imc-slider-min">10%</text>
+          <slider min="10" max="100" value="{{quality}}"
+                  activeColor="#71A5FF" backgroundColor="#EDF0F5"
+                  block-color="#71A5FF" block-size="20"
+                  bindchanging="onQualityChange"
+                  bindchange="onQualityFinish" />
+          <text class="imc-slider-max">100%</text>
+        </view>
+        <view class="imc-quality-badge">
+          <text class="imc-quality-num">{{quality}}%</text>
+          <text class="imc-quality-tag {{qualityLevel.cls}}">{{qualityLevel.tag}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 压缩按钮 -->
+  <view class="imc-compress-btn {{compressing ? 'disabled' : ''}}" wx:if="{{imageUrl && !result}}"
+        bindtap="_doCompress">
+    <text>{{compressing ? '压缩中...' : '开始压缩'}}</text>
+  </view>
+
+  <!-- 压缩结果 -->
+  <view class="imc-section imc-result-section {{result.isSame ? 'same' : ''}}" wx:if="{{result}}">
+    <view class="imc-hdr">
+      <view class="imc-dot" style="background:{{result.isSame ? '#9BA4B5' : '#34D399'}}"></view>
+      <text class="imc-title">压缩结果</text>
+      <text class="imc-method-tag {{result.isSame ? 'warn' : ''}}">{{result.methodLabel}}</text>
+    </view>
+    <view class="imc-body">
+      <!-- 压缩率大字 -->
+      <view class="imc-result-hero" wx:if="{{!result.isSame}}">
+        <text class="imc-result-ratio">-{{result.ratio}}</text>
+        <text class="imc-result-desc">体积减小</text>
+      </view>
+      <view class="imc-result-hero same" wx:if="{{result.isSame}}">
+        <text class="imc-result-ratio-same">压缩无效</text>
+        <text class="imc-result-desc">{{result.suggest || '当前参数无法进一步压缩'}}</text>
+      </view>
+
+      <!-- 对比数据 -->
+      <view class="imc-stats">
+        <view class="imc-stat">
+          <text class="imc-stat-val">{{result.originalSize}}</text>
+          <text class="imc-stat-label">原始大小</text>
+        </view>
+        <view class="imc-stat-arrow">→</view>
+        <view class="imc-stat {{result.isSame ? '' : 'primary'}}">
+          <text class="imc-stat-val">{{result.compressedSize}}</text>
+          <text class="imc-stat-label">{{result.isSame ? '文件大小' : '压缩后'}}</text>
+        </view>
+      </view>
+
+      <!-- 分辨率信息 -->
+      <view class="imc-result-dim">
+        <text>输出分辨率：{{result.outW}} × {{result.outH}} px（缩放 {{result.scale}}）</text>
+      </view>
+
+      <!-- 预览对比切换 -->
+      <view class="imc-preview-toggle" bindtap="onTogglePreview">
+        <text>{{showPreview ? '隐藏对比' : '查看对比'}}</text>
+      </view>
+
+      <!-- 对比预览 -->
+      <view class="imc-compare" wx:if="{{showPreview}}">
+        <view class="imc-compare-item">
+          <text class="imc-compare-label">原图</text>
+          <image src="{{imageUrl}}" mode="aspectFit" class="imc-compare-img" />
+        </view>
+        <view class="imc-compare-item">
+          <text class="imc-compare-label">压缩后</text>
+          <image src="{{result.compressedUrl}}" mode="aspectFit" class="imc-compare-img" />
+        </view>
+      </view>
+
+      <!-- 保存按钮 -->
+      <view class="imc-save-btn {{result.isSame ? 'disabled' : ''}}" bindtap="onSave">
+        <text>{{result._saved ? '✓ 已保存' : '保存到相册'}}</text>
+      </view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,29 @@
+/* pages/constellation/constellation.wxss */
+.cs-page{min-height:100vh;background:#F6F8FC;padding:24rpx;padding-bottom:120rpx}
+.cs-section{background:#fff;border-radius:24rpx;margin-bottom:24rpx;box-shadow:0 2rpx 12rpx rgba(0,0,0,0.04);overflow:hidden}
+.cs-hdr{display:flex;align-items:center;padding:24rpx 28rpx 12rpx}
+.cs-dot{width:8rpx;height:28rpx;border-radius:4rpx;background:#71A5FF;margin-right:12rpx}
+.cs-title{font-size:26rpx;font-weight:600;color:#5A6578}
+.cs-body{padding:8rpx 28rpx 28rpx}
+/* 功能介绍 */
+.cs-feature-list{display:flex;flex-direction:column;gap:20rpx}
+.cs-feature-item{display:flex;align-items:flex-start}
+.cs-feature-icon{font-size:36rpx;margin-right:16rpx;flex-shrink:0}
+.cs-feature-text{display:flex;flex-direction:column}
+.cs-feature-title{font-size:26rpx;font-weight:600;color:#1A2233;margin-bottom:4rpx}
+.cs-feature-desc{font-size:22rpx;color:#9BA4B5}
+/* 星座网格 每行4个 */
+.cs-grid{display:flex;flex-wrap:wrap;margin-right:-10rpx}
+.cs-card{text-align:center;padding:14rpx 0;margin-right:10rpx;margin-bottom:10rpx;background:#F6F8FC;border-radius:16rpx;display:flex;flex-direction:column;align-items:center;border:2rpx solid transparent}
+.cs-card.active{background:#EBF2FF;border-color:#71A5FF}
+.cs-card-icon{font-size:44rpx;margin-bottom:4rpx}
+.cs-card-name{font-size:24rpx;font-weight:600;color:#1A2233}
+/* 运势详情 */
+.cs-desc{font-size:24rpx;color:#5A6578;line-height:1.7;display:block;margin-bottom:16rpx}
+.cs-fortune-row{display:flex;margin-bottom:12rpx}
+.cs-fc{flex:1;text-align:center;padding:10rpx 0}
+.cs-fk{font-size:20rpx;color:#9BA4B5;display:block;margin-bottom:4rpx}
+.cs-fv{font-size:22rpx;font-weight:600;color:#1A2233}
+.cs-lucky-row{display:flex}
+.cs-lucky-item{flex:1;font-size:22rpx;color:#5A6578;text-align:center;padding:8rpx 0;background:#F6F8FC;border-radius:12rpx}
+.cs-lucky-item+.cs-lucky-item{margin-left:12rpx}

@@ -1,0 +1,479 @@
+/* pages/avatardecor/avatardecor.wxss */
+
+.av-page {
+  min-height: 100vh;
+  background: #F6F8FC;
+  padding: 24rpx;
+  padding-bottom: 200rpx;
+}
+
+/* ── 卡片区块 ── */
+.av-section {
+  background: #fff;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.av-hdr {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx 12rpx;
+}
+
+.av-dot {
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  background: #71A5FF;
+  margin-right: 12rpx;
+}
+
+.av-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5A6578;
+}
+
+.av-change {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #71A5FF;
+  padding: 4rpx 16rpx;
+  border-radius: 10rpx;
+  background: #EBF2FF;
+}
+
+.av-body {
+  padding: 8rpx 28rpx 28rpx;
+}
+
+/* ── 功能介绍 ── */
+.av-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.av-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.av-feature-icon {
+  font-size: 36rpx;
+  margin-top: 2rpx;
+  flex-shrink: 0;
+}
+
+.av-feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.av-feature-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1A2233;
+}
+
+.av-feature-desc {
+  font-size: 22rpx;
+  color: #8A95A8;
+}
+
+/* ── 上传区域 ── */
+.av-upload {
+  background: #F6F8FC;
+  border-radius: 20rpx;
+  padding: 60rpx;
+  text-align: center;
+  border: 2rpx dashed #D8DDE6;
+}
+
+.av-upload-icon {
+  font-size: 64rpx;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.av-upload-text {
+  font-size: 28rpx;
+  color: #5A6578;
+}
+
+/* ── 头像预览 ── */
+.av-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.av-avatar-wrap {
+  position: relative;
+  width: 280rpx;
+  height: 280rpx;
+  overflow: hidden;
+}
+
+/* 形状 */
+.av-shape-circle {
+  border-radius: 50%;
+}
+
+.av-shape-square {
+  border-radius: 24rpx;
+}
+
+.av-avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.av-img-circle {
+  border-radius: 50%;
+}
+
+.av-img-square {
+  border-radius: 24rpx;
+}
+
+/* CSS 边框预览（不用 mask，用 box-shadow 模拟渐变效果） */
+.av-frame-simple {
+  box-shadow: 0 0 0 6rpx #333333;
+}
+
+.av-frame-gold {
+  box-shadow: 0 0 0 8rpx #71A5FF, 0 0 16rpx rgba(113, 165, 255, 0.4);
+}
+
+.av-frame-double {
+  box-shadow: 0 0 0 6rpx #1A2233, 0 0 0 10rpx #fff, 0 0 0 13rpx #1A2233;
+}
+
+.av-frame-gradient {
+  box-shadow: 0 0 0 8rpx #E07850;
+}
+
+.av-frame-rainbow {
+  box-shadow: 0 0 0 8rpx #FF6600;
+}
+
+/* 贴纸预览 */
+.av-sticker-preview {
+  position: absolute;
+  font-size: 48rpx;
+  background: rgba(255, 255, 255, 0.6);
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* 贴纸 9 宫格位置 */
+.av-sticker-pos-tl { top: 4%; left: 4%; }
+.av-sticker-pos-tc { top: 4%; left: 50%; margin-left: -34rpx; }
+.av-sticker-pos-tr { top: 4%; right: 4%; }
+.av-sticker-pos-ml { top: 50%; left: 4%; margin-top: -34rpx; }
+.av-sticker-pos-mc { top: 50%; left: 50%; margin-top: -34rpx; margin-left: -34rpx; }
+.av-sticker-pos-mr { top: 50%; right: 4%; margin-top: -34rpx; }
+.av-sticker-pos-bl { bottom: 4%; left: 4%; }
+.av-sticker-pos-bc { bottom: 4%; left: 50%; margin-left: -34rpx; }
+.av-sticker-pos-br { bottom: 4%; right: 4%; }
+
+/* 当前设置标签 */
+.av-current-info {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.av-tag {
+  font-size: 22rpx;
+  color: #71A5FF;
+  background: #EBF2FF;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+/* ── 形状选项 ── */
+.av-shape-opts {
+  display: flex;
+  gap: 16rpx;
+}
+
+.av-shape-opt {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 16rpx;
+  background: #F6F8FC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  border: 2rpx solid transparent;
+}
+
+.av-shape-opt.active {
+  background: #EBF2FF;
+  border-color: #71A5FF;
+}
+
+.av-shape-icon {
+  font-size: 28rpx;
+}
+
+.av-shape-opt.active .av-shape-icon {
+  color: #71A5FF;
+}
+
+.av-shape-label {
+  font-size: 26rpx;
+  color: #5A6578;
+}
+
+.av-shape-opt.active .av-shape-label {
+  color: #71A5FF;
+  font-weight: 600;
+}
+
+/* ── Tab 切换 ── */
+.av-tabs {
+  display: flex;
+  background: #EDF0F5;
+  border-radius: 12rpx;
+  padding: 4rpx;
+  margin-bottom: 20rpx;
+}
+
+.av-tab {
+  flex: 1;
+  height: 68rpx;
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #5A6578;
+  gap: 6rpx;
+}
+
+.av-tab.active {
+  background: #fff;
+  color: #71A5FF;
+  font-weight: 600;
+}
+
+.av-tab-icon {
+  font-size: 28rpx;
+}
+
+/* ── 选项网格 ── */
+.av-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.av-opt {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 16rpx;
+  background: #F6F8FC;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid transparent;
+  gap: 2rpx;
+}
+
+.av-opt.active {
+  background: #EBF2FF;
+  border-color: #71A5FF;
+}
+
+.av-opt-emoji {
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.av-opt-label {
+  font-size: 18rpx;
+  color: #8A95A8;
+}
+
+.av-opt.active .av-opt-label {
+  color: #71A5FF;
+}
+
+/* 贴纸位置区域 */
+.av-sticker-pos-section {
+  margin-top: 24rpx;
+}
+
+.av-sub-label {
+  font-size: 24rpx;
+  color: #5A6578;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.av-pos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+}
+
+.av-pos-item {
+  padding: 14rpx;
+  text-align: center;
+  border-radius: 12rpx;
+  background: #F6F8FC;
+  font-size: 24rpx;
+  color: #5A6578;
+  border: 2rpx solid transparent;
+}
+
+.av-pos-item.active {
+  background: #EBF2FF;
+  color: #71A5FF;
+  font-weight: 600;
+  border-color: #71A5FF;
+}
+
+/* 边框选项迷你预览 */
+.av-opt-frame {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  margin-bottom: 2rpx;
+}
+
+.av-mini-frame-simple {
+  border: 3rpx solid #333333;
+}
+
+.av-mini-frame-gold {
+  border: 3rpx solid #71A5FF;
+  box-shadow: 0 0 6rpx rgba(113, 165, 255, 0.3);
+}
+
+.av-mini-frame-double {
+  box-shadow: 0 0 0 3rpx #1A2233, 0 0 0 5rpx #fff, 0 0 0 7rpx #1A2233;
+}
+
+.av-mini-frame-gradient {
+  background: linear-gradient(135deg, #71A5FF, #5B8DEF);
+}
+
+.av-mini-frame-rainbow {
+  background: conic-gradient(#FF0000, #FF8800, #FFFF00, #00CC00, #0088FF, #8800FF, #FF0000);
+}
+
+/* ── 滤镜选项 ── */
+.av-opts-filter {
+  gap: 12rpx;
+}
+
+.av-opt-filter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  border: 2rpx solid transparent;
+  border-radius: 12rpx;
+  padding: 8rpx;
+}
+
+.av-opt-filter.active {
+  border-color: #71A5FF;
+  background: #EBF2FF;
+}
+
+.av-opt-filter-preview {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.av-filter-thumb {
+  width: 100%;
+  height: 100%;
+}
+
+/* 滤镜效果（CSS 模拟预览） */
+.av-filter-grayscale .av-filter-thumb {
+  filter: grayscale(1);
+}
+
+.av-filter-sepia .av-filter-thumb {
+  filter: sepia(0.8);
+}
+
+.av-filter-warm .av-filter-thumb {
+  filter: sepia(0.3) saturate(1.4);
+}
+
+.av-filter-cool .av-filter-thumb {
+  filter: saturate(0.8) hue-rotate(20deg);
+}
+
+.av-filter-contrast .av-filter-thumb {
+  filter: contrast(1.4) saturate(1.2);
+}
+
+/* ── 渲染结果 ── */
+.av-result-body {
+  display: flex;
+  justify-content: center;
+}
+
+.av-result-img {
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 16rpx;
+}
+
+/* ── 操作按钮 ── */
+.av-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 12rpx;
+  padding-bottom: 60rpx;
+}
+
+.av-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.av-btn.primary {
+  background: linear-gradient(150deg, #71A5FF, #5B8DEF);
+  color: #fff;
+}
+
+.av-btn.success {
+  background: linear-gradient(150deg, #34D399, #10B981);
+  color: #fff;
+}
+
+.av-btn.disabled {
+  opacity: 0.5;
+}

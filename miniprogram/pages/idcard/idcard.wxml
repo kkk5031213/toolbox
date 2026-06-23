@@ -1,0 +1,40 @@
+<!-- pages/idcard/idcard.wxml -->
+<view class="id-page">
+  <!-- 功能介绍 -->
+  <view class="id-section">
+    <view class="id-hdr"><view class="id-dot" style="background:#71A5FF"></view><text class="id-title">功能介绍</text></view>
+    <view class="id-body">
+      <view class="id-feature-list">
+        <view class="id-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="id-feature-icon">{{item.icon}}</text>
+          <view class="id-feature-text">
+            <text class="id-feature-title">{{item.title}}</text>
+            <text class="id-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="id-section">
+    <view class="id-hdr"><view class="id-dot"></view><text class="id-title">输入身份证号</text></view>
+    <view class="id-body">
+      <input class="id-input" placeholder="输入15位或18位身份证号" value="{{idcard}}" bindinput="onInput" />
+      <view class="id-btn primary" bindtap="onParse">解析</view>
+    </view>
+  </view>
+  <view class="id-section" wx:if="{{result}}">
+    <view class="id-hdr"><view class="id-dot" style="background:#71A5FF"></view><text class="id-title">解析结果</text></view>
+    <view class="id-body">
+      <view class="id-info-list">
+        <view class="id-info-item"><text class="id-key">出生日期</text><text class="id-val">{{result.birthday}}</text></view>
+        <view class="id-info-item"><text class="id-key">性别</text><text class="id-val">{{result.gender}}</text></view>
+        <view class="id-info-item"><text class="id-key">年龄</text><text class="id-val">{{result.age}}周岁</text></view>
+        <view class="id-info-item"><text class="id-key">籍贯</text><text class="id-val">{{result.region}}</text></view>
+        <view class="id-info-item"><text class="id-key">生肖</text><text class="id-val">{{result.zodiac}}</text></view>
+        <view class="id-info-item"><text class="id-key">星座</text><text class="id-val">{{result.constellation}}</text></view>
+        <view class="id-info-item"><text class="id-key">校验结果</text><text class="id-val" style="color:#34C77B">✅ 号码有效</text></view>
+      </view>
+    </view>
+  </view>
+  <view class="id-disclaimer">⚠️ 您的输入不会被存储，请放心使用</view>
+</view>

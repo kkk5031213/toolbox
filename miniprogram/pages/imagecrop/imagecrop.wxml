@@ -1,0 +1,159 @@
+<!-- pages/imagecrop/imagecrop.wxml -->
+<view class="ic-page">
+
+  <!-- 功能介绍 -->
+  <view class="ic-section">
+    <view class="ic-header"><view class="ic-dot"></view><text class="ic-title">功能介绍</text></view>
+    <view class="ic-body">
+      <view class="ic-feature-list">
+        <view class="ic-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="ic-feature-icon">{{item.icon}}</text>
+          <view class="ic-feature-text">
+            <text class="ic-feature-title">{{item.title}}</text>
+            <text class="ic-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 上传区域 -->
+  <view class="ic-preview" wx:if="{{!imageUrl}}" bindtap="onChooseImage">
+    <view class="ic-upload">
+      <text class="ic-upload-icon">✂️</text>
+      <text class="ic-upload-text">点击选择图片</text>
+      <text class="ic-upload-hint">支持 JPG / PNG 格式</text>
+    </view>
+  </view>
+
+  <!-- 图片预览 + 裁剪框 -->
+  <view class="ic-preview-wrap" wx:if="{{imageUrl}}">
+    <view class="ic-preview">
+      <image class="ic-image" src="{{imageUrl}}" mode="aspectFit"
+             style="transform: rotate({{rotation}}deg);" />
+      <!-- 裁剪框遮罩（catch 阻止页面滚动） -->
+      <view class="ic-crop-overlay" wx:if="{{cropRect}}"
+            catchtouchstart="onCropTouchStart"
+            catchtouchmove="onCropTouchMove"
+            catchtouchend="onCropTouchEnd">
+        <view class="ic-crop-mask ic-mask-top"
+              style="height:{{cropRect.y * 100}}%"></view>
+        <view class="ic-crop-row" style="height:{{cropRect.h * 100}}%">
+          <view class="ic-crop-mask ic-mask-left"
+                style="width:{{cropRect.x * 100}}%"></view>
+          <view class="ic-crop-frame"
+                style="width:{{cropRect.w * 100}}%; height:100%">
+            <view class="ic-crop-line-h ic-line-top"></view>
+            <view class="ic-crop-line-h ic-line-bottom"></view>
+            <view class="ic-crop-line-v ic-line-left"></view>
+            <view class="ic-crop-line-v ic-line-right"></view>
+            <!-- 角落拖拽手柄 -->
+            <view class="ic-crop-corner ic-corner-tl"
+                  data-corner="tl"
+                  catchtouchstart="onCropTouchStart"
+                  catchtouchmove="onCropTouchMove"
+                  catchtouchend="onCropTouchEnd"></view>
+            <view class="ic-crop-corner ic-corner-tr"
+                  data-corner="tr"
+                  catchtouchstart="onCropTouchStart"
+                  catchtouchmove="onCropTouchMove"
+                  catchtouchend="onCropTouchEnd"></view>
+            <view class="ic-crop-corner ic-corner-bl"
+                  data-corner="bl"
+                  catchtouchstart="onCropTouchStart"
+                  catchtouchmove="onCropTouchMove"
+                  catchtouchend="onCropTouchEnd"></view>
+            <view class="ic-crop-corner ic-corner-br"
+                  data-corner="br"
+                  catchtouchstart="onCropTouchStart"
+                  catchtouchmove="onCropTouchMove"
+                  catchtouchend="onCropTouchEnd"></view>
+            <!-- 三分线 -->
+            <view class="ic-grid-line ic-grid-h1"></view>
+            <view class="ic-grid-line ic-grid-h2"></view>
+            <view class="ic-grid-line ic-grid-v1"></view>
+            <view class="ic-grid-line ic-grid-v2"></view>
+          </view>
+          <view class="ic-crop-mask ic-mask-right"
+                style="width:{{(1 - cropRect.x - cropRect.w) * 100}}%"></view>
+        </view>
+        <view class="ic-crop-mask ic-mask-bottom"
+              style="height:{{(1 - cropRect.y - cropRect.h) * 100}}%"></view>
+      </view>
+    </view>
+    <view class="ic-drag-hint">拖动边框调整裁剪区域</view>
+  </view>
+
+  <!-- 图片信息 -->
+  <view class="ic-section" wx:if="{{imageInfo}}">
+    <view class="ic-header"><view class="ic-dot"></view><text class="ic-title">图片信息</text></view>
+    <view class="ic-body">
+      <view class="ic-info-grid">
+        <view class="ic-info-item">
+          <text class="ic-info-val">{{imageInfo.width}}</text>
+          <text class="ic-info-label">宽度 (px)</text>
+        </view>
+        <view class="ic-info-item">
+          <text class="ic-info-val">{{imageInfo.height}}</text>
+          <text class="ic-info-label">高度 (px)</text>
+        </view>
+        <view class="ic-info-item">
+          <text class="ic-info-val">{{imageInfo.size}}</text>
+          <text class="ic-info-label">文件大小</text>
+        </view>
+        <view class="ic-info-item">
+          <text class="ic-info-val">{{rotation}}°</text>
+          <text class="ic-info-label">旋转角度</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 裁剪比例 -->
+  <view class="ic-section" wx:if="{{imageUrl}}">
+    <view class="ic-header"><view class="ic-dot" style="background:#71A5FF"></view><text class="ic-title">裁剪比例</text></view>
+    <view class="ic-body">
+      <view class="ic-ratio-grid">
+        <view class="ic-ratio-btn {{ratio===item.value?'active':''}}"
+              wx:for="{{ratioOptions}}" wx:key="value"
+              data-r="{{item.value}}" bindtap="onRatio">
+          <view class="ic-ratio-icon" wx:if="{{item.value !== 'free'}}">
+            <view class="ic-ratio-box" style="width:{{item.iconW}}rpx; height:{{item.iconH}}rpx;"></view>
+          </view>
+          <text class="ic-ratio-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作栏 -->
+  <view class="ic-toolbar" wx:if="{{imageUrl}}">
+    <view class="ic-tool-btn" bindtap="onResetRotation" wx:if="{{rotation !== 0}}">
+      <text class="ic-tool-icon">↺</text>
+      <text class="ic-tool-text">重置旋转</text>
+    </view>
+    <view class="ic-tool-btn" bindtap="onRotate">
+      <text class="ic-tool-icon">↻</text>
+      <text class="ic-tool-text">旋转</text>
+    </view>
+    <view class="ic-tool-btn" bindtap="onReselect">
+      <text class="ic-tool-icon">🔄</text>
+      <text class="ic-tool-text">重选</text>
+    </view>
+    <view class="ic-tool-btn" bindtap="onCancel">
+      <text class="ic-tool-icon">✕</text>
+      <text class="ic-tool-text">取消</text>
+    </view>
+  </view>
+
+  <!-- 确认按钮 -->
+  <view class="ic-action-bar" wx:if="{{imageUrl}}">
+    <view class="ic-btn primary {{cropping?'disabled':''}}" bindtap="onCrop">
+      {{cropping ? '裁剪中...' : '确认裁剪并保存'}}
+    </view>
+  </view>
+
+  <!-- 离屏 Canvas -->
+  <canvas type="2d" id="cropCanvas" class="ic-hidden-canvas"></canvas>
+
+</view>

@@ -1,0 +1,16 @@
+<view class="search-bar">
+  <view class="search-bar__inner">
+    <text class="search-bar__icon"></text>
+    <input class="search-bar__input"
+           placeholder="{{placeholder}}"
+           placeholder-class="search-bar__placeholder"
+           value="{{value}}"
+           bindinput="onInput"
+           bindfocus="onFocus"
+           bindblur="onBlur"
+           confirm-type="search" />
+    <view class="search-bar__clear" wx:if="{{value && focused}}" bindtap="onClear">
+      <text>✕</text>
+    </view>
+  </view>
+</view>

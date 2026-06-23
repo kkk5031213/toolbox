@@ -1,0 +1,245 @@
+/* pages/index/index.wxss */
+.index-page {
+  min-height: 100vh;
+  background-color: #F6F8FC;
+}
+
+/* ── 搜索栏 ── */
+.search-section {
+  background: linear-gradient(150deg, #71A5FF 0%, #5B8FE8 100%);
+  padding: 0 32rpx 28rpx;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 36rpx;
+  padding: 0 28rpx;
+  backdrop-filter: blur(8px);
+  border: 1rpx solid rgba(255, 255, 255, 0.15);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 16rpx;
+  opacity: 0.7;
+}
+
+.search-input {
+  flex: 1;
+  height: 72rpx;
+  font-size: 28rpx;
+  color: #ffffff;
+  background: transparent;
+}
+
+.search-placeholder {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 28rpx;
+}
+
+.search-clear {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 16rpx;
+}
+
+.search-clear text {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1;
+}
+
+/* ── 最近使用区域 ── */
+.recent-section {
+  margin: 24rpx 24rpx 0;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.recent-header {
+  padding: 8rpx 12rpx 20rpx;
+}
+
+.recent-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5A6578;
+}
+
+.recent-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.recent-item {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 0;
+  transition: transform 0.15s;
+}
+
+.recent-item:active {
+  transform: scale(0.9);
+}
+
+.recent-icon {
+  font-size: 44rpx;
+  margin-bottom: 8rpx;
+}
+
+.recent-name {
+  font-size: 22rpx;
+  color: #5A6578;
+}
+
+/* ── 分类区域 ── */
+.categories {
+  padding-top: 16rpx;
+}
+
+.category-section {
+  margin: 8rpx 24rpx 4rpx;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 12rpx;
+}
+
+.category-indicator {
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 4rpx;
+  margin-right: 16rpx;
+}
+
+.category-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A2233;
+  flex: 1;
+}
+
+.category-count {
+  font-size: 22rpx;
+  color: #9BA4B5;
+}
+
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 8rpx 0;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+/* ── 工具单元格 ── */
+.tool-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 25%;
+  padding: 20rpx 0;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s;
+}
+
+.tool-cell:active {
+  transform: scale(0.88);
+}
+
+.tool-cell__icon-wrap {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14rpx;
+  transition: transform 0.2s ease;
+  position: relative;
+}
+
+.tool-cell:active .tool-cell__icon-wrap {
+  transform: scale(0.92);
+}
+
+.tool-cell__icon {
+  font-size: 44rpx;
+  line-height: 1;
+}
+
+.tool-cell__name {
+  font-size: 24rpx;
+  color: #1A2233;
+  text-align: center;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.tool-cell__fav-dot {
+  position: absolute;
+  top: 16rpx;
+  right: 24rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: #71A5FF;
+  box-shadow: 0 0 0 3rpx rgba(113, 165, 255, 0.2);
+}
+
+/* 收藏状态的工具卡片 */
+.tool-cell--favorited .tool-cell__icon-wrap {
+  box-shadow: 0 4rpx 12rpx rgba(113, 165, 255, 0.15);
+}
+
+/* ── 空搜索结果 ── */
+.empty-search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-search__icon {
+  font-size: 64rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-search__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A2233;
+  margin-bottom: 8rpx;
+}
+
+.empty-search__desc {
+  font-size: 26rpx;
+  color: #9BA4B5;
+}
+
+/* ── 底部留白 ── */
+.footer-space {
+  height: 40rpx;
+}

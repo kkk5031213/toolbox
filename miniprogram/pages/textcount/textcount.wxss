@@ -1,0 +1,26 @@
+/* pages/textcount/textcount.wxss */
+.tc-page{min-height:100vh;background:#F6F8FC;padding:24rpx;padding-bottom:120rpx}
+.tc-section{background:#fff;border-radius:24rpx;margin-bottom:24rpx;box-shadow:0 2rpx 12rpx rgba(0,0,0,0.04);overflow:hidden}
+.tc-hdr{display:flex;align-items:center;padding:24rpx 28rpx 12rpx}
+.tc-dot{width:8rpx;height:28rpx;border-radius:4rpx;background:#34C77B;margin-right:12rpx}
+.tc-title{font-size:26rpx;font-weight:600;color:#5A6578}
+.tc-clear{margin-left:auto;font-size:22rpx;color:#71A5FF;padding:4rpx 16rpx;border-radius:10rpx;background:#EBF2FF}
+.tc-body{padding:8rpx 28rpx 28rpx}
+/* 功能介绍 */
+.tc-feature-list{display:flex;flex-direction:column;gap:20rpx}
+.tc-feature-item{display:flex;align-items:flex-start}
+.tc-feature-icon{font-size:36rpx;margin-right:16rpx;flex-shrink:0}
+.tc-feature-text{display:flex;flex-direction:column}
+.tc-feature-title{font-size:26rpx;font-weight:600;color:#1A2233;margin-bottom:4rpx}
+.tc-feature-desc{font-size:22rpx;color:#9BA4B5}
+/* 输入区 */
+.tc-textarea{width:100%;min-height:200rpx;border:2rpx solid #EDF0F5;border-radius:16rpx;padding:20rpx;font-size:28rpx;color:#1A2233;line-height:1.8}
+.tc-actions{display:flex;justify-content:flex-end;margin-top:16rpx}
+.tc-action-btn{padding:10rpx 28rpx;background:#71A5FF;color:#fff;border-radius:12rpx;font-size:24rpx;font-weight:600}
+/* 统计结果 */
+.tc-stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12rpx}
+.tc-stat{background:#F6F8FC;border-radius:16rpx;padding:20rpx;text-align:center}
+.tc-stat.primary{background:#EBF2FF}
+.tc-stat-val{display:block;font-size:40rpx;font-weight:700;color:#1A2233;margin-bottom:4rpx}
+.tc-stat.primary .tc-stat-val{color:#71A5FF}
+.tc-stat-label{font-size:22rpx;color:#9BA4B5}

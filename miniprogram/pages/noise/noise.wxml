@@ -1,0 +1,40 @@
+<!-- pages/noise/noise.wxml -->
+<view class="ns-page">
+  <!-- 功能介绍 -->
+  <view class="ns-section">
+    <view class="ns-hdr"><view class="ns-dot" style="background:#71A5FF"></view><text class="ns-title">功能介绍</text></view>
+    <view class="ns-body">
+      <view class="ns-feature-list">
+        <view class="ns-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="ns-feature-icon">{{item.icon}}</text>
+          <view class="ns-feature-text">
+            <text class="ns-feature-title">{{item.title}}</text>
+            <text class="ns-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="ns-meter">
+    <view class="ns-circle">
+      <text class="ns-db">{{db}}</text>
+      <text class="ns-unit">dB</text>
+    </view>
+    <text class="ns-level" style="color:{{levelColor}}">{{levelText}}</text>
+    <view class="ns-bar"><view class="ns-bar-fill" style="width:{{dbPercent}}%"></view></view>
+  </view>
+  <view class="ns-section">
+    <view class="ns-hdr"><view class="ns-dot"></view><text class="ns-title">噪音等级参考</text></view>
+    <view class="ns-body">
+      <view class="ns-info-list">
+        <view class="ns-info-item"><text class="ns-key">0-30 dB</text><text class="ns-val" style="color:#34C77B">安静 · 图书馆</text></view>
+        <view class="ns-info-item"><text class="ns-key">30-60 dB</text><text class="ns-val" style="color:#71A5FF">适中 · 正常交谈</text></view>
+        <view class="ns-info-item"><text class="ns-key">60-80 dB</text><text class="ns-val" style="color:#71A5FF">嘈杂 · 繁忙街道</text></view>
+        <view class="ns-info-item"><text class="ns-key">80+ dB</text><text class="ns-val" style="color:#EF4444">危险 · 需要防护</text></view>
+      </view>
+    </view>
+  </view>
+  <view class="ns-btn {{recording?'recording':''}}" bindtap="onToggle">
+    <text>{{recording ? '停止检测' : '开始检测'}}</text>
+  </view>
+</view>

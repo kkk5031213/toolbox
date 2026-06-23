@@ -1,0 +1,150 @@
+<!-- pages/avatardecor/avatardecor.wxml -->
+<view class="av-page">
+
+  <!-- 渲染用画布（隐藏） -->
+  <canvas type="2d" id="av-canvas" style="position:fixed;left:-9999px;top:-9999px;width:{{canvasW}}px;height:{{canvasH}}px;"></canvas>
+
+  <!-- 功能介绍 -->
+  <view class="av-section">
+    <view class="av-hdr"><view class="av-dot"></view><text class="av-title">功能介绍</text></view>
+    <view class="av-body">
+      <view class="av-feature-list">
+        <view class="av-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="av-feature-icon">{{item.icon}}</text>
+          <view class="av-feature-text">
+            <text class="av-feature-title">{{item.title}}</text>
+            <text class="av-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 头像预览区 -->
+  <view class="av-section">
+    <view class="av-hdr">
+      <view class="av-dot"></view>
+      <text class="av-title">头像预览</text>
+      <text class="av-change" wx:if="{{imageUrl}}" bindtap="onChangeImage">更换</text>
+    </view>
+    <view class="av-body">
+      <!-- 上传 -->
+      <view class="av-upload" wx:if="{{!imageUrl}}" bindtap="onChoose">
+        <text class="av-upload-icon">📷</text>
+        <text class="av-upload-text">点击选择头像</text>
+      </view>
+
+      <!-- 实时预览 -->
+      <view class="av-preview-wrap" wx:if="{{imageUrl}}">
+        <view class="av-avatar-wrap av-shape-{{shape}} av-frame-{{activeFrame}}">
+          <image src="{{imageUrl}}" mode="aspectFill" class="av-avatar-img av-img-{{shape}}" />
+          <!-- 贴纸预览（可移动位置） -->
+          <text class="av-sticker-preview av-sticker-pos-{{stickerPos}}" wx:if="{{activeSticker !== 'none'}}">{{stickerEmoji}}</text>
+        </view>
+        <!-- 当前设置信息 -->
+        <view class="av-current-info">
+          <text class="av-tag">{{shape === 'circle' ? '圆形' : '方形'}}</text>
+          <text class="av-tag" wx:if="{{frameLabel}}">边框: {{frameLabel}}</text>
+          <text class="av-tag" wx:if="{{stickerEmoji}}">贴纸: {{stickerEmoji}}</text>
+          <text class="av-tag" wx:if="{{filterLabel}}">滤镜: {{filterLabel}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 形状选择 -->
+  <view class="av-section" wx:if="{{imageUrl}}">
+    <view class="av-hdr"><view class="av-dot"></view><text class="av-title">头像形状</text></view>
+    <view class="av-body">
+      <view class="av-shape-opts">
+        <view class="av-shape-opt {{shape===item.value?'active':''}}"
+              wx:for="{{shapes}}" wx:key="value"
+              data-v="{{item.value}}" bindtap="onShape">
+          <text class="av-shape-icon">{{item.icon}}</text>
+          <text class="av-shape-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 装饰选择 -->
+  <view class="av-section" wx:if="{{imageUrl}}">
+    <view class="av-hdr"><view class="av-dot"></view><text class="av-title">装饰设置</text></view>
+    <view class="av-body">
+      <!-- Tab 切换 -->
+      <view class="av-tabs">
+        <view class="av-tab {{tab===item.value?'active':''}}"
+              wx:for="{{tabs}}" wx:key="value"
+              data-t="{{item.value}}" bindtap="onTab">
+          <text class="av-tab-icon">{{item.icon}}</text>
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+
+      <!-- 边框选项 -->
+      <view class="av-opts" wx:if="{{tab === 'frame'}}">
+        <view class="av-opt {{activeFrame===item.value?'active':''}}"
+              wx:for="{{frames}}" wx:key="value"
+              data-v="{{item.value}}" bindtap="onFrame">
+          <view class="av-opt-frame av-mini-frame-{{item.value}}" wx:if="{{item.value !== 'none'}}"></view>
+          <text class="av-opt-label">{{item.label}}</text>
+        </view>
+      </view>
+
+      <!-- 贴纸选项 + 位置 -->
+      <block wx:if="{{tab === 'sticker'}}">
+        <view class="av-opts">
+          <view class="av-opt {{activeSticker===item.value?'active':''}}"
+                wx:for="{{stickers}}" wx:key="value"
+                data-v="{{item.value}}" bindtap="onSticker">
+            <text class="av-opt-emoji">{{item.label}}</text>
+            <text class="av-opt-label">{{item.value === 'none' ? '无' : ''}}</text>
+          </view>
+        </view>
+        <!-- 贴纸位置（选了贴纸后才显示） -->
+        <view class="av-sticker-pos-section" wx:if="{{activeSticker !== 'none'}}">
+          <text class="av-sub-label">贴纸位置</text>
+          <view class="av-pos-grid">
+            <view class="av-pos-item {{stickerPos===item.value?'active':''}}"
+                  wx:for="{{stickerPositions}}" wx:key="value"
+                  data-p="{{item.value}}" bindtap="onStickerPos">
+              {{item.label}}
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 滤镜选项 -->
+      <view class="av-opts av-opts-filter" wx:if="{{tab === 'filter'}}">
+        <view class="av-opt-filter {{activeFilter===item.value?'active':''}}"
+              wx:for="{{filters}}" wx:key="value"
+              data-v="{{item.value}}" bindtap="onFilter">
+          <view class="av-opt-filter-preview av-filter-{{item.value}}">
+            <image wx:if="{{imageUrl}}" src="{{imageUrl}}" mode="aspectFill" class="av-filter-thumb" />
+          </view>
+          <text class="av-opt-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 渲染结果 -->
+  <view class="av-section" wx:if="{{resultUrl}}">
+    <view class="av-hdr">
+      <view class="av-dot" style="background:#34D399;"></view>
+      <text class="av-title">渲染结果</text>
+    </view>
+    <view class="av-body av-result-body">
+      <image src="{{resultUrl}}" mode="aspectFit" class="av-result-img" />
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="av-btns" wx:if="{{imageUrl}}">
+    <view class="av-btn primary {{rendering ? 'disabled' : ''}}" bindtap="{{rendering ? '' : 'onRender'}}">
+      {{rendering ? '渲染中...' : '生成头像'}}
+    </view>
+    <view class="av-btn success {{!resultUrl ? 'disabled' : ''}}" bindtap="{{resultUrl ? 'onSave' : ''}}">保存到相册</view>
+  </view>
+
+</view>

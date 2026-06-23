@@ -1,0 +1,21 @@
+/* pages/sanzijing/sanzijing.wxss */
+.sz-page{min-height:100vh;background:#F6F8FC;padding:24rpx;padding-bottom:120rpx}
+.sz-tabs{display:flex;gap:12rpx;margin-bottom:24rpx;overflow-x:auto;white-space:nowrap}
+.sz-tab{padding:12rpx 28rpx;border-radius:32rpx;background:#fff;font-size:24rpx;color:#5A6578;flex-shrink:0;border:2rpx solid transparent}
+.sz-tab.active{background:#EBF2FF;color:#71A5FF;border-color:#71A5FF;font-weight:600}
+.sz-card{background:#fff;border-radius:24rpx;padding:32rpx;box-shadow:0 2rpx 12rpx rgba(0,0,0,0.04)}
+.sz-title{font-size:32rpx;font-weight:700;color:#1A2233;display:block;margin-bottom:20rpx}
+.sz-text{font-size:36rpx;line-height:2;color:#1A2233;font-weight:500;display:block;margin-bottom:24rpx}
+.sz-note{background:#F6F8FC;border-radius:16rpx;padding:20rpx}
+.sz-note-label{font-size:26rpx;font-weight:600;color:#5A6578}
+.sz-note-text{font-size:26rpx;color:#5A6578;line-height:1.8}
+.sz-section{background:#fff;border-radius:24rpx;margin-bottom:24rpx;box-shadow:0 2rpx 12rpx rgba(0,0,0,0.04);overflow:hidden}
+.sz-hdr{display:flex;align-items:center;padding:24rpx 28rpx 12rpx}
+.sz-dot{width:8rpx;height:28rpx;border-radius:4rpx;background:#71A5FF;margin-right:12rpx}
+.sz-body{padding:8rpx 28rpx 28rpx}
+.sz-feature-list{display:flex;flex-direction:column;gap:20rpx}
+.sz-feature-item{display:flex;align-items:flex-start}
+.sz-feature-icon{font-size:36rpx;margin-right:16rpx;flex-shrink:0}
+.sz-feature-text{display:flex;flex-direction:column}
+.sz-feature-title{font-size:26rpx;font-weight:600;color:#1A2233;margin-bottom:4rpx}
+.sz-feature-desc{font-size:22rpx;color:#9BA4B5}

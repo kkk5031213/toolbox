@@ -1,0 +1,97 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/favorites/favorites",
+    "pages/mine/mine",
+    "pages/about/about",
+    "pages/calculator/calculator",
+    "pages/flashlight/flashlight",
+    "pages/datecalc/datecalc",
+    "pages/qrscan/qrscan",
+    "pages/qrgen/qrgen",
+    "pages/phonebook/phonebook",
+    "pages/countdown/countdown",
+    "pages/safeperiod/safeperiod",
+    "pages/pomodoro/pomodoro",
+    "pages/shelflife/shelflife",
+    "pages/bmi/bmi",
+    "pages/mortgage/mortgage",
+    "pages/platenumber/platenumber",
+    "pages/imagecrop/imagecrop",
+    "pages/imagecompress/imagecompress",
+    "pages/gridcut/gridcut",
+    "pages/imagestitch/imagestitch",
+    "pages/watermark/watermark",
+    "pages/imageconvert/imageconvert",
+    "pages/avatardecor/avatardecor",
+    "pages/colorpicker/colorpicker",
+    "pages/amount/amount",
+    "pages/textcount/textcount",
+    "pages/textreplace/textreplace",
+    "pages/idcard/idcard",
+    "pages/scoreboard/scoreboard",
+    "pages/constellation/constellation",
+    "pages/randomnum/randomnum",
+    "pages/riddle/riddle",
+    "pages/fancyname/fancyname",
+    "pages/arrivalsound/arrivalsound",
+    "pages/led/led",
+    "pages/cleandust/cleandust",
+    "pages/noise/noise",
+    "pages/sanzijing/sanzijing",
+    "pages/jsonformat/jsonformat",
+    "pages/timestamp/timestamp",
+    "pages/radixconvert/radixconvert",
+    "pages/byteconvert/byteconvert",
+    "pages/palette/palette",
+    "pages/passwordgen/passwordgen"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#71A5FF",
+    "navigationBarTitleText": "万能工具箱",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F9FAFB"
+  },
+  "tabBar": {
+    "color": "#9CA3AF",
+    "selectedColor": "#71A5FF",
+    "borderStyle": "white",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "工具",
+        "iconPath": "images/tab-tools.png",
+        "selectedIconPath": "images/tab-tools-active.png"
+      },
+      {
+        "pagePath": "pages/favorites/favorites",
+        "text": "收藏",
+        "iconPath": "images/tab-fav.png",
+        "selectedIconPath": "images/tab-fav-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab-mine.png",
+        "selectedIconPath": "images/tab-mine-active.png"
+      },
+      {
+        "pagePath": "pages/about/about",
+        "text": "关于",
+        "iconPath": "images/tab-about.png",
+        "selectedIconPath": "images/tab-about-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.camera": {
+      "desc": "需要访问相机以使用手电筒功能"
+    },
+    "scope.record": {
+      "desc": "需要访问麦克风以使用噪音检测功能"
+    }
+  }
+}

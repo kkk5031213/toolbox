@@ -1,0 +1,10 @@
+<view class="category-section">
+  <view class="category-section__header">
+    <view class="category-section__indicator" style="background-color: {{indicatorColor}};"></view>
+    <text class="category-section__title">{{title}}</text>
+    <text class="category-section__count">{{count}}个工具</text>
+  </view>
+  <view class="category-section__grid">
+    <slot></slot>
+  </view>
+</view>

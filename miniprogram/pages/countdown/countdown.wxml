@@ -1,0 +1,34 @@
+<!-- pages/countdown/countdown.wxml -->
+<view class="cd-page">
+  <!-- 当前时间显示 -->
+  <view class="cd-time-header">
+    <view class="cd-time-main">
+      <text class="cd-time-value">{{currentDateTime}}</text>
+    </view>
+    <view class="cd-time-info">
+      <text class="cd-time-date">{{currentDate}}</text>
+      <text class="cd-time-weekday">{{weekDay}}</text>
+    </view>
+  </view>
+
+  <!-- 节日倒计时列表 -->
+  <view class="cd-list">
+    <view class="cd-card {{item.isToday ? 'today' : ''}}" wx:for="{{holidays}}" wx:key="name">
+      <view class="cd-card-left">
+        <text class="cd-icon">{{item.icon}}</text>
+        <view class="cd-info">
+          <text class="cd-name">{{item.name}}</text>
+          <text class="cd-date">{{item.date}}</text>
+        </view>
+      </view>
+      <view class="cd-card-right">
+        <view class="cd-days-wrap">
+          <text class="cd-days-num {{item.isToday ? 'today' : ''}}">{{item.daysLeft}}</text>
+          <text class="cd-days-unit">天</text>
+        </view>
+        <text class="cd-days-hint" wx:if="{{item.isToday}}">今天</text>
+        <text class="cd-days-hint" wx:elif="{{item.daysLeft === 1}}">明天</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,42 @@
+<view class="favorites-page">
+  <!-- 有收藏内容 -->
+  <view class="favorites-content" wx:if="{{favorites.length > 0}}">
+    <view class="favorites-header">
+      <text class="favorites-count">已收藏 {{favorites.length}} 个工具</text>
+      <view class="favorites-clear" bindtap="onClearAll">
+        <text>清空</text>
+      </view>
+    </view>
+    
+    <view class="favorites-grid">
+      <view class="tool-cell tool-cell--favorited" 
+            wx:for="{{favorites}}" 
+            wx:key="name"
+            bindtap="onToolTap"
+            bindlongpress="onToolLongPress"
+            data-url="{{item.url}}"
+            data-name="{{item.name}}"
+            data-icon="{{item.icon}}"
+            data-category="{{item.category}}">
+        <view class="tool-cell__icon-wrap" style="background-color: {{item.bgColor || '#EBF2FF'}};">
+          <text class="tool-cell__icon">{{item.icon}}</text>
+        </view>
+        <text class="tool-cell__name">{{item.name}}</text>
+        <view class="tool-cell__fav-dot"></view>
+      </view>
+    </view>
+    <view class="favorites-hint">
+      <text>点击打开工具，长按可取消收藏</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="favorites-empty" wx:else>
+    <text class="favorites-empty__icon">⭐</text>
+    <text class="favorites-empty__title">还没有收藏工具</text>
+    <text class="favorites-empty__desc">长按首页的工具图标即可收藏</text>
+    <view class="favorites-empty__btn" bindtap="goHome">
+      <text>去首页看看</text>
+    </view>
+  </view>
+</view>

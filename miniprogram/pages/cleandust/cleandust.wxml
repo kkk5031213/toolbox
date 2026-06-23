@@ -1,0 +1,38 @@
+<!-- pages/cleandust/cleandust.wxml -->
+<view class="cd-page">
+  <!-- 功能介绍 -->
+  <view class="cd-section">
+    <view class="cd-hdr"><view class="cd-dot" style="background:#71A5FF"></view><text class="cd-title">功能介绍</text></view>
+    <view class="cd-body">
+      <view class="cd-feature-list">
+        <view class="cd-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="cd-feature-icon">{{item.icon}}</text>
+          <view class="cd-feature-text">
+            <text class="cd-feature-title">{{item.title}}</text>
+            <text class="cd-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="cd-section">
+    <view class="cd-hdr"><view class="cd-dot"></view><text class="cd-title">清理模式</text></view>
+    <view class="cd-body"><view class="cd-opts">
+      <view class="cd-opt {{mode==='fast'?'active':''}}" bindtap="onMode" data-m="fast">⚡ 快速(30秒)</view>
+      <view class="cd-opt {{mode==='deep'?'active':''}}" bindtap="onMode" data-m="deep">  深度(60秒)</view>
+    </view></view>
+  </view>
+  <view class="cd-section">
+    <view class="cd-hdr"><view class="cd-dot"></view><text class="cd-title">频率选择</text></view>
+    <view class="cd-body"><view class="cd-slider-row"><text class="cd-label">频率</text><slider min="100" max="1000" step="50" value="{{freq}}" activeColor="#71A5FF" block-size="22" bindchanging="onFreqChange" /><text class="cd-val">{{freq}}Hz</text></view></view>
+  </view>
+  <view class="cd-center">
+    <view class="cd-circle {{playing?'playing':''}}" bindtap="onToggle">
+      <text class="cd-icon">{{playing?'⏸':'▶'}}</text>
+    </view>
+    <text class="cd-countdown" wx:if="{{playing}}">剩余 {{remain}} 秒</text>
+    <view class="cd-progress" wx:if="{{playing}}"><view class="cd-progress-bar" style="width:{{percent}}%"></view></view>
+    <text class="cd-tip">请调高手机音量</text>
+    <text class="cd-hint">将扬声器朝下放置效果更佳，振动可帮助排出灰尘</text>
+  </view>
+</view>

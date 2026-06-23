@@ -1,0 +1,30 @@
+<!-- pages/riddle/riddle.wxml -->
+<view class="rd-page">
+  <!-- 功能介绍 -->
+  <view class="rd-section">
+    <view class="rd-hdr"><view class="rd-dot" style="background:#71A5FF"></view><text class="rd-title">功能介绍</text></view>
+    <view class="rd-body">
+      <view class="rd-feature-list">
+        <view class="rd-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="rd-feature-icon">{{item.icon}}</text>
+          <view class="rd-feature-text">
+            <text class="rd-feature-title">{{item.title}}</text>
+            <text class="rd-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="rd-card">
+    <text class="rd-num">第 {{idx+1}} 题 / 共 {{total}} 题</text>
+    <text class="rd-question">{{current.question}}</text>
+    <view class="rd-answer {{showAnswer?'show':''}}" bindtap="onToggleAnswer">
+      <text class="rd-answer-label">{{showAnswer ? '答案' : '点击查看答案'}}</text>
+      <text class="rd-answer-text" wx:if="{{showAnswer}}">{{current.answer}}</text>
+    </view>
+  </view>
+  <view class="rd-btns">
+    <view class="rd-btn {{idx===0?'disabled':''}}" bindtap="onPrev">‹ 上一题</view>
+    <view class="rd-btn primary" bindtap="onNext">下一题 ›</view>
+  </view>
+</view>

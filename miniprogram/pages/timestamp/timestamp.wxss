@@ -1,0 +1,29 @@
+/* pages/timestamp/timestamp.wxss */
+.ts-page{min-height:100vh;background:#F6F8FC;padding:24rpx;padding-bottom:120rpx}
+.ts-section{background:#fff;border-radius:24rpx;margin-bottom:24rpx;box-shadow:0 2rpx 12rpx rgba(0,0,0,0.04);overflow:hidden}
+.ts-hdr{display:flex;align-items:center;padding:24rpx 28rpx 12rpx}
+.ts-dot{width:8rpx;height:28rpx;border-radius:4rpx;background:#9B7BFF;margin-right:12rpx}
+.ts-title{font-size:26rpx;font-weight:600;color:#5A6578}
+.ts-body{padding:8rpx 28rpx 28rpx}
+.ts-now{text-align:center;padding:12rpx 0}
+.ts-now-val{font-size:52rpx;font-weight:600;color:#71A5FF;font-family:monospace;display:block;margin-bottom:8rpx}
+.ts-now-date{font-size:24rpx;color:#9BA4B5}
+.ts-tab-seg{display:flex;background:#EDF0F5;border-radius:16rpx;padding:6rpx;margin-bottom:24rpx}
+.ts-tab{flex:1;height:72rpx;border-radius:12rpx;display:flex;align-items:center;justify-content:center;font-size:28rpx;color:#5A6578}
+.ts-tab.active{background:#fff;color:#9B7BFF;font-weight:600}
+.ts-row{margin-bottom:12rpx}
+.ts-input{height:88rpx;border:2rpx solid #EDF0F5;border-radius:16rpx;padding:0 24rpx;font-size:30rpx;color:#1A2233;font-family:monospace}
+.ts-opts{display:flex;gap:12rpx;margin-top:12rpx}
+.ts-opt{flex:1;height:64rpx;border-radius:12rpx;background:#F0ECFF;display:flex;align-items:center;justify-content:center;font-size:24rpx;color:#9B7BFF;border:2rpx solid transparent}
+.ts-opt.active{background:#fff;border-color:#9B7BFF;font-weight:600}
+.ts-picker{display:flex;align-items:center;height:88rpx;border:2rpx solid #EDF0F5;border-radius:16rpx;padding:0 24rpx;gap:12rpx;font-size:30rpx;color:#1A2233}
+.ts-info-item{display:flex;justify-content:space-between;padding:16rpx 0;border-bottom:1rpx solid #F3F4F6}
+.ts-info-item:last-child{border-bottom:none}
+.ts-key{font-size:26rpx;color:#5A6578}
+.ts-val{font-size:26rpx;font-weight:600;color:#1A2233;font-family:monospace}
+.ts-feature-list{display:flex;flex-direction:column;gap:20rpx}
+.ts-feature-item{display:flex;align-items:flex-start}
+.ts-feature-icon{font-size:36rpx;margin-right:16rpx;flex-shrink:0}
+.ts-feature-text{display:flex;flex-direction:column}
+.ts-feature-title{font-size:26rpx;font-weight:600;color:#1A2233;margin-bottom:4rpx}
+.ts-feature-desc{font-size:22rpx;color:#9BA4B5}

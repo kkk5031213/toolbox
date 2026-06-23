@@ -1,0 +1,81 @@
+<!-- pages/phonebook/phonebook.wxml -->
+<view class="pb-page">
+  <!-- 搜索栏 -->
+  <view class="pb-search">
+    <view class="pb-search-bar">
+      <text class="pb-search-icon"> </text>
+      <input class="pb-search-input" placeholder="搜索号码名称" value="{{keyword}}" bindinput="onSearch" />
+    </view>
+  </view>
+  
+  <!-- 分类标签 -->
+  <scroll-view scroll-x class="pb-tags-scroll">
+    <view class="pb-tags">
+      <view class="pb-tag {{activeCat === -1 ? 'active' : ''}}" bindtap="onCatTap" data-idx="-1">
+        <text>全部</text>
+      </view>
+      <view class="pb-tag {{activeCat === index ? 'active' : ''}}" 
+            wx:for="{{categories}}" 
+            wx:key="name" 
+            bindtap="onCatTap" 
+            data-idx="{{index}}">
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+  
+  <!-- 号码列表 -->
+  <view class="pb-list">
+    <!-- 分类显示模式 -->
+    <block wx:if="{{activeCat >= 0 && !keyword}}">
+      <view class="pb-section">
+        <view class="pb-section-header">
+          <view class="pb-section-dot" style="background-color: {{activeCatColor}};"></view>
+          <text class="pb-section-title">{{categories[activeCat].name}}</text>
+          <text class="pb-section-count">{{filtered.length}}个号码</text>
+        </view>
+        <view class="pb-cards">
+          <view class="pb-card" wx:for="{{filtered}}" wx:key="num">
+            <text class="pb-card-icon">{{item.icon}}</text>
+            <view class="pb-card-info">
+              <text class="pb-card-name">{{item.name}}</text>
+              <text class="pb-card-num">{{item.num}}</text>
+            </view>
+            <view class="pb-card-btn" bindtap="onCall" data-num="{{item.num}}">
+              <text>拨打</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 全部显示模式 -->
+    <block wx:else>
+      <view class="pb-section" wx:for="{{categories}}" wx:key="name" wx:if="{{item.items.length > 0}}">
+        <view class="pb-section-header">
+          <view class="pb-section-dot" style="background-color: {{item.color}};"></view>
+          <text class="pb-section-title">{{item.name}}</text>
+          <text class="pb-section-count">{{item.items.length}}个号码</text>
+        </view>
+        <view class="pb-cards">
+          <view class="pb-card" wx:for="{{item.items}}" wx:for-item="phone" wx:key="num">
+            <text class="pb-card-icon">{{phone.icon}}</text>
+            <view class="pb-card-info">
+              <text class="pb-card-name">{{phone.name}}</text>
+              <text class="pb-card-num">{{phone.num}}</text>
+            </view>
+            <view class="pb-card-btn" bindtap="onCall" data-num="{{phone.num}}">
+              <text>拨打</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 搜索结果为空 -->
+    <view class="pb-empty" wx:if="{{keyword && filtered.length === 0}}">
+      <text class="pb-empty-icon"> </text>
+      <text class="pb-empty-text">没有找到相关号码</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,31 @@
+/* pages/led/led.wxss */
+.led-page{min-height:100vh;background:#F6F8FC;padding:24rpx;padding-bottom:120rpx}
+.led-preview{border-radius:24rpx;height:200rpx;margin-bottom:24rpx;display:flex;align-items:center;overflow:hidden}
+.led-text{white-space:nowrap;font-weight:700;animation:ledScroll 4s linear infinite}
+@keyframes ledScroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.led-section{background:#fff;border-radius:24rpx;margin-bottom:24rpx;box-shadow:0 2rpx 12rpx rgba(0,0,0,0.04);overflow:hidden}
+.led-hdr{display:flex;align-items:center;padding:24rpx 28rpx 12rpx}
+.led-dot{width:8rpx;height:28rpx;border-radius:4rpx;background:#71A5FF;margin-right:12rpx}
+.led-title{font-size:26rpx;font-weight:600;color:#5A6578}
+.led-body{padding:8rpx 28rpx 28rpx}
+.led-row{margin-bottom:16rpx}
+.led-label{font-size:24rpx;color:#5A6578;font-weight:500;display:block;margin-bottom:12rpx}
+.led-input{height:80rpx;border:2rpx solid #EDF0F5;border-radius:16rpx;padding:0 24rpx;font-size:28rpx;color:#1A2233}
+.led-opts{display:flex;gap:12rpx}
+.led-opt{flex:1;height:64rpx;border-radius:12rpx;background:#F6F8FC;display:flex;align-items:center;justify-content:center;font-size:26rpx;color:#5A6578;border:2rpx solid transparent}
+.led-opt.active{background:#EBF2FF;color:#71A5FF;border-color:#71A5FF;font-weight:600}
+.led-colors{display:flex;gap:16rpx}
+.led-color{width:60rpx;height:60rpx;border-radius:50%;border:3rpx solid transparent}
+.led-color.active{border-color:#1A2233;box-shadow:0 0 0 4rpx rgba(26,34,51,0.2)}
+.led-btn{height:88rpx;border-radius:16rpx;display:flex;align-items:center;justify-content:center;font-size:30rpx;font-weight:600}
+.led-btn.primary{background:linear-gradient(150deg,#71A5FF,#5B8DEF);color:#fff}
+.led-fullscreen{position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.led-fs-wrap{transform:rotate(90deg);display:flex;align-items:center;overflow:hidden}
+.led-fs-text{white-space:nowrap;font-weight:700;animation:ledScroll 4s linear infinite;padding-left:100%}
+.led-fs-hint{position:fixed;bottom:60rpx;left:0;right:0;text-align:center;color:rgba(255,255,255,0.3);font-size:24rpx;z-index:1000}
+.led-feature-list{display:flex;flex-direction:column;gap:20rpx}
+.led-feature-item{display:flex;align-items:flex-start}
+.led-feature-icon{font-size:36rpx;margin-right:16rpx;flex-shrink:0}
+.led-feature-text{display:flex;flex-direction:column}
+.led-feature-title{font-size:26rpx;font-weight:600;color:#1A2233;margin-bottom:4rpx}
+.led-feature-desc{font-size:22rpx;color:#9BA4B5}

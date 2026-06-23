@@ -1,0 +1,52 @@
+/* search-bar 组件样式 */
+.search-bar {
+  padding: 16rpx 32rpx;
+  background: linear-gradient(150deg, #71A5FF 0%, #5B8FE8 100%);
+}
+
+.search-bar__inner {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 36rpx;
+  padding: 0 28rpx;
+  backdrop-filter: blur(10px);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.search-bar__icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+  opacity: 0.8;
+}
+
+.search-bar__input {
+  flex: 1;
+  height: 72rpx;
+  font-size: 28rpx;
+  color: #ffffff;
+  background: transparent;
+}
+
+.search-bar__placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 28rpx;
+}
+
+.search-bar__clear {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  margin-left: 12rpx;
+}
+
+.search-bar__clear text {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1;
+}

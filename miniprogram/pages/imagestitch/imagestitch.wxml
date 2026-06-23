@@ -1,0 +1,130 @@
+<!-- pages/imagestitch/imagestitch.wxml -->
+<view class="is-page">
+
+  <!-- 拼接用画布（隐藏，通过 setData 控制尺寸） -->
+  <canvas type="2d" id="stitch-canvas" style="position:fixed;left:-9999px;top:-9999px;width:{{canvasW}}px;height:{{canvasH}}px;"></canvas>
+
+  <!-- 功能介绍 -->
+  <view class="is-section">
+    <view class="is-hdr"><view class="is-dot"></view><text class="is-title">功能介绍</text></view>
+    <view class="is-body">
+      <view class="is-feature-list">
+        <view class="is-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="is-feature-icon">{{item.icon}}</text>
+          <view class="is-feature-text">
+            <text class="is-feature-title">{{item.title}}</text>
+            <text class="is-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已选图片 -->
+  <view class="is-section">
+    <view class="is-hdr">
+      <view class="is-dot"></view>
+      <text class="is-title">已选图片（{{images.length}}/9）</text>
+      <text class="is-clear" wx:if="{{images.length > 0}}" bindtap="onReset">清空</text>
+    </view>
+    <view class="is-body">
+      <view class="is-img-grid">
+        <view class="is-img-item" wx:for="{{images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" class="is-thumb" />
+          <view class="is-img-del" data-idx="{{index}}" bindtap="onRemove">✕</view>
+          <text class="is-img-idx">{{index + 1}}</text>
+        </view>
+        <view class="is-add" wx:if="{{images.length < 9}}" bindtap="onAdd">
+          <text class="is-add-icon">+</text>
+          <text class="is-add-text">添加</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 拼接设置 -->
+  <view class="is-section">
+    <view class="is-hdr"><view class="is-dot"></view><text class="is-title">拼接方向</text></view>
+    <view class="is-body">
+      <view class="is-dir-opts">
+        <view class="is-dir-opt {{dir===item.value?'active':''}}"
+              wx:for="{{dirOptions}}" wx:key="value"
+              data-d="{{item.value}}" bindtap="onDir">
+          <text class="is-dir-icon">{{item.icon}}</text>
+          <text class="is-dir-label">{{item.label}}</text>
+        </view>
+      </view>
+
+      <!-- 网格列数（仅网格模式显示） -->
+      <view class="is-grid-cols" wx:if="{{dir === 'g'}}">
+        <text class="is-label">网格列数</text>
+        <view class="is-cols-opts">
+          <view class="is-col-opt {{gridCols===2?'active':''}}" data-c="2" bindtap="onGridCols">2列</view>
+          <view class="is-col-opt {{gridCols===3?'active':''}}" data-c="3" bindtap="onGridCols">3列</view>
+          <view class="is-col-opt {{gridCols===4?'active':''}}" data-c="4" bindtap="onGridCols">4列</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 间距设置 -->
+  <view class="is-section">
+    <view class="is-hdr"><view class="is-dot"></view><text class="is-title">间距与背景</text></view>
+    <view class="is-body">
+      <view class="is-slider-row">
+        <text class="is-label">间距</text>
+        <slider class="is-slider" min="0" max="30" value="{{gap}}" step="1"
+                activeColor="#71A5FF" backgroundColor="#EDF0F5"
+                block-color="#71A5FF" block-size="18"
+                bindchanging="onGapChanging" bindchange="onGapChange" />
+        <text class="is-val">{{gap}}px</text>
+      </view>
+
+      <view class="is-bg-field">
+        <text class="is-label">背景色</text>
+        <view class="is-bg-colors">
+          <view class="is-bg-color {{bgColor===item.value?'active':''}}"
+                wx:for="{{bgColors}}" wx:key="value"
+                data-c="{{item.value}}" bindtap="onBgColor">
+            <view class="is-bg-preview" style="background: {{item.value || 'repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 50% / 12rpx 12rpx'}};"></view>
+            <text class="is-bg-label">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 拼接预览 -->
+  <view class="is-section" wx:if="{{images.length >= 2}}">
+    <view class="is-hdr">
+      <view class="is-dot" style="background: {{resultUrl ? '#34D399' : '#71A5FF'}}"></view>
+      <text class="is-title">{{resultUrl ? '拼接结果' : '预览布局'}}</text>
+    </view>
+    <view class="is-body">
+      <!-- 缩略预览 -->
+      <view class="is-preview-wrap" wx:if="{{!resultUrl}}" style="background: {{bgColor || '#F6F8FC'}};">
+        <view class="is-preview-{{dir === 'h' ? 'h' : dir === 'v' ? 'v' : 'g'}}"
+              style="gap: {{gap > 0 ? gap + 'rpx' : '0'}}; {{dir === 'g' ? 'grid-template-columns: repeat(' + gridCols + ', 1fr);' : ''}}">
+          <view class="is-preview-cell" wx:for="{{images}}" wx:key="*this"
+                style="background-image: url('{{item}}'); {{dir === 'g' ? '' : ''}}">
+          </view>
+        </view>
+      </view>
+
+      <!-- 结果图 -->
+      <view wx:if="{{resultUrl}}" class="is-result-wrap">
+        <image class="is-result-img" src="{{resultUrl}}" mode="widthFix" />
+        <text class="is-result-size">{{resultSize}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="is-btns" wx:if="{{images.length >= 2}}">
+    <view class="is-btn primary {{stitching ? 'disabled' : ''}}" bindtap="{{stitching ? '' : 'onStitch'}}">
+      {{stitching ? '拼接中...' : '开始拼接'}}
+    </view>
+    <view class="is-btn success {{!resultUrl ? 'disabled' : ''}}" bindtap="{{resultUrl ? 'onSave' : ''}}">保存到相册</view>
+  </view>
+
+</view>

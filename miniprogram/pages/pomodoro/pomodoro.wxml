@@ -1,0 +1,110 @@
+<!-- pages/pomodoro/pomodoro.wxml -->
+<view class="pomo-page">
+  <!-- 进度条 -->
+  <view class="pomo-progress-bar">
+    <view class="pomo-progress-fill" style="width: {{completedPomos / targetPomos * 100}}%;"></view>
+    <text class="pomo-progress-text">{{completedPomos}} / {{targetPomos}} 个番茄</text>
+  </view>
+
+  <!-- 环形进度 + 时间 -->
+  <view class="pomo-timer">
+    <view class="pomo-ring-container">
+      <!-- 背景圆环 -->
+      <view class="pomo-ring-bg"></view>
+      <!-- 进度圆环 - 使用 conic-gradient -->
+      <view class="pomo-ring-progress" style="background: conic-gradient(#71A5FF {{progress}}%, transparent {{progress}}%);">
+        <view class="pomo-ring-mask"></view>
+      </view>
+      <!-- 中心内容 -->
+      <view class="pomo-center">
+        <text class="pomo-mode-tag {{mode}}">{{mode === 'work' ? '工作中' : '休息中'}}</text>
+        <text class="pomo-time">{{minutes}}:{{seconds}}</text>
+        <text class="pomo-status">{{statusText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 鼓励语 -->
+  <view class="pomo-quote">
+    <text class="pomo-quote-text">{{quote}}</text>
+  </view>
+
+  <!-- 番茄计数 -->
+  <view class="pomo-tomatoes">
+    <view class="pomo-tomato {{index < completedPomos ? 'done' : (index === completedPomos && running ? 'current' : '')}}"
+          wx:for="{{targetPomos}}" wx:key="index">
+      <text>{{index < completedPomos ? ' ' : (index === completedPomos && running ? ' ' : ' ')}}</text>
+    </view>
+  </view>
+
+  <!-- 控制按钮 - SVG 图标 -->
+  <view class="pomo-controls">
+    <!-- 播放/暂停按钮 -->
+    <view class="pomo-btn-toggle" bindtap="onToggle">
+      <view class="pomo-btn-circle {{running ? 'pause-state' : 'play-state'}}">
+        <!-- 播放图标 -->
+        <view class="pomo-icon-wrap" wx:if="{{!running}}">
+          <view class="pomo-play-icon"></view>
+        </view>
+        <!-- 暂停图标 -->
+        <view class="pomo-icon-wrap" wx:if="{{running}}">
+          <view class="pomo-pause-icon"></view>
+        </view>
+      </view>
+      <text class="pomo-btn-label">{{running ? '暂停' : '开始'}}</text>
+    </view>
+
+    <!-- 重置按钮 -->
+    <view class="pomo-btn-toggle" bindtap="onReset">
+      <view class="pomo-btn-circle reset-state">
+        <view class="pomo-icon-wrap">
+          <text class="pomo-reset-char">↻</text>
+        </view>
+      </view>
+      <text class="pomo-btn-label">重置</text>
+    </view>
+  </view>
+
+  <!-- 设置面板 -->
+  <view class="pomo-settings">
+    <view class="pomo-setting-header-main">
+      <text class="pomo-setting-title"> 专注设置</text>
+    </view>
+    
+    <view class="pomo-setting-item">
+      <text class="pomo-setting-label">工作时长</text>
+      <view class="pomo-input-group">
+        <view class="pomo-step-btn" bindtap="onWorkMinus">-</view>
+        <input class="pomo-input" type="number" value="{{workMinutes}}" bindinput="onWorkInput" />
+        <view class="pomo-step-btn" bindtap="onWorkPlus">+</view>
+        <text class="pomo-unit">分钟</text>
+      </view>
+    </view>
+
+    <view class="pomo-setting-item">
+      <text class="pomo-setting-label">休息时长</text>
+      <view class="pomo-input-group">
+        <view class="pomo-step-btn" bindtap="onBreakMinus">-</view>
+        <input class="pomo-input" type="number" value="{{breakMinutes}}" bindinput="onBreakInput" />
+        <view class="pomo-step-btn" bindtap="onBreakPlus">+</view>
+        <text class="pomo-unit">分钟</text>
+      </view>
+    </view>
+
+    <view class="pomo-setting-item">
+      <text class="pomo-setting-label">目标番茄数</text>
+      <view class="pomo-input-group">
+        <view class="pomo-step-btn" bindtap="onTargetMinus">-</view>
+        <input class="pomo-input" type="number" value="{{targetPomos}}" bindinput="onTargetInput" />
+        <view class="pomo-step-btn" bindtap="onTargetPlus">+</view>
+        <text class="pomo-unit">个</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 番茄钟介绍 -->
+  <view class="pomo-intro">
+    <text class="pomo-intro-title"> 什么是番茄工作法？</text>
+    <text class="pomo-intro-text">番茄工作法是一种时间管理方法，由弗朗西斯科·西里洛于1992年创立。选择一个待完成的任务，设定番茄钟（通常25分钟），专注工作直到定时器响铃，然后短暂休息（5分钟）。每4个番茄钟后，进行一次较长的休息（15-30分钟）。</text>
+  </view>
+</view>

@@ -1,0 +1,65 @@
+/* tool-cell 组件样式 */
+.tool-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 25%;
+  padding: 20rpx 0;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tool-cell:active {
+  opacity: 0.7;
+  transform: scale(0.95);
+}
+
+.tool-cell__icon-wrap {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14rpx;
+  transition: transform 0.2s ease;
+  position: relative;
+}
+
+.tool-cell:active .tool-cell__icon-wrap {
+  transform: scale(0.92);
+}
+
+.tool-cell__icon {
+  font-size: 44rpx;
+  line-height: 1;
+}
+
+.tool-cell__name {
+  font-size: 24rpx;
+  color: #374151;
+  text-align: center;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.tool-cell__fav-dot {
+  position: absolute;
+  top: 16rpx;
+  right: 24rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: #71A5FF;
+  box-shadow: 0 0 0 3rpx rgba(113, 165, 255, 0.2);
+}
+
+/* 收藏状态的工具卡片 */
+.tool-cell--favorited .tool-cell__icon-wrap {
+  box-shadow: 0 4rpx 12rpx rgba(113, 165, 255, 0.15);
+}

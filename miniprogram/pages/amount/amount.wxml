@@ -1,0 +1,50 @@
+<!-- pages/amount/amount.wxml -->
+<view class="am-page">
+
+  <!-- 功能介绍 -->
+  <view class="am-section">
+    <view class="am-hdr"><view class="am-dot" style="background:#71A5FF"></view><text class="am-title">功能介绍</text></view>
+    <view class="am-body">
+      <view class="am-feature-list">
+        <view class="am-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="am-feature-icon">{{item.icon}}</text>
+          <view class="am-feature-text">
+            <text class="am-feature-title">{{item.title}}</text>
+            <text class="am-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 输入金额 -->
+  <view class="am-section">
+    <view class="am-hdr"><view class="am-dot"></view><text class="am-title">输入金额</text></view>
+    <view class="am-body">
+      <input class="am-input" type="digit" placeholder="输入数字金额" value="{{amount}}" bindinput="onInput" />
+      <view class="am-tags"><view class="am-tag" bindtap="onTag" data-v="100.50">¥100.50</view><view class="am-tag" bindtap="onTag" data-v="8888.88">¥8888.88</view><view class="am-tag" bindtap="onTag" data-v="10000">¥10000</view></view>
+    </view>
+  </view>
+
+  <!-- 转换结果 -->
+  <view class="am-section" wx:if="{{result}}">
+    <view class="am-hdr"><view class="am-dot" style="background:#71A5FF"></view><text class="am-title">转换结果</text></view>
+    <view class="am-body">
+      <view class="am-result"><text class="am-label">人民币大写</text><text class="am-value">{{result}}</text><view class="am-copy" bindtap="onCopy">复制</view></view>
+      <view class="am-formal"><text>规范写法：</text><text class="am-formal-text" selectable user-select>{{formalText}}</text><view class="am-formal-copy" bindtap="onCopyFormal">复制</view></view>
+    </view>
+  </view>
+
+  <!-- 大写数字对照表 -->
+  <view class="am-section">
+    <view class="am-hdr"><view class="am-dot" style="background:#71A5FF"></view><text class="am-title">大写数字对照</text></view>
+    <view class="am-body">
+      <view class="am-ref-grid">
+        <view class="am-ref-item" wx:for="{{digitMap}}" wx:key="digit">
+          <text class="am-ref-digit">{{item.digit}}</text>
+          <text class="am-ref-upper">{{item.upper}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,40 @@
+<!-- pages/calculator/calculator.wxml -->
+<view class="calc-page">
+  <!-- 显示区域 -->
+  <view class="calc-display">
+    <text class="calc-expr">{{expression || ''}}</text>
+    <text class="calc-result">{{result}}</text>
+  </view>
+
+  <!-- 键盘区域 - 使用 grid 布局 -->
+  <view class="calc-grid">
+    <!-- 第一行：C ± % ÷ -->
+    <view class="calc-btn func clear" bindtap="onClear"><text>C</text></view>
+    <view class="calc-btn func" bindtap="onToggleSign"><text>±</text></view>
+    <view class="calc-btn func" bindtap="onPercent"><text>%</text></view>
+    <view class="calc-btn op {{lastOp === '÷' ? 'op-active' : ''}}" bindtap="onOperator" data-op="÷"><text>÷</text></view>
+
+    <!-- 第二行：7 8 9 × -->
+    <view class="calc-btn num" bindtap="onNumber" data-num="7"><text>7</text></view>
+    <view class="calc-btn num" bindtap="onNumber" data-num="8"><text>8</text></view>
+    <view class="calc-btn num" bindtap="onNumber" data-num="9"><text>9</text></view>
+    <view class="calc-btn op {{lastOp === '×' ? 'op-active' : ''}}" bindtap="onOperator" data-op="×"><text>×</text></view>
+
+    <!-- 第三行：4 5 6 − -->
+    <view class="calc-btn num" bindtap="onNumber" data-num="4"><text>4</text></view>
+    <view class="calc-btn num" bindtap="onNumber" data-num="5"><text>5</text></view>
+    <view class="calc-btn num" bindtap="onNumber" data-num="6"><text>6</text></view>
+    <view class="calc-btn op {{lastOp === '−' ? 'op-active' : ''}}" bindtap="onOperator" data-op="−"><text>−</text></view>
+
+    <!-- 第四行：1 2 3 + -->
+    <view class="calc-btn num" bindtap="onNumber" data-num="1"><text>1</text></view>
+    <view class="calc-btn num" bindtap="onNumber" data-num="2"><text>2</text></view>
+    <view class="calc-btn num" bindtap="onNumber" data-num="3"><text>3</text></view>
+    <view class="calc-btn op {{lastOp === '+' ? 'op-active' : ''}}" bindtap="onOperator" data-op="+"><text>+</text></view>
+
+    <!-- 第五行：0 . = -->
+    <view class="calc-btn num zero" bindtap="onNumber" data-num="0"><text>0</text></view>
+    <view class="calc-btn num" bindtap="onDot"><text>.</text></view>
+    <view class="calc-btn op equals" bindtap="onEquals"><text>=</text></view>
+  </view>
+</view>

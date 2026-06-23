@@ -1,0 +1,70 @@
+<view class="mine-page">
+  <!-- 用户信息区域 -->
+  <view class="mine-header">
+    <view class="mine-avatar">
+      <text> </text>
+    </view>
+    <view class="mine-user-info">
+      <text class="mine-nickname">万能工具箱</text>
+      <text class="mine-desc">41款实用工具，即开即用</text>
+    </view>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="mine-stats">
+    <view class="mine-stat-item">
+      <text class="mine-stat-num">{{favoritesCount}}</text>
+      <text class="mine-stat-label">收藏工具</text>
+    </view>
+    <view class="mine-stat-divider"></view>
+    <view class="mine-stat-item">
+      <text class="mine-stat-num">{{historyCount}}</text>
+      <text class="mine-stat-label">使用次数</text>
+    </view>
+    <view class="mine-stat-divider"></view>
+    <view class="mine-stat-item">
+      <text class="mine-stat-num">{{toolsCount}}</text>
+      <text class="mine-stat-label">可用工具</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="mine-menu">
+    <view class="mine-menu-group">
+      <view class="mine-menu-item" bindtap="goFavorites">
+        <text class="mine-menu-icon">⭐</text>
+        <text class="mine-menu-text">我的收藏</text>
+        <text class="mine-menu-arrow">›</text>
+      </view>
+      <view class="mine-menu-item" bindtap="goHistory">
+        <text class="mine-menu-icon"> </text>
+        <text class="mine-menu-text">使用历史</text>
+        <text class="mine-menu-arrow">›</text>
+      </view>
+      <view class="mine-menu-item" bindtap="clearCache">
+        <text class="mine-menu-icon"> ️</text>
+        <text class="mine-menu-text">清除缓存</text>
+        <text class="mine-menu-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="mine-menu-group">
+      <view class="mine-menu-item" bindtap="shareApp">
+        <text class="mine-menu-icon"> </text>
+        <text class="mine-menu-text">分享给朋友</text>
+        <button class="mine-share-btn" open-type="share"></button>
+        <text class="mine-menu-arrow">›</text>
+      </view>
+      <view class="mine-menu-item" bindtap="goAbout">
+        <text class="mine-menu-icon"> </text>
+        <text class="mine-menu-text">关于我们</text>
+        <text class="mine-menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="mine-footer">
+    <text class="mine-version">万能工具箱 v1.0.0</text>
+  </view>
+</view>

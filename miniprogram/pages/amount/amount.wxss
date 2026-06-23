@@ -1,0 +1,31 @@
+/* pages/amount/amount.wxss */
+.am-page{min-height:100vh;background:#F6F8FC;padding:24rpx;padding-bottom:120rpx}
+.am-section{background:#fff;border-radius:24rpx;margin-bottom:24rpx;box-shadow:0 2rpx 12rpx rgba(0,0,0,0.04);overflow:hidden}
+.am-hdr{display:flex;align-items:center;padding:24rpx 28rpx 12rpx}
+.am-dot{width:8rpx;height:28rpx;border-radius:4rpx;background:#34C77B;margin-right:12rpx}
+.am-title{font-size:26rpx;font-weight:600;color:#5A6578}
+.am-body{padding:8rpx 28rpx 28rpx}
+/* 功能介绍 */
+.am-feature-list{display:flex;flex-direction:column;gap:20rpx}
+.am-feature-item{display:flex;align-items:flex-start}
+.am-feature-icon{font-size:36rpx;margin-right:16rpx;flex-shrink:0}
+.am-feature-text{display:flex;flex-direction:column}
+.am-feature-title{font-size:26rpx;font-weight:600;color:#1A2233;margin-bottom:4rpx}
+.am-feature-desc{font-size:22rpx;color:#9BA4B5}
+/* 输入 */
+.am-input{height:88rpx;border:2rpx solid #EDF0F5;border-radius:16rpx;padding:0 24rpx;font-size:36rpx;font-weight:600;color:#1A2233;text-align:center;margin-bottom:16rpx}
+.am-tags{display:flex;gap:12rpx}
+.am-tag{padding:10rpx 24rpx;background:#F6F8FC;border-radius:20rpx;font-size:24rpx;color:#5A6578}
+/* 结果 */
+.am-result{background:#EBF2FF;border-radius:16rpx;padding:24rpx;position:relative}
+.am-label{font-size:22rpx;color:#5A6578;display:block;margin-bottom:12rpx}
+.am-value{font-size:30rpx;font-weight:700;color:#71A5FF;line-height:1.6}
+.am-copy{position:absolute;top:24rpx;right:24rpx;padding:8rpx 20rpx;background:#71A5FF;color:#fff;border-radius:12rpx;font-size:22rpx;font-weight:600}
+.am-formal{margin-top:16rpx;padding:16rpx;background:#F6F8FC;border-radius:12rpx;font-size:24rpx;color:#5A6578;display:flex;align-items:center;flex-wrap:wrap}
+.am-formal-text{font-weight:600;color:#1A2233;flex:1}
+.am-formal-copy{padding:6rpx 16rpx;background:#71A5FF;color:#fff;border-radius:10rpx;font-size:20rpx;font-weight:600;flex-shrink:0;margin-left:12rpx}
+/* 大写数字对照表 */
+.am-ref-grid{display:flex;flex-wrap:wrap;gap:16rpx}
+.am-ref-item{display:flex;flex-direction:column;align-items:center;width:calc(20% - 13rpx);background:#F6F8FC;border-radius:16rpx;padding:20rpx 0}
+.am-ref-digit{font-size:28rpx;font-weight:600;color:#5A6578;margin-bottom:8rpx}
+.am-ref-upper{font-size:32rpx;font-weight:700;color:#1A2233}

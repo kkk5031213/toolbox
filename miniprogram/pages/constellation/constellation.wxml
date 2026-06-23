@@ -1,0 +1,49 @@
+<!-- pages/constellation/constellation.wxml -->
+<view class="cs-page">
+  <!-- 功能介绍 -->
+  <view class="cs-section">
+    <view class="cs-hdr"><view class="cs-dot" style="background:#71A5FF"></view><text class="cs-title">功能介绍</text></view>
+    <view class="cs-body">
+      <view class="cs-feature-list">
+        <view class="cs-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="cs-feature-icon">{{item.icon}}</text>
+          <view class="cs-feature-text">
+            <text class="cs-feature-title">{{item.title}}</text>
+            <text class="cs-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 12星座网格 -->
+  <view class="cs-section">
+    <view class="cs-hdr"><view class="cs-dot"></view><text class="cs-title">12星座</text></view>
+    <view class="cs-body">
+      <view class="cs-grid">
+        <view class="cs-card {{activeIdx===index?'active':''}}" style="width:{{cardW}}px" wx:for="{{list}}" wx:key="name" bindtap="onSelect" data-idx="{{index}}">
+          <text class="cs-card-icon">{{item.icon}}</text>
+          <text class="cs-card-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 运势详情 -->
+  <view class="cs-section" wx:if="{{current}}">
+    <view class="cs-hdr"><view class="cs-dot" style="background:#5B8DEF"></view><text class="cs-title">{{current.icon}} {{current.name}}（{{current.date}}·{{current.element}}象）</text></view>
+    <view class="cs-body">
+      <text class="cs-desc">{{current.desc}}</text>
+      <view class="cs-fortune-row">
+        <view class="cs-fc"><text class="cs-fk">综合</text><text class="cs-fv">{{current.fortune}}</text></view>
+        <view class="cs-fc"><text class="cs-fk">爱情</text><text class="cs-fv">{{current.love}}</text></view>
+        <view class="cs-fc"><text class="cs-fk">事业</text><text class="cs-fv">{{current.career}}</text></view>
+        <view class="cs-fc"><text class="cs-fk">财运</text><text class="cs-fv">{{current.wealth}}</text></view>
+      </view>
+      <view class="cs-lucky-row">
+        <text class="cs-lucky-item">🔢 {{current.luckyNum}}</text>
+        <text class="cs-lucky-item">🎨 {{current.luckyColor}}</text>
+      </view>
+    </view>
+  </view>
+</view>

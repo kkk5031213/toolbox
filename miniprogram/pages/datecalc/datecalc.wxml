@@ -1,0 +1,81 @@
+<!-- pages/datecalc/datecalc.wxml -->
+<view class="dc-page">
+  <!-- 模式切换 -->
+  <view class="dc-tab-seg">
+    <view class="dc-tab {{mode === 'diff' ? 'active' : ''}}" bindtap="onModeChange" data-mode="diff">日期差</view>
+    <view class="dc-tab {{mode === 'add' ? 'active' : ''}}" bindtap="onModeChange" data-mode="add">日期加减</view>
+  </view>
+
+  <!-- 日期输入 -->
+  <view class="dc-section">
+    <view class="dc-section-header">
+      <view class="dc-dot"></view>
+      <text class="dc-section-title">选择日期</text>
+    </view>
+    <view class="dc-section-body">
+      <view class="dc-date-row">
+        <text class="dc-label">{{mode === 'diff' ? '开始日期' : '基准日期'}}</text>
+        <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+          <view class="dc-date-picker">
+            <text class="dc-date-icon"> </text>
+            <text class="dc-date-text">{{startDate}}</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="dc-date-row" wx:if="{{mode === 'diff'}}">
+        <text class="dc-label">结束日期</text>
+        <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+          <view class="dc-date-picker">
+            <text class="dc-date-icon"> </text>
+            <text class="dc-date-text">{{endDate}}</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="dc-date-row" wx:if="{{mode === 'add'}}">
+        <text class="dc-label">加减天数</text>
+        <input class="dc-input" type="number" value="{{addDays}}" bindinput="onAddDaysChange" placeholder="输入天数" />
+      </view>
+
+      <view class="dc-btn-row">
+        <view class="dc-btn outline" bindtap="onSetToday">今天</view>
+        <view class="dc-btn primary" bindtap="onCalculate">计算</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 计算结果 -->
+  <view class="dc-section" wx:if="{{result}}">
+    <view class="dc-section-header">
+      <view class="dc-dot" style="background-color: #71A5FF;"></view>
+      <text class="dc-section-title">计算结果</text>
+    </view>
+    <view class="dc-section-body">
+      <view class="dc-stats" wx:if="{{mode === 'diff'}}">
+        <view class="dc-stat primary">
+          <text class="dc-stat-val">{{result.days}}</text>
+          <text class="dc-stat-label">总天数</text>
+        </view>
+        <view class="dc-stat">
+          <text class="dc-stat-val">{{result.weeks}}</text>
+          <text class="dc-stat-label">周数</text>
+        </view>
+        <view class="dc-stat">
+          <text class="dc-stat-val">{{result.workdays}}</text>
+          <text class="dc-stat-label">工作日</text>
+        </view>
+        <view class="dc-stat">
+          <text class="dc-stat-val">{{result.months}}</text>
+          <text class="dc-stat-label">自然月</text>
+        </view>
+      </view>
+
+      <view class="dc-result-row" wx:if="{{mode === 'add'}}">
+        <text class="dc-result-label">计算结果</text>
+        <text class="dc-result-date">{{result.date}}</text>
+        <text class="dc-result-weekday">{{result.weekday}}</text>
+      </view>
+    </view>
+  </view>
+</view>

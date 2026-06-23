@@ -1,0 +1,11 @@
+<view class="result-card {{showResult ? 'result-card--visible' : ''}}">
+  <view class="result-card__header" wx:if="{{title}}">
+    <text class="result-card__title">{{title}}</text>
+    <view class="result-card__copy" wx:if="{{copyable && showResult}}" bindtap="onCopy">
+      <text>复制</text>
+    </view>
+  </view>
+  <view class="result-card__body">
+    <slot></slot>
+  </view>
+</view>

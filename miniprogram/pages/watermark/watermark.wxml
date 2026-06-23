@@ -1,0 +1,173 @@
+<!-- pages/watermark/watermark.wxml -->
+<view class="wm-page">
+
+  <!-- 渲染用画布（隐藏） -->
+  <canvas type="2d" id="wm-canvas" style="position:fixed;left:-9999px;top:-9999px;width:{{canvasW}}px;height:{{canvasH}}px;"></canvas>
+
+  <!-- 功能介绍 -->
+  <view class="wm-section">
+    <view class="wm-hdr"><view class="wm-dot"></view><text class="wm-title">功能介绍</text></view>
+    <view class="wm-body">
+      <view class="wm-feature-list">
+        <view class="wm-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="wm-feature-icon">{{item.icon}}</text>
+          <view class="wm-feature-text">
+            <text class="wm-feature-title">{{item.title}}</text>
+            <text class="wm-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图片选择 -->
+  <view class="wm-section">
+    <view class="wm-hdr">
+      <view class="wm-dot"></view>
+      <text class="wm-title">选择图片</text>
+      <text class="wm-change" wx:if="{{imageUrl}}" bindtap="onChangeImage">更换</text>
+    </view>
+    <view class="wm-body">
+      <view class="wm-upload" wx:if="{{!imageUrl}}" bindtap="onChoose">
+        <text class="wm-upload-icon">🖼️</text>
+        <text class="wm-upload-text">点击选择图片</text>
+      </view>
+      <!-- 实时预览 -->
+      <view class="wm-preview-wrap" wx:if="{{imageUrl}}">
+        <image src="{{imageUrl}}" mode="aspectFit" class="wm-preview-img" />
+        <!-- CSS 预览水印叠加 -->
+        <block wx:if="{{!tiling}}">
+          <view class="wm-wm-wrap wm-pos-{{pos}}">
+            <text class="wm-preview-wm"
+                  style="font-size:{{fontSize}}rpx; color:{{wmColor}}; opacity:{{opacity/100}}; transform:rotate({{rotation}}deg);">{{text}}</text>
+          </view>
+        </block>
+        <block wx:if="{{tiling}}">
+          <view class="wm-tile-overlay" style="opacity:{{opacity/100}};">
+            <text class="wm-tile-item" wx:for="{{12}}" wx:key="*this"
+                  style="font-size:{{fontSize * 0.6}}rpx; color:{{wmColor}}; transform:rotate({{rotation}}deg);">{{text}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 水印文字 -->
+  <view class="wm-section">
+    <view class="wm-hdr"><view class="wm-dot"></view><text class="wm-title">水印文字</text></view>
+    <view class="wm-body">
+      <input class="wm-text-input" value="{{text}}" bindinput="onTextInput" placeholder="输入水印文字" maxlength="30" />
+    </view>
+  </view>
+
+  <!-- 水印样式 -->
+  <view class="wm-section">
+    <view class="wm-hdr"><view class="wm-dot"></view><text class="wm-title">水印样式</text></view>
+    <view class="wm-body">
+      <!-- 颜色 -->
+      <view class="wm-field">
+        <text class="wm-label">水印颜色</text>
+        <view class="wm-color-row">
+          <view class="wm-color-item {{wmColor===item.value?'active':''}}"
+                wx:for="{{wmColors}}" wx:key="value"
+                data-c="{{item.value}}" bindtap="onColor">
+            <view class="wm-color-dot" style="background:{{item.value}};"></view>
+            <text class="wm-color-label">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 透明度 -->
+      <view class="wm-field">
+        <text class="wm-label">透明度</text>
+        <view class="wm-slider-row">
+          <slider min="10" max="100" value="{{opacity}}" step="5"
+                  activeColor="#71A5FF" backgroundColor="#EDF0F5"
+                  block-color="#71A5FF" block-size="18"
+                  bindchanging="onOpacityChange" />
+          <text class="wm-val">{{opacity}}%</text>
+        </view>
+      </view>
+
+      <!-- 字体大小 -->
+      <view class="wm-field">
+        <text class="wm-label">字体大小</text>
+        <view class="wm-slider-row">
+          <slider min="12" max="72" value="{{fontSize}}" step="2"
+                  activeColor="#71A5FF" backgroundColor="#EDF0F5"
+                  block-color="#71A5FF" block-size="18"
+                  bindchanging="onFontChange" />
+          <text class="wm-val">{{fontSize}}px</text>
+        </view>
+      </view>
+
+      <!-- 旋转角度 -->
+      <view class="wm-field">
+        <text class="wm-label">旋转角度</text>
+        <view class="wm-slider-row">
+          <slider min="-90" max="90" value="{{rotation}}" step="5"
+                  activeColor="#71A5FF" backgroundColor="#EDF0F5"
+                  block-color="#71A5FF" block-size="18"
+                  bindchanging="onRotationChange" />
+          <text class="wm-val">{{rotation}}°</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 水印位置 / 平铺 -->
+  <view class="wm-section">
+    <view class="wm-hdr"><view class="wm-dot"></view><text class="wm-title">{{tiling ? '平铺设置' : '水印位置'}}</text></view>
+    <view class="wm-body">
+      <!-- 平铺开关 -->
+      <view class="wm-field wm-switch-row">
+        <text class="wm-label">平铺模式</text>
+        <switch checked="{{tiling}}" bindchange="onTiling" color="#71A5FF" />
+      </view>
+
+      <!-- 位置选择（非平铺） -->
+      <view class="wm-pos-grid" wx:if="{{!tiling}}">
+        <view class="wm-pos {{pos===item.value?'active':''}}"
+              wx:for="{{posOptions}}" wx:key="value"
+              data-p="{{item.value}}" bindtap="onPos">
+          {{item.label}}
+        </view>
+      </view>
+
+      <!-- 平铺间距（平铺模式） -->
+      <view class="wm-field" wx:if="{{tiling}}">
+        <text class="wm-label">平铺间距</text>
+        <view class="wm-slider-row">
+          <slider min="30" max="200" value="{{tileGap}}" step="10"
+                  activeColor="#71A5FF" backgroundColor="#EDF0F5"
+                  block-color="#71A5FF" block-size="18"
+                  bindchanging="onTileGapChange" />
+          <text class="wm-val">{{tileGap}}px</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 渲染结果 -->
+  <view class="wm-section" wx:if="{{resultUrl}}">
+    <view class="wm-hdr">
+      <view class="wm-dot" style="background:#34D399;"></view>
+      <text class="wm-title">渲染结果</text>
+      <text class="wm-result-size">{{resultSize}}</text>
+    </view>
+    <view class="wm-body">
+      <view class="wm-result-wrap">
+        <image class="wm-result-img" src="{{resultUrl}}" mode="widthFix" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="wm-btns" wx:if="{{imageUrl}}">
+    <view class="wm-btn primary {{rendering ? 'disabled' : ''}}" bindtap="{{rendering ? '' : 'onRender'}}">
+      {{rendering ? '渲染中...' : '生成水印图'}}
+    </view>
+    <view class="wm-btn success {{!resultUrl ? 'disabled' : ''}}" bindtap="{{resultUrl ? 'onSave' : ''}}">保存到相册</view>
+  </view>
+
+</view>

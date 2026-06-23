@@ -1,0 +1,524 @@
+/* pages/imagecompress/imagecompress.wxss */
+
+.imc-page {
+  min-height: 100vh;
+  background: #F6F8FC;
+  padding: 24rpx;
+  padding-bottom: 120rpx;
+}
+
+/* ── 卡片区块 ── */
+.imc-section {
+  background: #fff;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.imc-hdr {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx 12rpx;
+}
+
+.imc-dot {
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  background: #71A5FF;
+  margin-right: 12rpx;
+}
+
+.imc-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5A6578;
+}
+
+.imc-body {
+  padding: 8rpx 28rpx 28rpx;
+}
+
+/* ── 功能介绍 ── */
+.imc-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.imc-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.imc-feature-icon {
+  font-size: 36rpx;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EBF2FF;
+  border-radius: 14rpx;
+  flex-shrink: 0;
+}
+
+.imc-feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+}
+
+.imc-feature-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1A2233;
+}
+
+.imc-feature-desc {
+  font-size: 22rpx;
+  color: #9BA4B5;
+}
+
+/* ── 上传区域 ── */
+.imc-upload {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 60rpx;
+  text-align: center;
+  border: 2rpx dashed #EDF0F5;
+  margin-bottom: 24rpx;
+}
+
+.imc-upload-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.imc-icon {
+  font-size: 64rpx;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.imc-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A2233;
+  display: block;
+}
+
+.imc-hint {
+  font-size: 24rpx;
+  color: #9BA4B5;
+  margin-top: 8rpx;
+  display: block;
+}
+
+/* ── 图片预览 ── */
+.imc-preview-section {
+  background: #1A2233;
+  border-radius: 24rpx;
+  height: 360rpx;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.imc-img {
+  width: 100%;
+  height: 100%;
+}
+
+.imc-rechoose {
+  position: absolute;
+  bottom: 16rpx;
+  right: 16rpx;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 22rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+}
+
+/* ── 图片信息网格 ── */
+.imc-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 12rpx;
+}
+
+.imc-info-item {
+  background: #F6F8FC;
+  border-radius: 14rpx;
+  padding: 16rpx 8rpx;
+  text-align: center;
+}
+
+.imc-info-val {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #1A2233;
+  margin-bottom: 4rpx;
+}
+
+.imc-info-label {
+  font-size: 20rpx;
+  color: #9BA4B5;
+}
+
+/* ── 压缩设置 ── */
+.imc-field {
+  margin-bottom: 28rpx;
+}
+
+.imc-field:last-child {
+  margin-bottom: 0;
+}
+
+.imc-label {
+  font-size: 24rpx;
+  color: #5A6578;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.imc-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.imc-label-hint {
+  font-size: 20rpx;
+  color: #C0C8D8;
+}
+
+/* ── 质量预设 ── */
+.imc-preset-list {
+  display: flex;
+  gap: 12rpx;
+}
+
+.imc-preset {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 4rpx;
+  border-radius: 14rpx;
+  background: #F6F8FC;
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.imc-preset.active {
+  background: #EBF2FF;
+  border-color: #71A5FF;
+}
+
+.imc-preset-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1A2233;
+}
+
+.imc-preset.active .imc-preset-label {
+  color: #5B8DEF;
+}
+
+.imc-preset-val {
+  font-size: 20rpx;
+  color: #9BA4B5;
+  margin-top: 2rpx;
+}
+
+.imc-preset.active .imc-preset-val {
+  color: #71A5FF;
+}
+
+/* ── 滑块 ── */
+.imc-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.imc-slider-row slider {
+  flex: 1;
+}
+
+.imc-slider-min,
+.imc-slider-max {
+  font-size: 20rpx;
+  color: #C0C8D8;
+  flex-shrink: 0;
+}
+
+/* ── 质量标签 ── */
+.imc-quality-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.imc-quality-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1A2233;
+}
+
+.imc-quality-tag {
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+}
+
+.imc-quality-tag.low {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+.imc-quality-tag.mid {
+  background: #EBF2FF;
+  color: #4A7FD4;
+}
+
+.imc-quality-tag.high {
+  background: #D1FAE5;
+  color: #059669;
+}
+
+/* ── 压缩按钮 ── */
+.imc-compress-btn {
+  height: 88rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(150deg, #71A5FF, #5B8DEF);
+  margin-bottom: 24rpx;
+  box-shadow: 0 6rpx 20rpx rgba(113, 165, 255, 0.35);
+}
+
+.imc-compress-btn.disabled {
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+/* ── 压缩结果 ── */
+.imc-result-section {
+  border: 2rpx solid #D1FAE5;
+}
+
+.imc-result-hero {
+  text-align: center;
+  padding: 20rpx 0 28rpx;
+}
+
+.imc-result-ratio {
+  display: block;
+  font-size: 72rpx;
+  font-weight: 800;
+  color: #059669;
+  line-height: 1;
+}
+
+.imc-result-ratio-same {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #9BA4B5;
+  line-height: 1;
+}
+
+.imc-result-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #9BA4B5;
+  margin-top: 8rpx;
+}
+
+/* ── 对比数据 ── */
+.imc-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.imc-stat {
+  background: #F6F8FC;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  text-align: center;
+  flex: 1;
+}
+
+.imc-stat.primary {
+  background: #D1FAE5;
+}
+
+.imc-stat-val {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1A2233;
+  margin-bottom: 4rpx;
+}
+
+.imc-stat.primary .imc-stat-val {
+  color: #059669;
+}
+
+.imc-stat-label {
+  font-size: 22rpx;
+  color: #9BA4B5;
+}
+
+.imc-stat-arrow {
+  font-size: 28rpx;
+  color: #C0C8D8;
+  flex-shrink: 0;
+}
+
+/* ── 尺寸信息 ── */
+.imc-result-dim {
+  text-align: center;
+  font-size: 22rpx;
+  color: #9BA4B5;
+  margin-bottom: 24rpx;
+}
+
+/* ── 保存按钮 ── */
+.imc-save-btn {
+  height: 80rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(150deg, #34D399, #059669);
+  box-shadow: 0 4rpx 16rpx rgba(5, 150, 105, 0.3);
+}
+
+.imc-save-btn.disabled {
+  background: #C0C8D8;
+  box-shadow: none;
+}
+
+.imc-result-section.same {
+  border-color: #EDF0F5;
+}
+
+/* ── 压缩策略 ── */
+.imc-strategy-list {
+  display: flex;
+  gap: 10rpx;
+}
+
+.imc-strategy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14rpx 6rpx;
+  border-radius: 14rpx;
+  background: #F6F8FC;
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.imc-strategy.active {
+  background: #EBF2FF;
+  border-color: #71A5FF;
+}
+
+.imc-strategy-icon {
+  font-size: 32rpx;
+  margin-bottom: 4rpx;
+}
+
+.imc-strategy-label {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #1A2233;
+}
+
+.imc-strategy.active .imc-strategy-label {
+  color: #71A5FF;
+}
+
+.imc-strategy-desc {
+  font-size: 18rpx;
+  color: #9BA4B5;
+  text-align: center;
+  margin-top: 2rpx;
+}
+
+/* ── 方案标签 ── */
+.imc-method-tag {
+  margin-left: auto;
+  font-size: 20rpx;
+  color: #71A5FF;
+  background: #EBF2FF;
+  padding: 4rpx 14rpx;
+  border-radius: 10rpx;
+  font-weight: 500;
+}
+
+.imc-method-tag.warn {
+  color: #9BA4B5;
+  background: #F6F8FC;
+}
+
+/* ── 预览对比 ── */
+.imc-preview-toggle {
+  text-align: center;
+  padding: 12rpx;
+  font-size: 24rpx;
+  color: #71A5FF;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+}
+
+.imc-compare {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.imc-compare-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.imc-compare-label {
+  font-size: 20rpx;
+  color: #9BA4B5;
+  text-align: center;
+  margin-bottom: 8rpx;
+}
+
+.imc-compare-img {
+  width: 100%;
+  height: 200rpx;
+  border-radius: 12rpx;
+  background: #F6F8FC;
+}

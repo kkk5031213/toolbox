@@ -1,0 +1,72 @@
+<!-- pages/platenumber/platenumber.wxml -->
+<view class="pn-page">
+
+  <!-- 车牌预览卡片 -->
+  <view class="pn-plate-card {{result.isEnergy ? 'energy' : ''}}">
+    <view class="pn-plate-inner">
+      <text class="pn-plate-text">{{plate || '请输入车牌号'}}</text>
+    </view>
+    <text class="pn-plate-type" wx:if="{{result}}">{{result.type}}</text>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="pn-section">
+    <view class="pn-header"><view class="pn-dot"></view><text class="pn-title">输入车牌号</text></view>
+    <view class="pn-body">
+      <view class="pn-input-wrap">
+        <input class="pn-input" placeholder="例如：京A12345" value="{{plate}}"
+               bindinput="onInput" maxlength="8" />
+        <view class="pn-clear-btn" wx:if="{{plate}}" bindtap="onClear">✕</view>
+      </view>
+      <view class="pn-btn-row">
+        <view class="pn-btn primary" bindtap="onSearch">查询归属地</view>
+      </view>
+
+      <!-- 省份快捷键盘 -->
+      <view class="pn-kb-title">快捷选择省份</view>
+      <view class="pn-kb-grid">
+        <view class="pn-kb-btn {{plate[0]===item?'active':''}}"
+              wx:for="{{provinceKeys}}" wx:key="*this"
+              data-prov="{{item}}" bindtap="onProvinceTap">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 查询结果 -->
+  <view class="pn-section pn-result-section" wx:if="{{result}}">
+    <view class="pn-header"><view class="pn-dot" style="background:#71A5FF"></view><text class="pn-title">查询结果</text></view>
+    <view class="pn-body">
+      <view class="pn-info-list">
+        <view class="pn-info-item highlight">
+          <view class="pn-info-left">
+            <text class="pn-key">归属地</text>
+          </view>
+          <view class="pn-info-right">
+            <text class="pn-val-lg">{{result.province}} · {{result.city}}</text>
+          </view>
+        </view>
+        <view class="pn-info-item">
+          <text class="pn-key">省份</text>
+          <text class="pn-val">{{result.province}}</text>
+        </view>
+        <view class="pn-info-item">
+          <text class="pn-key">城市代码</text>
+          <text class="pn-val">{{result.cityCode}}</text>
+        </view>
+        <view class="pn-info-item">
+          <text class="pn-key">城市</text>
+          <text class="pn-val">{{result.city}}</text>
+        </view>
+        <view class="pn-info-item">
+          <text class="pn-key">车牌类型</text>
+          <view class="pn-tag {{result.isEnergy?'green':''}}">{{result.type}}</view>
+        </view>
+        <view class="pn-info-item">
+          <text class="pn-key">能源类型</text>
+          <view class="pn-tag {{result.isEnergy?'green':''}}">{{result.fuel}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

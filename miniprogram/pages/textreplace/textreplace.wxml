@@ -1,0 +1,38 @@
+<!-- pages/textreplace/textreplace.wxml -->
+<view class="tr-page">
+  <!-- 功能介绍 -->
+  <view class="tr-section">
+    <view class="tr-hdr"><view class="tr-dot" style="background:#71A5FF"></view><text class="tr-title">功能介绍</text></view>
+    <view class="tr-body">
+      <view class="tr-feature-list">
+        <view class="tr-feature-item" wx:for="{{features}}" wx:key="title">
+          <text class="tr-feature-icon">{{item.icon}}</text>
+          <view class="tr-feature-text">
+            <text class="tr-feature-title">{{item.title}}</text>
+            <text class="tr-feature-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="tr-section">
+    <view class="tr-hdr"><view class="tr-dot"></view><text class="tr-title">原始文本</text></view>
+    <view class="tr-body"><textarea class="tr-textarea" placeholder="输入原始文本" value="{{text}}" bindinput="onTextInput" /></view>
+  </view>
+  <view class="tr-section">
+    <view class="tr-hdr"><view class="tr-dot"></view><text class="tr-title">查找替换</text></view>
+    <view class="tr-body">
+      <view class="tr-row"><text class="tr-label">查找</text><input class="tr-input" placeholder="查找内容" value="{{find}}" bindinput="onFindInput" /></view>
+      <view class="tr-row"><text class="tr-label">替换为</text><input class="tr-input" placeholder="替换内容" value="{{replace}}" bindinput="onReplaceInput" /></view>
+      <view class="tr-options"><label class="tr-check"><checkbox checked="{{caseSensitive}}" bindtap="onCaseSensitive" /> 区分大小写</label><label class="tr-check"><checkbox checked="{{wholeWord}}" bindtap="onWholeWord" /> 全字匹配</label></view>
+    </view>
+  </view>
+  <view class="tr-section" wx:if="{{result}}">
+    <view class="tr-hdr"><view class="tr-dot" style="background:#71A5FF"></view><text class="tr-title">替换结果</text><view class="tr-copy-btn" bindtap="onCopyResult">复制</view></view>
+    <view class="tr-body">
+      <view class="tr-count">找到 <text class="tr-count-num">{{matchCount}}</text> 处匹配</view>
+      <text class="tr-result-text" selectable user-select>{{result}}</text>
+    </view>
+  </view>
+  <view class="tr-btn primary" bindtap="onReplaceAll">全部替换</view>
+</view>
